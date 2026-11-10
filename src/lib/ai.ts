@@ -47,7 +47,11 @@ export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise
 
   const prompt = buildPrompt(item, sourceText);
   // Tenta o modelo configurado e, se estiver sobrecarregado, os alternativos
-  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"])];
+  // ordem de tentativa: o primeiro é o principal, os demais são reserva
+  const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
   let lastError: unknown;
   for (const model of models) {
     try {

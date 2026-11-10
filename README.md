@@ -36,7 +36,8 @@ Sem Supabase configurado, o site roda em **modo demonstração** com banco local
 | `ADMIN_PASSWORD` | senha do painel `/admin` |
 | `CRON_SECRET` | protege `/api/ingest` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | banco de dados |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | reescrita por IA |
+| `GEMINI_API_KEY` | reescrita por IA |
+| `GEMINI_MODELS` | modelos em ordem de tentativa (padrão `gemini-2.5-flash-lite,gemini-2.5-flash`) |
 | `INGEST_MAX_PER_RUN` | máximo de notícias novas por rodada (padrão 6) |
 | `INGEST_MIN_RELEVANCE` | nota mínima (0–10) para entrar na fila de aprovação (padrão 6) |
 | `NEXT_PUBLIC_SITE_URL` | `https://moqueca.news` em produção |
