@@ -1,11 +1,11 @@
-import { getFeatured, listPublished } from "@/lib/db";
+import { getFeatured, listMostRead, listPublished } from "@/lib/db";
 import { ArticleCard, ArticleRow, HeroCard, SectionTitle } from "@/components/ArticleCard";
 import type { Article, CategorySlug } from "@/lib/types";
 
 const ES_CATEGORIES: CategorySlug[] = ["espirito-santo", "grande-vitoria", "interior"];
 
 export default async function Home() {
-  const [featured, latest] = await Promise.all([getFeatured(3), listPublished({ limit: 40 })]);
+  const [featured, latest, mostRead] = await Promise.all([getFeatured(3), listPublished({ limit: 40 }), listMostRead(5)]);
 
   // Manchete + 2 destaques; completa com as mais recentes se faltar destaque
   const top: Article[] = [...featured];
@@ -49,12 +49,24 @@ export default async function Home() {
             ))}
           </div>
         </div>
-        <aside>
-          <SectionTitle>Últimas</SectionTitle>
+        <aside className="space-y-10">
+          {mostRead.length > 0 && (
+            <div>
+              <SectionTitle>Mais lidas</SectionTitle>
+              <div>
+                {mostRead.map((a, i) => (
+                  <ArticleRow key={a.id} article={a} index={i} />
+                ))}
+              </div>
+            </div>
+          )}
           <div>
-            {latest.slice(0, 7).map((a, i) => (
-              <ArticleRow key={a.id} article={a} index={i} />
-            ))}
+            <SectionTitle>Últimas</SectionTitle>
+            <div>
+              {latest.slice(0, 7).map((a) => (
+                <ArticleRow key={a.id} article={a} />
+              ))}
+            </div>
           </div>
         </aside>
       </section>

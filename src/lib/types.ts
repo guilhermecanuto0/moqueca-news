@@ -21,9 +21,14 @@ export interface Article {
   relevance: number | null;
   created_at: string;
   published_at: string | null;
+  /** Última edição de uma notícia já publicada */
+  updated_at: string | null;
+  views: number;
+  /** Aparece na faixa URGENTE do topo */
+  breaking: boolean;
 }
 
-export type NewArticle = Omit<Article, "id" | "slug" | "created_at" | "published_at"> & {
+export type NewArticle = Omit<Article, "id" | "slug" | "created_at" | "published_at" | "updated_at" | "views" | "breaking"> & {
   slug?: string;
 };
 

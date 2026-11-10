@@ -29,9 +29,12 @@ export function Footer() {
           <p className="text-white/60">
             Conteúdo produzido com apoio de inteligência artificial e revisado pela nossa equipe antes de ser publicado. Sempre citamos a fonte original.
           </p>
-          <Link href="/feed.xml" className="inline-block hover:text-sea">
-            Feed RSS
-          </Link>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2">
+            <Link href="/sobre" className="hover:text-sea">Sobre e expediente</Link>
+            <Link href="/contato" className="hover:text-sea">Contato</Link>
+            <Link href="/privacidade" className="hover:text-sea">Privacidade</Link>
+            <Link href="/feed.xml" className="hover:text-sea">Feed RSS</Link>
+          </div>
         </div>
       </div>
       <div className="border-t border-white/10 text-xs text-white/50 text-center py-4">

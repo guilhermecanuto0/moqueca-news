@@ -75,3 +75,7 @@ export function stripHtml(html: string): string {
 export function siteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 }
+
+export function readingMinutes(body: string): number {
+  return Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+}

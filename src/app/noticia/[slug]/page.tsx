@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBySlug, listPublished } from "@/lib/db";
 import { ArticleCard, ArticleImage, CategoryTag, SectionTitle } from "@/components/ArticleCard";
-import { formatDateTime, paragraphs, siteUrl } from "@/lib/utils";
+import { formatDateTime, paragraphs, readingMinutes, siteUrl, timeAgo } from "@/lib/utils";
+import { ShareButtons, ViewTracker } from "@/components/ShareButtons";
 import { getCategory } from "@/lib/types";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,6 +34,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const related = await listPublished({ category: a.category, limit: 3, excludeIds: [a.id] });
   const cat = getCategory(a.category);
+  const url = `${siteUrl()}/noticia/${a.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -40,6 +42,7 @@ export default async function ArticlePage({ params }: Props) {
     headline: a.title,
     description: a.subtitle,
     datePublished: a.published_at,
+    dateModified: a.updated_at ?? a.published_at,
     image: a.image_url ? [a.image_url] : undefined,
     articleSection: cat?.name,
     publisher: { "@type": "Organization", name: "moqueca.news", url: siteUrl() },
@@ -48,6 +51,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
+      <ViewTracker id={a.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="max-w-3xl mx-auto">
         <nav className="text-xs text-muted mb-3">
@@ -62,6 +66,11 @@ export default async function ArticlePage({ params }: Props) {
           <span className="font-semibold text-foreground">Redação moqueca.news</span>
           {a.city && <span>· {a.city}</span>}
           <span>· {formatDateTime(a.published_at)}</span>
+          {a.updated_at && <span>· Atualizado {timeAgo(a.updated_at)}</span>}
+          <span>· {readingMinutes(a.body)} min de leitura</span>
+        </div>
+        <div className="mt-4">
+          <ShareButtons url={url} title={a.title} />
         </div>
 
         <figure className="my-6">
@@ -88,6 +97,10 @@ export default async function ArticlePage({ params }: Props) {
             )}
           </aside>
         )}
+
+        <div className="mt-8 pt-6 border-t border-line">
+          <ShareButtons url={url} title={a.title} />
+        </div>
 
         {a.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-6">

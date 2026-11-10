@@ -35,6 +35,13 @@ export async function toggleFeaturedAction(id: string) {
   refresh();
 }
 
+export async function toggleBreakingAction(id: string) {
+  await requireAdmin();
+  const a = await getById(id);
+  if (a) await updateArticle(id, { breaking: !a.breaking });
+  refresh();
+}
+
 export async function deleteAction(id: string) {
   await requireAdmin();
   await deleteArticle(id);
@@ -76,7 +83,13 @@ export async function saveArticleAction(form: FormData) {
 
   let articleId = id;
   if (id) {
-    await updateArticle(id, { ...fields, ...(intent === "publish" ? { status: "published" as const } : {}) });
+    const current = await getById(id);
+    await updateArticle(id, {
+      ...fields,
+      ...(intent === "publish" ? { status: "published" as const } : {}),
+      // notícia já publicada que foi editada ganha o selo "Atualizado há..."
+      ...(current?.status === "published" ? { updated_at: new Date().toISOString() } : {}),
+    });
   } else {
     const created = await createArticle({
       ...fields,

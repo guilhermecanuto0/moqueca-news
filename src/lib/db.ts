@@ -126,6 +126,62 @@ export async function getBySlug(slug: string, includeUnpublished = false): Promi
   return data as Article | null;
 }
 
+/** Mais lidas dos últimos `days` dias */
+export async function listMostRead(limit = 5, days = 3): Promise<Article[]> {
+  const since = new Date(Date.now() - days * 86400_000).toISOString();
+  if (isDemoMode()) {
+    return (await readLocal())
+      .filter((a) => a.status === "published" && (a.published_at ?? "") >= since && (a.views ?? 0) > 0)
+      .sort((a, b) => (b.views ?? 0) - (a.views ?? 0))
+      .slice(0, limit);
+  }
+  const { data, error } = await sb()
+    .from("articles")
+    .select("*")
+    .eq("status", "published")
+    .gte("published_at", since)
+    .gt("views", 0)
+    .order("views", { ascending: false })
+    .limit(limit);
+  if (error) return []; // antes da migração 002 a coluna não existe
+  return data as Article[];
+}
+
+/** Notícia urgente mais recente (últimas 12 horas) */
+export async function getBreaking(): Promise<Article | null> {
+  const since = new Date(Date.now() - 12 * 3600_000).toISOString();
+  if (isDemoMode()) {
+    return (
+      (await readLocal())
+        .filter((a) => a.status === "published" && a.breaking && (a.published_at ?? "") >= since)
+        .sort(byPublishedDesc)[0] ?? null
+    );
+  }
+  const { data, error } = await sb()
+    .from("articles")
+    .select("*")
+    .eq("status", "published")
+    .eq("breaking", true)
+    .gte("published_at", since)
+    .order("published_at", { ascending: false })
+    .limit(1);
+  if (error) return null;
+  return (data?.[0] as Article) ?? null;
+}
+
+export async function incrementViews(id: string): Promise<void> {
+  if (isDemoMode()) {
+    const rows = await readLocal();
+    const a = rows.find((x) => x.id === id && x.status === "published");
+    if (a) {
+      a.views = (a.views ?? 0) + 1;
+      await writeLocal(rows);
+    }
+    return;
+  }
+  await sb().rpc("increment_views", { p_id: id });
+}
+
 // ---------------------------------------------------------------- API do admin
 
 export async function listByStatus(status: ArticleStatus, limit = 100): Promise<Article[]> {
@@ -169,7 +225,7 @@ export async function getById(id: string): Promise<Article | null> {
 }
 
 export async function createArticle(input: NewArticle): Promise<Article> {
-  const row: Article = {
+  const row = {
     ...input,
     id: randomUUID(),
     slug: input.slug ?? uniqueSlug(input.title),
@@ -177,10 +233,11 @@ export async function createArticle(input: NewArticle): Promise<Article> {
     published_at: input.status === "published" ? new Date().toISOString() : null,
   };
   if (isDemoMode()) {
+    const full: Article = { ...row, updated_at: null, views: 0, breaking: false };
     const rows = await readLocal();
-    rows.push(row);
+    rows.push(full);
     await writeLocal(rows);
-    return row;
+    return full;
   }
   const { data, error } = await sb().from("articles").insert(row).select().single();
   if (error) throw new Error(error.message);

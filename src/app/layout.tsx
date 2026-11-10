@@ -3,6 +3,9 @@ import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BreakingBar } from "@/components/BreakingBar";
+import { CookieBanner } from "@/components/CookieBanner";
+import { Analytics } from "@vercel/analytics/next";
 import { isDemoMode } from "@/lib/db";
 import { siteUrl } from "@/lib/utils";
 
@@ -33,8 +36,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         )}
         <Header />
+        <BreakingBar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

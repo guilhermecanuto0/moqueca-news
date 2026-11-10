@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { countByStatus, isDemoMode, listByStatus } from "@/lib/db";
 import { getCategory, type Article, type ArticleStatus } from "@/lib/types";
 import { paragraphs, timeAgo } from "@/lib/utils";
-import { deleteAction, logoutAction, setStatusAction, toggleFeaturedAction } from "./actions";
+import { deleteAction, logoutAction, setStatusAction, toggleBreakingAction, toggleFeaturedAction } from "./actions";
 import { IngestButton, LoginForm, SubmitButton } from "./client";
 
 export const metadata: Metadata = { title: "Painel", robots: { index: false } };
@@ -104,6 +104,10 @@ function AdminCard({ a }: { a: Article }) {
           <span className="rounded bg-stone-100 text-stone-700 px-1.5 py-0.5">relevância ES {a.relevance}/10</span>
         )}
         {a.featured && <span className="rounded bg-brand text-white px-1.5 py-0.5">destaque</span>}
+        {a.breaking && <span className="rounded bg-red-600 text-white px-1.5 py-0.5 font-bold">URGENTE</span>}
+        {a.status === "published" && (a.views ?? 0) > 0 && (
+          <span className="rounded bg-stone-100 text-stone-700 px-1.5 py-0.5">{a.views} leituras</span>
+        )}
       </div>
       <h2 className="headline text-xl font-bold leading-snug mt-2">{a.title}</h2>
       <p className="text-sm text-muted mt-1">{a.subtitle}</p>
@@ -141,6 +145,11 @@ function AdminCard({ a }: { a: Article }) {
             <form action={toggleFeaturedAction.bind(null, a.id)}>
               <SubmitButton className="h-9 px-4 rounded-lg border border-line text-sm font-semibold hover:border-foreground">
                 {a.featured ? "Tirar do destaque" : "★ Destacar na capa"}
+              </SubmitButton>
+            </form>
+            <form action={toggleBreakingAction.bind(null, a.id)}>
+              <SubmitButton className="h-9 px-4 rounded-lg border border-line text-sm font-semibold hover:border-red-600">
+                {a.breaking ? "Tirar de urgente" : "⚡ Marcar urgente"}
               </SubmitButton>
             </form>
             <form action={setStatusAction.bind(null, a.id, "pending")}>

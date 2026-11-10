@@ -227,6 +227,9 @@ export function seedArticles(): Article[] {
       relevance: null,
       created_at: date,
       published_at: status === "published" ? date : null,
+      updated_at: null,
+      views: Math.round(Math.random() * 500),
+      breaking: false,
     };
   });
 }
