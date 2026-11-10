@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBySlug, listPublished } from "@/lib/db";
-import { ArticleCard, ArticleImage, CategoryTag, SectionTitle } from "@/components/ArticleCard";
+import { getBySlug, listMostRead, listPublished } from "@/lib/db";
+import { ArticleImage, ArticleRow, CardGrid, CategoryTag, SectionTitle, TimelineRow } from "@/components/ArticleCard";
 import { formatDateTime, paragraphs, readingMinutes, siteUrl, timeAgo } from "@/lib/utils";
 import { ShareButtons, ViewTracker } from "@/components/ShareButtons";
 import { getCategory } from "@/lib/types";
@@ -32,7 +32,11 @@ export default async function ArticlePage({ params }: Props) {
   const a = await getBySlug(slug);
   if (!a) notFound();
 
-  const related = await listPublished({ category: a.category, limit: 3, excludeIds: [a.id] });
+  const [related, mostRead, latest] = await Promise.all([
+    listPublished({ category: a.category, limit: 4, excludeIds: [a.id] }),
+    listMostRead(5),
+    listPublished({ limit: 6, excludeIds: [a.id] }),
+  ]);
   const cat = getCategory(a.category);
   const url = `${siteUrl()}/noticia/${a.slug}`;
 
@@ -53,7 +57,8 @@ export default async function ArticlePage({ params }: Props) {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <ViewTracker id={a.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="max-w-3xl mx-auto">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article className="max-w-3xl w-full mx-auto lg:mx-0">
         <nav className="text-xs text-muted mb-3">
           <Link href="/" className="hover:underline">
             Início
@@ -122,14 +127,38 @@ export default async function ArticlePage({ params }: Props) {
         )}
       </article>
 
+      {/* coluna lateral (só no computador) */}
+      <aside className="hidden lg:block">
+        <div className="sticky top-28 space-y-10">
+          {mostRead.filter((m) => m.id !== a.id).length > 0 && (
+            <div>
+              <SectionTitle>Mais lidas</SectionTitle>
+              {mostRead
+                .filter((m) => m.id !== a.id)
+                .slice(0, 4)
+                .map((m, i) => (
+                  <ArticleRow key={m.id} article={m} index={i} />
+                ))}
+            </div>
+          )}
+          {latest.length > 0 && (
+            <div className="rounded-xl bg-surface border border-line p-4">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider mb-1">Últimas</h2>
+              <div className="divide-y divide-line">
+                {latest.slice(0, 5).map((l) => (
+                  <TimelineRow key={l.id} article={l} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+      </div>
+
       {related.length > 0 && (
         <section className="mt-16">
           <SectionTitle href={`/${a.category}`}>Mais em {cat?.name}</SectionTitle>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {related.map((r) => (
-              <ArticleCard key={r.id} article={r} />
-            ))}
-          </div>
+          <CardGrid articles={related} maxCols={4} />
         </section>
       )}
     </div>

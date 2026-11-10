@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: classes funcionam com data-theme="dark" (botão) ou preferência do sistema */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
   /* cores da bandeira do Espírito Santo: azul-turquesa, branco e rosa */
   --background: #f6fbfc;
@@ -7,12 +10,29 @@
   --foreground: #0b1f2a;
   --muted: #557079;
   --line: #d7ecf0;
+  --skeleton: #e6f2f5;
   --brand: #ec3f97; /* rosa */
   --brand-dark: #c92a7c;
   --brand-text: #d61f7e; /* rosa legível em texto pequeno */
   --sea: #40c3d6; /* turquesa */
   --sea-light: #36c7dd;
   --sea-dark: #0e8fa3; /* turquesa legível em texto */
+  /* azul-marinho fixo (rodapé, barra do topo) — não muda no modo escuro */
+  --ink: #0b1f2a;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: #08161e;
+  --surface: #0f2330;
+  --foreground: #e8f4f7;
+  --muted: #93b0b9;
+  --line: #1d3a48;
+  --skeleton: #16303d;
+  --brand-text: #ff6fb3;
+  --sea-dark: #5fd3e3;
+  --ink: #050f15;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -21,18 +41,21 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-skeleton: var(--skeleton);
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-brand-text: var(--brand-text);
   --color-sea: var(--sea);
   --color-sea-light: var(--sea-light);
   --color-sea-dark: var(--sea-dark);
+  --color-ink: var(--ink);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-serif);
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -57,4 +80,27 @@ body {
   margin-bottom: 1.25rem;
   font-size: 1.125rem;
   line-height: 1.8;
+}
+
+/* brilho de carregamento (skeleton) atrás das imagens e nos blocos de loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton) 0%, var(--line) 50%, var(--skeleton) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

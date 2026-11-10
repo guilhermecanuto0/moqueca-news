@@ -96,17 +96,17 @@ function AdminCard({ a }: { a: Article }) {
         {a.city && <span className="text-muted">· {a.city}</span>}
         <span className="text-muted">· {timeAgo(a.published_at ?? a.created_at)}</span>
         {a.ai_generated ? (
-          <span className="rounded bg-cyan-50 text-cyan-800 px-1.5 py-0.5">reescrita por IA</span>
+          <span className="rounded bg-sea/15 text-sea-dark px-1.5 py-0.5">reescrita por IA</span>
         ) : a.source_url ? (
-          <span className="rounded bg-amber-50 text-amber-800 px-1.5 py-0.5">rascunho bruto — revise o texto</span>
+          <span className="rounded bg-amber-400/15 text-amber-700 dark:text-amber-300 px-1.5 py-0.5">rascunho bruto — revise o texto</span>
         ) : null}
         {a.relevance !== null && (
-          <span className="rounded bg-stone-100 text-stone-700 px-1.5 py-0.5">relevância ES {a.relevance}/10</span>
+          <span className="rounded bg-line text-muted px-1.5 py-0.5">relevância ES {a.relevance}/10</span>
         )}
         {a.featured && <span className="rounded bg-brand text-white px-1.5 py-0.5">destaque</span>}
         {a.breaking && <span className="rounded bg-red-600 text-white px-1.5 py-0.5 font-bold">URGENTE</span>}
         {a.status === "published" && (a.views ?? 0) > 0 && (
-          <span className="rounded bg-stone-100 text-stone-700 px-1.5 py-0.5">{a.views} leituras</span>
+          <span className="rounded bg-line text-muted px-1.5 py-0.5">{a.views} leituras</span>
         )}
       </div>
       <h2 className="headline text-xl font-bold leading-snug mt-2">{a.title}</h2>
