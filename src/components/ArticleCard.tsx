@@ -22,7 +22,13 @@ export function ArticleImage({ article, className = "" }: { article: Article; cl
   if (article.image_url) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={article.image_url} alt="" className={`object-cover w-full h-full bg-line ${className}`} loading="lazy" />
+      <img
+        src={article.image_url}
+        alt=""
+        referrerPolicy="no-referrer"
+        className={`object-cover w-full h-full bg-line ${className}`}
+        loading="lazy"
+      />
     );
   }
   const color = c?.color ?? "#ec3f97";

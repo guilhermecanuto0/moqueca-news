@@ -1,6 +1,6 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { SOURCES, MAX_AGE_HOURS, type Source } from "./sources";
+import { SOURCES, MAX_AGE_HOURS, imageCredit, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
 import { stripHtml } from "./utils";
@@ -66,21 +66,40 @@ export async function fetchFeed(source: Source): Promise<FeedItem[]> {
   });
 }
 
-/** Busca o texto da matéria original (só os parágrafos) para a IA ter os fatos completos */
-async function fetchArticleText(item: FeedItem): Promise<string> {
+const decodeEntities = (s: string) => s.replace(/&amp;/g, "&").replace(/&#0?38;/g, "&").replace(/&quot;/g, '"');
+
+/** Foto principal da página (og:image / twitter:image) */
+export function pageImage(html: string): string | null {
+  const metas = html.match(/<meta[^>]+>/gi) ?? [];
+  for (const key of ["og:image", "og:image:url", "twitter:image"]) {
+    const tag = metas.find((m) => new RegExp(`(property|name)=["']${key}["']`, "i").test(m));
+    const content = tag?.match(/content=["']([^"']+)["']/i)?.[1];
+    if (content && /^https?:/i.test(content)) return decodeEntities(content.trim());
+  }
+  return null;
+}
+
+/**
+ * Busca o texto da matéria original (só os parágrafos) para a IA ter os fatos completos,
+ * e a foto principal quando o RSS não traz uma.
+ */
+async function fetchArticle(item: FeedItem): Promise<{ text: string; image: string | null }> {
   let html = item.contentHtml;
-  if (stripHtml(html).length < 800) {
+  let image = item.image ? decodeEntities(item.image) : null;
+  if (stripHtml(html).length < 800 || !image) {
     try {
-      html = await fetchText(item.link, 10000);
+      const page = await fetchText(item.link, 10000);
+      image ??= pageImage(page);
+      if (stripHtml(html).length < 800) html = page;
     } catch {
-      /* segue só com o resumo do RSS */
+      /* segue só com o que veio no RSS */
     }
   }
   const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
     .map((m) => stripHtml(m[1]))
     .filter((p) => p.length > 40);
   const joined = paras.length ? paras.join("\n\n") : stripHtml(html);
-  return joined.slice(0, 8000) || item.summary;
+  return { text: joined.slice(0, 8000) || item.summary, image };
 }
 
 function interleave(groups: FeedItem[][]): FeedItem[] {
@@ -115,12 +134,11 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
 
   for (const item of todo.slice(0, maxPerRun)) {
     try {
-      const sourceText = await fetchArticleText(item);
+      const { text: sourceText, image } = await fetchArticle(item);
       const ai = await rewriteWithAI(item, sourceText);
-      const image = item.source.useImages ? item.image : null;
       const base = {
         image_url: image,
-        image_credit: image ? item.source.imageCredit ?? null : null,
+        image_credit: image ? imageCredit(item.source.name) : null,
         source_name: item.source.name,
         source_url: item.link,
         featured: false,
