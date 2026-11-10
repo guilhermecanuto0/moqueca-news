@@ -33,7 +33,8 @@ Regras:
 - Em casos de crimes, preserve a presunção de inocência ("suspeito", "investigado") e não exponha vítimas menores de idade.
 - Editorias: "grande-vitoria" (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari, Fundão), "interior" (demais cidades do ES), "espirito-santo" (assuntos do Estado como um todo), "politica", "economia", "brasil" (nacional geral), "esportes", "cultura".
 - Títulos e linha fina com maiúscula só na primeira palavra e em nomes próprios (padrão da imprensa brasileira), nunca "Title Case".
-- relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse. Notícias nacionais sem ligação direta com o ES ficam no máximo em 6, salvo fatos de enorme repercussão no país.`;
+- relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse. Notícias nacionais sem ligação direta com o ES ficam no máximo em 6, salvo fatos de enorme repercussão no país.
+- Fofoca de celebridades, vida pessoal de famosos, moda, "looks", tendências de consumo, brinquedos/colecionáveis, horóscopo e curiosidades sem interesse público: nota no máximo 3 (a menos que envolvam diretamente o ES e tenham relevância real para o capixaba).`;
 
 let client: GoogleGenAI | null = null;
 
