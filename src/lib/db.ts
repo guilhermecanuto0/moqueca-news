@@ -91,7 +91,7 @@ export async function listPublished(opts: ListOptions = {}): Promise<Article[]> 
   if (q) query = query.textSearch("search", q, { type: "websearch", config: "portuguese" });
   if (excludeIds.length) query = query.not("id", "in", `(${excludeIds.join(",")})`);
   const { data, error } = await query;
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article[];
 }
 
@@ -109,7 +109,7 @@ export async function getFeatured(limit = 3): Promise<Article[]> {
     .eq("featured", true)
     .order("published_at", { ascending: false })
     .limit(limit);
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article[];
 }
 
@@ -122,7 +122,7 @@ export async function getBySlug(slug: string, includeUnpublished = false): Promi
   let query = sb().from("articles").select("*").eq("slug", slug);
   if (!includeUnpublished) query = query.eq("status", "published");
   const { data, error } = await query.maybeSingle();
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article | null;
 }
 
@@ -141,7 +141,7 @@ export async function listByStatus(status: ArticleStatus, limit = 100): Promise<
     .eq("status", status)
     .order(status === "published" ? "published_at" : "created_at", { ascending: false })
     .limit(limit);
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article[];
 }
 
@@ -164,7 +164,7 @@ export async function countByStatus(): Promise<Record<ArticleStatus, number>> {
 export async function getById(id: string): Promise<Article | null> {
   if (isDemoMode()) return (await readLocal()).find((a) => a.id === id) ?? null;
   const { data, error } = await sb().from("articles").select("*").eq("id", id).maybeSingle();
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article | null;
 }
 
@@ -183,7 +183,7 @@ export async function createArticle(input: NewArticle): Promise<Article> {
     return row;
   }
   const { data, error } = await sb().from("articles").insert(row).select().single();
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article;
 }
 
@@ -202,7 +202,7 @@ export async function updateArticle(id: string, patch: Partial<Article>): Promis
     return rows[i];
   }
   const { data, error } = await sb().from("articles").update(next).eq("id", id).select().single();
-  if (error) throw error;
+  if (error) throw new Error(error.message);
   return data as Article;
 }
 
@@ -212,7 +212,7 @@ export async function deleteArticle(id: string): Promise<void> {
     return;
   }
   const { error } = await sb().from("articles").delete().eq("id", id);
-  if (error) throw error;
+  if (error) throw new Error(error.message);
 }
 
 /** Quais destes links de origem já existem no banco (para não duplicar) */
@@ -222,7 +222,15 @@ export async function existingSourceUrls(urls: string[]): Promise<Set<string>> {
     const all = new Set((await readLocal()).map((a) => a.source_url));
     return new Set(urls.filter((u) => all.has(u)));
   }
-  const { data, error } = await sb().from("articles").select("source_url").in("source_url", urls);
-  if (error) throw error;
-  return new Set((data ?? []).map((r) => r.source_url as string));
+  // Consulta em lotes para a URL da requisição não ficar grande demais
+  const found = new Set<string>();
+  for (let i = 0; i < urls.length; i += 30) {
+    const { data, error } = await sb()
+      .from("articles")
+      .select("source_url")
+      .in("source_url", urls.slice(i, i + 30));
+    if (error) throw new Error(error.message);
+    for (const r of data ?? []) found.add(r.source_url as string);
+  }
+  return found;
 }

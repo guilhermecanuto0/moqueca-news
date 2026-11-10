@@ -1,6 +1,5 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { CATEGORY_SLUGS } from "./types";
 import type { FeedItem } from "./ingest";
@@ -20,6 +19,8 @@ const RewriteSchema = z.object({
 
 export type Rewrite = z.infer<typeof RewriteSchema>;
 
+const RESPONSE_SCHEMA = z.toJSONSchema(RewriteSchema);
+
 const SYSTEM = `Você é editor do moqueca.news, portal de notícias focado no Espírito Santo (ES) com as notícias mais importantes do Brasil.
 
 Sua tarefa: a partir do texto de uma matéria de outro veículo, escrever uma NOTA ORIGINAL do moqueca.news.
@@ -31,27 +32,35 @@ Regras:
 - Não mencione o veículo de origem no corpo do texto (o site cita a fonte automaticamente abaixo da matéria).
 - Em casos de crimes, preserve a presunção de inocência ("suspeito", "investigado") e não exponha vítimas menores de idade.
 - Editorias: "grande-vitoria" (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari, Fundão), "interior" (demais cidades do ES), "espirito-santo" (assuntos do Estado como um todo), "politica", "economia", "brasil" (nacional geral), "esportes", "cultura".
-- relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse.`;
+- Títulos e linha fina com maiúscula só na primeira palavra e em nomes próprios (padrão da imprensa brasileira), nunca "Title Case".
+- relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse. Notícias nacionais sem ligação direta com o ES ficam no máximo em 6, salvo fatos de enorme repercussão no país.`;
 
-let client: Anthropic | null = null;
+let client: GoogleGenAI | null = null;
 
 export function aiEnabled() {
-  return !!process.env.ANTHROPIC_API_KEY;
+  return !!process.env.GEMINI_API_KEY;
 }
 
 export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise<Rewrite | null> {
   if (!aiEnabled()) return null;
-  client ??= new Anthropic();
+  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
 
-  const response = await client.messages.parse({
-    model: process.env.CLAUDE_MODEL || "claude-opus-5-5",
-    max_tokens: 16000,
-    system: SYSTEM,
-    output_config: { effort: "low", format: zodOutputFormat(RewriteSchema) },
-    messages: [
-      {
-        role: "user",
-        content: `Fonte: ${item.source.name}
+  const prompt = buildPrompt(item, sourceText);
+  // Tenta o modelo configurado e, se estiver sobrecarregado, os alternativos
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-2.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"])];
+  let lastError: unknown;
+  for (const model of models) {
+    try {
+      return await callModel(model, prompt);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError;
+}
+
+function buildPrompt(item: FeedItem, sourceText: string) {
+  return `Fonte: ${item.source.name}
 Título original: ${item.title}
 Publicado em: ${item.publishedAt?.toISOString() ?? "desconhecido"}
 Categorias na fonte: ${item.feedCategories.join(", ") || "—"}
@@ -59,13 +68,25 @@ Categorias na fonte: ${item.feedCategories.join(", ") || "—"}
 Texto-fonte:
 """
 ${sourceText}
-"""`,
-      },
-    ],
+"""`;
+}
+
+async function callModel(model: string, contents: string): Promise<Rewrite | null> {
+  const response = await client!.models.generateContent({
+    model,
+    contents,
+    config: {
+      systemInstruction: SYSTEM,
+      responseMimeType: "application/json",
+      responseJsonSchema: RESPONSE_SCHEMA,
+    },
   });
 
-  if (response.stop_reason === "refusal" || !response.parsed_output) return null;
-  const out = response.parsed_output;
+  const raw = response.text;
+  if (!raw) return null;
+  const parsed = RewriteSchema.safeParse(JSON.parse(raw));
+  if (!parsed.success) return null;
+  const out = parsed.data;
   return {
     ...out,
     relevance: Math.max(0, Math.min(10, Math.round(out.relevance))),

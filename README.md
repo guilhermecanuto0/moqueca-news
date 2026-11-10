@@ -23,7 +23,7 @@ Sem Supabase configurado, o site roda em **modo demonstração** com banco local
 
 1. **Supabase**: crie o projeto, abra o SQL Editor e rode `supabase/schema.sql`.
    Copie a `Project URL` e a `service_role key` (Settings → API) para as variáveis de ambiente.
-2. **Chave da IA**: crie em console.anthropic.com e coloque em `ANTHROPIC_API_KEY`.
+2. **Chave da IA**: crie grátis em aistudio.google.com (Get API key) e coloque em `GEMINI_API_KEY`.
 3. **Vercel**: importe o repositório do GitHub, cadastre as variáveis do `.env.example` e faça o deploy.
 4. **Domínio**: em Vercel → Settings → Domains, adicione `moqueca.news` e aponte o DNS no registrador.
 5. **Agendador**: no Supabase, rode a parte final (comentada) do `schema.sql` com seu domínio e `CRON_SECRET`.
@@ -36,6 +36,6 @@ Sem Supabase configurado, o site roda em **modo demonstração** com banco local
 | `ADMIN_PASSWORD` | senha do painel `/admin` |
 | `CRON_SECRET` | protege `/api/ingest` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | banco de dados |
-| `ANTHROPIC_API_KEY`, `CLAUDE_MODEL` | reescrita por IA |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | reescrita por IA |
 | `INGEST_MAX_PER_RUN` | máximo de notícias novas por rodada (padrão 8) |
 | `NEXT_PUBLIC_SITE_URL` | `https://moqueca.news` em produção |
