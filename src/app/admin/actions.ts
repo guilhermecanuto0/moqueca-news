@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { login, logout, requireAdmin } from "@/lib/auth";
 import { createArticle, deleteArticle, getById, updateArticle } from "@/lib/db";
 import { runIngest } from "@/lib/ingest";
+import { publishToInstagram } from "@/lib/social";
 import { CATEGORY_SLUGS, type ArticleStatus, type CategorySlug } from "@/lib/types";
 
 export async function loginAction(_prev: string | null, form: FormData): Promise<string | null> {
@@ -33,6 +34,35 @@ export async function toggleFeaturedAction(id: string) {
   const a = await getById(id);
   if (a) await updateArticle(id, { featured: !a.featured });
   refresh();
+}
+
+/** Publica a notícia no feed e nos stories do Instagram. Devolve uma mensagem para o painel. */
+export async function instagramAction(id: string, alsoPublishSite = false): Promise<string> {
+  await requireAdmin();
+  let a = await getById(id);
+  if (!a) return "Notícia não encontrada";
+  if (alsoPublishSite && a.status !== "published") {
+    a = await updateArticle(id, { status: "published" });
+    refresh();
+  }
+  if (a.status !== "published") return "Publique a notícia no site antes de postar no Instagram";
+  if (a.ig_posted_at) return "Esta notícia já foi postada no Instagram";
+  try {
+    const r = await publishToInstagram(a);
+    try {
+      await updateArticle(id, {
+        ig_feed_post_id: r.feedPostId,
+        ig_story_post_id: r.storyPostId,
+        ig_posted_at: new Date().toISOString(),
+      });
+    } catch {
+      /* colunas ig_* ainda não criadas (migration-003): segue sem registrar */
+    }
+    refresh();
+    return `✓ Enviada para @${r.username}: post no feed + story. Aparece no Instagram em instantes.`;
+  } catch (e) {
+    return `Erro ao postar: ${(e as Error).message}`;
+  }
 }
 
 export async function toggleBreakingAction(id: string) {

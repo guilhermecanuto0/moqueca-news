@@ -26,9 +26,16 @@ export interface Article {
   views: number;
   /** Aparece na faixa URGENTE do topo */
   breaking: boolean;
+  /** Publicações no Instagram (via WoopSocial) */
+  ig_feed_post_id?: string | null;
+  ig_story_post_id?: string | null;
+  ig_posted_at?: string | null;
 }
 
-export type NewArticle = Omit<Article, "id" | "slug" | "created_at" | "published_at" | "updated_at" | "views" | "breaking"> & {
+export type NewArticle = Omit<
+  Article,
+  "id" | "slug" | "created_at" | "published_at" | "updated_at" | "views" | "breaking" | "ig_feed_post_id" | "ig_story_post_id" | "ig_posted_at"
+> & {
   slug?: string;
 };
 

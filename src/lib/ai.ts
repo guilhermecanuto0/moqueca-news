@@ -98,3 +98,55 @@ async function callModel(model: string, contents: string): Promise<Rewrite | nul
     tags: out.tags.slice(0, 5),
   };
 }
+
+// ---------------------------------------------------------------- legenda do Instagram
+
+const CAPTION_SYSTEM = `Você escreve legendas de Instagram para o moqueca.news, portal de notícias do Espírito Santo.
+Formato obrigatório:
+- 1ª linha: um emoji relacionado + o título curto da notícia (pode resumir).
+- Linha em branco, depois 2 a 3 frases curtas resumindo o essencial, só com fatos do texto.
+- Linha em branco, depois: "📲 Leia completo: link na bio"
+- Linha em branco, depois 4 a 6 hashtags, sempre incluindo #moquecanews e #ES (sem acentos nas hashtags).
+Tom: direto, informativo, sem sensacionalismo, sem "você não vai acreditar". Até 600 caracteres.`;
+
+function slugTag(t: string) {
+  return t
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^A-Za-z0-9]/g, "");
+}
+
+/** Legenda padrão, usada quando a IA não está disponível */
+export function fallbackCaption(a: { title: string; subtitle: string; tags: string[]; city: string | null }) {
+  const tags = ["moquecanews", "ES", "EspiritoSanto", a.city ? slugTag(a.city) : "", ...a.tags.map(slugTag)]
+    .filter(Boolean)
+    .filter((t, i, arr) => arr.indexOf(t) === i)
+    .slice(0, 6);
+  return `🌊 ${a.title}\n\n${a.subtitle}\n\n📲 Leia completo: link na bio\n\n${tags.map((t) => `#${t}`).join(" ")}`;
+}
+
+export async function instagramCaption(a: {
+  title: string;
+  subtitle: string;
+  body: string;
+  tags: string[];
+  city: string | null;
+}): Promise<string> {
+  if (!aiEnabled()) return fallbackCaption(a);
+  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());
+  for (const model of models) {
+    try {
+      const r = await client.models.generateContent({
+        model,
+        contents: `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\n\nTexto:\n${a.body.slice(0, 3000)}`,
+        config: { systemInstruction: CAPTION_SYSTEM },
+      });
+      const text = r.text?.trim();
+      if (text && text.length > 40) return text.slice(0, 2100);
+    } catch {
+      /* tenta o próximo modelo */
+    }
+  }
+  return fallbackCaption(a);
+}

@@ -5,7 +5,7 @@ import { countByStatus, isDemoMode, listByStatus } from "@/lib/db";
 import { getCategory, type Article, type ArticleStatus } from "@/lib/types";
 import { paragraphs, timeAgo } from "@/lib/utils";
 import { deleteAction, logoutAction, setStatusAction, toggleBreakingAction, toggleFeaturedAction } from "./actions";
-import { IngestButton, LoginForm, SubmitButton } from "./client";
+import { IngestButton, InstagramButton, LoginForm, SubmitButton } from "./client";
 
 export const metadata: Metadata = { title: "Painel", robots: { index: false } };
 
@@ -105,6 +105,11 @@ function AdminCard({ a }: { a: Article }) {
         )}
         {a.featured && <span className="rounded bg-brand text-white px-1.5 py-0.5">destaque</span>}
         {a.breaking && <span className="rounded bg-red-600 text-white px-1.5 py-0.5 font-bold">URGENTE</span>}
+        {a.ig_posted_at && (
+          <span className="rounded bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white px-1.5 py-0.5 font-semibold">
+            no Instagram
+          </span>
+        )}
         {a.status === "published" && (a.views ?? 0) > 0 && (
           <span className="rounded bg-line text-muted px-1.5 py-0.5">{a.views} leituras</span>
         )}
@@ -120,13 +125,29 @@ function AdminCard({ a }: { a: Article }) {
           </a>
         </p>
       )}
-      <div className="flex flex-wrap gap-2 mt-4">
+      <div className="flex flex-wrap gap-3 text-xs mt-2">
+        <a href={`/api/social/${a.id}/feed.jpg`} target="_blank" className="text-brand-text hover:underline">
+          Ver arte do post
+        </a>
+        <a href={`/api/social/${a.id}/story.jpg`} target="_blank" className="text-brand-text hover:underline">
+          Ver arte do story
+        </a>
+      </div>
+      <div className="flex flex-wrap items-start gap-2 mt-4">
         {a.status !== "published" && (
           <form action={setStatusAction.bind(null, a.id, "published")}>
             <SubmitButton className="h-9 px-4 rounded-lg bg-green-700 text-white text-sm font-semibold hover:bg-green-800">
               ✓ Aprovar e publicar
             </SubmitButton>
           </form>
+        )}
+        {a.status !== "published" && (
+          <InstagramButton
+            id={a.id}
+            approve
+            label="✓ Aprovar + Instagram"
+            className="h-9 px-4 rounded-lg bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white text-sm font-semibold hover:opacity-90"
+          />
         )}
         <Link
           href={`/admin/editar/${a.id}`}
@@ -142,6 +163,13 @@ function AdminCard({ a }: { a: Article }) {
             >
               Ver no site
             </Link>
+            {!a.ig_posted_at && (
+              <InstagramButton
+                id={a.id}
+                label="📲 Postar no Instagram"
+                className="h-9 px-4 rounded-lg bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white text-sm font-semibold hover:opacity-90"
+              />
+            )}
             <form action={toggleFeaturedAction.bind(null, a.id)}>
               <SubmitButton className="h-9 px-4 rounded-lg border border-line text-sm font-semibold hover:border-foreground">
                 {a.featured ? "Tirar do destaque" : "★ Destacar na capa"}
