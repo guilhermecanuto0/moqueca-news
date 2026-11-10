@@ -27,7 +27,7 @@ Sem Supabase configurado, o site roda em **modo demonstração** com banco local
 3. **Vercel**: importe o repositório do GitHub, cadastre as variáveis do `.env.example` e faça o deploy.
 4. **Domínio**: em Vercel → Settings → Domains, adicione `moqueca.news` e aponte o DNS no registrador.
 5. **Agendador**: no Supabase, rode a parte final (comentada) do `schema.sql` com seu domínio e `CRON_SECRET`.
-   O robô passa a rodar a cada 30 minutos.
+   O robô passa a rodar a cada 2 horas, das 6h às 22h (horário de Brasília).
 
 ## Variáveis de ambiente
 
@@ -37,5 +37,6 @@ Sem Supabase configurado, o site roda em **modo demonstração** com banco local
 | `CRON_SECRET` | protege `/api/ingest` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | banco de dados |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | reescrita por IA |
-| `INGEST_MAX_PER_RUN` | máximo de notícias novas por rodada (padrão 8) |
+| `INGEST_MAX_PER_RUN` | máximo de notícias novas por rodada (padrão 6) |
+| `INGEST_MIN_RELEVANCE` | nota mínima (0–10) para entrar na fila de aprovação (padrão 6) |
 | `NEXT_PUBLIC_SITE_URL` | `https://moqueca.news` em produção |

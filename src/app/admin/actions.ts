@@ -46,6 +46,7 @@ export async function ingestAction(): Promise<string> {
   const r = await runIngest();
   refresh();
   const parts = [`${r.created} nova(s) notícia(s) na fila de aprovação`];
+  if (r.discarded) parts.push(`${r.discarded} descartada(s) por baixa relevância (veja em Rejeitadas)`);
   if (r.skipped) parts.push(`${r.skipped} já existiam ou eram antigas`);
   if (!r.aiEnabled) parts.push("IA desligada: textos entraram como rascunho bruto");
   if (r.errors.length) parts.push(`${r.errors.length} erro(s): ${r.errors.slice(0, 2).join("; ")}`);

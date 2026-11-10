@@ -109,7 +109,10 @@ function interleave(groups: FeedItem[][]): FeedItem[] {
   return out;
 }
 
-export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 8): Promise<IngestResult> {
+/** Notícias com nota abaixo disso vão direto para "Rejeitadas" (dá para resgatar no painel) */
+const MIN_RELEVANCE = Number(process.env.INGEST_MIN_RELEVANCE) || 6;
+
+export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
   const cutoff = Date.now() - MAX_AGE_HOURS * 3600_000;
 
@@ -145,6 +148,7 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
       };
 
       if (ai) {
+        const discard = ai.skip || ai.relevance < MIN_RELEVANCE;
         await createArticle({
           ...base,
           title: ai.title,
@@ -153,13 +157,13 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
           category: ai.category,
           city: ai.city,
           tags: ai.tags,
-          // Itens que a IA marcou como irrelevantes (publieditorial, horóscopo...) ficam como
-          // "rejeitados" para não serem reprocessados — você ainda pode vê-los no painel.
-          status: ai.skip ? "rejected" : "pending",
+          // Itens irrelevantes (publieditorial, horóscopo...) ou com nota baixa para o ES ficam
+          // como "rejeitados" para não serem reprocessados — você ainda pode resgatá-los no painel.
+          status: discard ? "rejected" : "pending",
           ai_generated: true,
           relevance: ai.relevance,
         });
-        if (ai.skip) result.discarded++;
+        if (discard) result.discarded++;
         else result.created++;
       } else {
         await createArticle({

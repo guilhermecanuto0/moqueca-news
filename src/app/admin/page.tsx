@@ -158,6 +158,13 @@ function AdminCard({ a }: { a: Article }) {
           </form>
         )}
         {a.status === "rejected" && (
+          <form action={setStatusAction.bind(null, a.id, "pending")}>
+            <SubmitButton className="h-9 px-4 rounded-lg border border-line text-sm font-semibold hover:border-foreground">
+              ↩ Voltar para a fila
+            </SubmitButton>
+          </form>
+        )}
+        {a.status === "rejected" && (
           <form action={deleteAction.bind(null, a.id)}>
             <SubmitButton className="h-9 px-4 rounded-lg border border-line text-sm font-semibold text-red-700 hover:border-red-700">
               Excluir de vez

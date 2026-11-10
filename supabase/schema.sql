@@ -46,7 +46,8 @@ create policy "leitura publica das publicadas" on public.articles
   using (status = 'published');
 
 -- =====================================================================
--- Agendador: chama o robô de coleta a cada 30 minutos (grátis no Supabase)
+-- Agendador: chama o robô a cada 2 horas, das 6h às 22h de Brasília (grátis no Supabase)
+-- O pg_cron usa horário UTC: 9h–23h e 1h UTC = 6h–22h em Brasília (UTC-3).
 -- Antes de rodar, troque SEU_DOMINIO e SEU_CRON_SECRET.
 -- (Rode esta parte só depois que o site estiver no ar.)
 -- =====================================================================
@@ -55,7 +56,7 @@ create policy "leitura publica das publicadas" on public.articles
 --
 -- select cron.schedule(
 --   'moqueca-ingest',
---   '*/30 * * * *',
+--   '0 1,9-23/2 * * *',
 --   $$
 --   select net.http_get(
 --     url     := 'https://SEU_DOMINIO/api/ingest',
