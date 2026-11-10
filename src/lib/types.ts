@@ -28,14 +28,14 @@ export type NewArticle = Omit<Article, "id" | "slug" | "created_at" | "published
 };
 
 export const CATEGORIES = [
-  { slug: "espirito-santo", name: "Espírito Santo", color: "#c2410c" },
-  { slug: "grande-vitoria", name: "Grande Vitória", color: "#b45309" },
-  { slug: "interior", name: "Interior", color: "#15803d" },
-  { slug: "politica", name: "Política", color: "#1d4ed8" },
-  { slug: "economia", name: "Economia", color: "#0f766e" },
-  { slug: "brasil", name: "Brasil", color: "#047857" },
-  { slug: "esportes", name: "Esportes", color: "#7c3aed" },
-  { slug: "cultura", name: "Cultura", color: "#be185d" },
+  { slug: "espirito-santo", name: "Espírito Santo", color: "#d61f7e" },
+  { slug: "grande-vitoria", name: "Grande Vitória", color: "#0e8fa3" },
+  { slug: "interior", name: "Interior", color: "#0b7a8a" },
+  { slug: "politica", name: "Política", color: "#a3196a" },
+  { slug: "economia", name: "Economia", color: "#0c6977" },
+  { slug: "brasil", name: "Brasil", color: "#1f3a5f" },
+  { slug: "esportes", name: "Esportes", color: "#c4247a" },
+  { slug: "cultura", name: "Cultura", color: "#0a8496" },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];

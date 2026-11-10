@@ -25,11 +25,11 @@ export function ArticleImage({ article, className = "" }: { article: Article; cl
       <img src={article.image_url} alt="" className={`object-cover w-full h-full bg-line ${className}`} loading="lazy" />
     );
   }
-  const color = c?.color ?? "#c2410c";
+  const color = c?.color ?? "#ec3f97";
   return (
     <div
       className={`w-full h-full relative overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(135deg, ${color} 0%, ${color}cc 55%, #0f766e 140%)` }}
+      style={{ background: `linear-gradient(135deg, ${color} 0%, ${color}dd 45%, #40c3d6 120%)` }}
       aria-hidden="true"
     >
       <svg className="absolute inset-x-0 bottom-0 w-full opacity-25" viewBox="0 0 400 80" preserveAspectRatio="none">
@@ -60,7 +60,7 @@ export function HeroCard({ article }: { article: Article }) {
       <div className="mt-4">
         <CategoryTag slug={article.category} />
         <Link href={`/noticia/${article.slug}`}>
-          <h2 className="headline text-2xl sm:text-4xl font-extrabold leading-tight mt-1 group-hover:text-brand transition-colors">
+          <h2 className="headline text-2xl sm:text-4xl font-extrabold leading-tight mt-1 group-hover:text-brand-text transition-colors">
             {article.title}
           </h2>
         </Link>
@@ -81,7 +81,7 @@ export function ArticleCard({ article }: { article: Article }) {
       <div className="mt-3">
         <CategoryTag slug={article.category} />
         <Link href={`/noticia/${article.slug}`}>
-          <h3 className="headline text-lg font-bold leading-snug mt-0.5 group-hover:text-brand transition-colors">
+          <h3 className="headline text-lg font-bold leading-snug mt-0.5 group-hover:text-brand-text transition-colors">
             {article.title}
           </h3>
         </Link>
@@ -101,7 +101,7 @@ export function ArticleRow({ article, index }: { article: Article; index?: numbe
       <div>
         <CategoryTag slug={article.category} />
         <Link href={`/noticia/${article.slug}`}>
-          <h3 className="font-semibold leading-snug group-hover:text-brand transition-colors">{article.title}</h3>
+          <h3 className="font-semibold leading-snug group-hover:text-brand-text transition-colors">{article.title}</h3>
         </Link>
         <p className="text-xs text-muted mt-1">{timeAgo(article.published_at)}</p>
       </div>
@@ -119,7 +119,7 @@ export function ArticleListItem({ article }: { article: Article }) {
       <div>
         <CategoryTag slug={article.category} />
         <Link href={`/noticia/${article.slug}`}>
-          <h2 className="headline text-lg sm:text-xl font-bold leading-snug group-hover:text-brand transition-colors">
+          <h2 className="headline text-lg sm:text-xl font-bold leading-snug group-hover:text-brand-text transition-colors">
             {article.title}
           </h2>
         </Link>
@@ -132,10 +132,13 @@ export function ArticleListItem({ article }: { article: Article }) {
 
 export function SectionTitle({ children, href }: { children: React.ReactNode; href?: string }) {
   return (
-    <div className="flex items-end justify-between border-b-2 border-foreground mb-5 pb-1.5">
-      <h2 className="headline text-xl font-extrabold uppercase tracking-wide">{children}</h2>
+    <div className="flex items-end justify-between border-b-2 border-sea mb-5 pb-1.5">
+      <h2 className="headline text-xl font-extrabold uppercase tracking-wide flex items-center gap-2">
+        <span className="inline-block w-1.5 h-5 rounded-full bg-brand" aria-hidden="true" />
+        {children}
+      </h2>
       {href && (
-        <Link href={href} className="text-sm font-semibold text-brand hover:underline">
+        <Link href={href} className="text-sm font-semibold text-brand-text hover:underline">
           Ver mais →
         </Link>
       )}

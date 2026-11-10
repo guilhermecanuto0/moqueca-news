@@ -41,7 +41,7 @@ export function IngestButton() {
           })
         }
         disabled={pending}
-        className="h-10 px-4 rounded-lg bg-sea text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60"
+        className="h-10 px-4 rounded-lg bg-sea-dark text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60"
       >
         {pending ? "Buscando e reescrevendo…" : "↻ Buscar notícias agora"}
       </button>

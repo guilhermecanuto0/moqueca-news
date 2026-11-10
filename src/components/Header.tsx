@@ -6,8 +6,8 @@ import { Logo } from "./Logo";
 export function Header() {
   return (
     <header className="bg-surface border-b border-line sticky top-0 z-30">
-      <div className="hidden md:block border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 h-8 flex items-center justify-between text-xs text-muted">
+      <div className="hidden md:block bg-foreground text-white/80">
+        <div className="max-w-6xl mx-auto px-4 h-8 flex items-center justify-between text-xs">
           <span className="first-letter:uppercase">{todayLong()}</span>
           <span>Vitória · Espírito Santo</span>
         </div>
@@ -28,10 +28,10 @@ export function Header() {
           />
         </form>
       </div>
-      <nav className="bg-brand">
+      <nav className="bg-sea">
         <ul className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar">
           <li>
-            <Link href="/" className="block px-3 py-2.5 text-sm font-semibold text-white/95 hover:bg-brand-dark whitespace-nowrap">
+            <Link href="/" className="block px-3 py-2.5 text-sm font-bold text-foreground hover:bg-brand hover:text-white transition-colors whitespace-nowrap">
               Início
             </Link>
           </li>
@@ -39,7 +39,7 @@ export function Header() {
             <li key={c.slug}>
               <Link
                 href={`/${c.slug}`}
-                className="block px-3 py-2.5 text-sm font-semibold text-white/95 hover:bg-brand-dark whitespace-nowrap"
+                className="block px-3 py-2.5 text-sm font-bold text-foreground hover:bg-brand hover:text-white transition-colors whitespace-nowrap"
               >
                 {c.name}
               </Link>

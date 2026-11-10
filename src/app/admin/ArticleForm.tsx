@@ -45,7 +45,7 @@ export function ArticleForm({ article }: { article?: Article }) {
         </Field>
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold">
-        <input type="checkbox" name="featured" defaultChecked={a?.featured} className="size-4 accent-[#c2410c]" />
+        <input type="checkbox" name="featured" defaultChecked={a?.featured} className="size-4 accent-[#ec3f97]" />
         Destacar na capa
       </label>
       {a?.source_url && (

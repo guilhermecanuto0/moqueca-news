@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: Props) {
         {a.source_url && (
           <aside className="mt-8 rounded-lg border border-line bg-surface p-4 text-sm">
             <span className="text-muted">Com informações de </span>
-            <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+            <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-text hover:underline">
               {a.source_name ?? "fonte original"}
             </a>
             {a.ai_generated && (
@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
               <Link
                 key={t}
                 href={`/busca?q=${encodeURIComponent(t)}`}
-                className="text-xs bg-surface border border-line rounded-full px-3 py-1 hover:border-brand hover:text-brand"
+                className="text-xs bg-surface border border-line rounded-full px-3 py-1 hover:border-brand hover:text-brand-text"
               >
                 {t}
               </Link>

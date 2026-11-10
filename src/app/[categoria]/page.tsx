@@ -41,14 +41,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       </div>
       <div className="flex justify-between mt-8 text-sm font-semibold">
         {page > 1 ? (
-          <Link href={`/${c.slug}?pagina=${page - 1}`} className="text-brand hover:underline">
+          <Link href={`/${c.slug}?pagina=${page - 1}`} className="text-brand-text hover:underline">
             ← Mais recentes
           </Link>
         ) : (
           <span />
         )}
         {hasNext && (
-          <Link href={`/${c.slug}?pagina=${page + 1}`} className="text-brand hover:underline">
+          <Link href={`/${c.slug}?pagina=${page + 1}`} className="text-brand-text hover:underline">
             Mais antigas →
           </Link>
         )}

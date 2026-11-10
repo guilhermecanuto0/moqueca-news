@@ -36,7 +36,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <h1 className="headline text-3xl font-extrabold">Painel da redação</h1>
           <div className="text-sm text-muted mt-1">
             {isDemoMode() ? "Banco local de demonstração" : "Conectado ao Supabase"} ·{" "}
-            <Link href="/admin/nova" className="text-brand font-semibold hover:underline">
+            <Link href="/admin/nova" className="text-brand-text font-semibold hover:underline">
               + Escrever notícia
             </Link>{" "}
             ·{" "}
@@ -54,7 +54,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             key={t.key}
             href={`/admin?tab=${t.key}`}
             className={`px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px ${
-              tab === t.key ? "border-brand text-brand" : "border-transparent text-muted hover:text-foreground"
+              tab === t.key ? "border-brand text-brand-text" : "border-transparent text-muted hover:text-foreground"
             }`}
           >
             {t.label}
@@ -96,7 +96,7 @@ function AdminCard({ a }: { a: Article }) {
         {a.city && <span className="text-muted">· {a.city}</span>}
         <span className="text-muted">· {timeAgo(a.published_at ?? a.created_at)}</span>
         {a.ai_generated ? (
-          <span className="rounded bg-teal-50 text-teal-800 px-1.5 py-0.5">reescrita por IA</span>
+          <span className="rounded bg-cyan-50 text-cyan-800 px-1.5 py-0.5">reescrita por IA</span>
         ) : a.source_url ? (
           <span className="rounded bg-amber-50 text-amber-800 px-1.5 py-0.5">rascunho bruto — revise o texto</span>
         ) : null}
@@ -111,7 +111,7 @@ function AdminCard({ a }: { a: Article }) {
       {a.source_url && (
         <p className="text-xs text-muted mt-2">
           Fonte:{" "}
-          <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand">
+          <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-text">
             {a.source_name}
           </a>
         </p>
