@@ -1,0 +1,166 @@
+import "server-only";
+import { XMLParser } from "fast-xml-parser";
+import { SOURCES, MAX_AGE_HOURS, type Source } from "./sources";
+import { createArticle, existingSourceUrls } from "./db";
+import { rewriteWithAI, aiEnabled } from "./ai";
+import { stripHtml } from "./utils";
+
+export interface FeedItem {
+  source: Source;
+  title: string;
+  link: string;
+  summary: string;
+  contentHtml: string;
+  publishedAt: Date | null;
+  image: string | null;
+  feedCategories: string[];
+}
+
+export interface IngestResult {
+  created: number;
+  discarded: number;
+  skipped: number;
+  aiEnabled: boolean;
+  errors: string[];
+}
+
+const UA = "Mozilla/5.0 (compatible; MoquecaNewsBot/1.0; +https://moqueca.news)";
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", cdataPropName: false });
+
+const asArray = <T,>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+const text = (v: unknown): string =>
+  typeof v === "string" ? v : typeof v === "number" ? String(v) : v && typeof v === "object" && "#text" in v ? String((v as { "#text": unknown })["#text"]) : "";
+
+async function fetchText(url: string, timeoutMs = 15000): Promise<string> {
+  const res = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs), cache: "no-store" });
+  if (!res.ok) throw new Error(`${res.status} em ${url}`);
+  return res.text();
+}
+
+function firstImg(html: string): string | null {
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m && !/logo|ebc\.(png|gif)|1px/i.test(m[1]) ? m[1] : null;
+}
+
+export async function fetchFeed(source: Source): Promise<FeedItem[]> {
+  const xml = parser.parse(await fetchText(source.url));
+  const items = asArray(xml?.rss?.channel?.item);
+  return items.map((it: Record<string, unknown>) => {
+    const descHtml = text(it.description);
+    const contentHtml = text(it["content:encoded"]) || descHtml;
+    const enclosure = it.enclosure as Record<string, string> | undefined;
+    const media = it["media:content"] as Record<string, string> | undefined;
+    const image =
+      text(it["imagem-destaque"]) || enclosure?.["@_url"] || media?.["@_url"] || firstImg(contentHtml) || null;
+    const pub = text(it.pubDate);
+    return {
+      source,
+      title: stripHtml(text(it.title)),
+      link: text(it.link).trim(),
+      summary: stripHtml(text(it["atom:subtitle"]) || descHtml).slice(0, 600),
+      contentHtml,
+      publishedAt: pub ? new Date(pub) : null,
+      image: image?.trim() || null,
+      feedCategories: asArray(it.category).map(text),
+    };
+  });
+}
+
+/** Busca o texto da matéria original (só os parágrafos) para a IA ter os fatos completos */
+async function fetchArticleText(item: FeedItem): Promise<string> {
+  let html = item.contentHtml;
+  if (stripHtml(html).length < 800) {
+    try {
+      html = await fetchText(item.link, 10000);
+    } catch {
+      /* segue só com o resumo do RSS */
+    }
+  }
+  const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((m) => stripHtml(m[1]))
+    .filter((p) => p.length > 40);
+  const joined = paras.length ? paras.join("\n\n") : stripHtml(html);
+  return joined.slice(0, 8000) || item.summary;
+}
+
+function interleave(groups: FeedItem[][]): FeedItem[] {
+  const out: FeedItem[] = [];
+  const max = Math.max(0, ...groups.map((g) => g.length));
+  for (let i = 0; i < max; i++) for (const g of groups) if (g[i]) out.push(g[i]);
+  return out;
+}
+
+export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 8): Promise<IngestResult> {
+  const result: IngestResult = { created: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
+  const cutoff = Date.now() - MAX_AGE_HOURS * 3600_000;
+
+  const feeds = await Promise.allSettled(SOURCES.map(fetchFeed));
+  const groups: FeedItem[][] = [];
+  feeds.forEach((f, i) => {
+    if (f.status === "rejected") {
+      result.errors.push(`${SOURCES[i].name}: ${(f.reason as Error).message}`);
+      return;
+    }
+    const fresh = f.value
+      .filter((it) => it.title && it.link && it.publishedAt && it.publishedAt.getTime() >= cutoff)
+      .sort((a, b) => b.publishedAt!.getTime() - a.publishedAt!.getTime());
+    result.skipped += f.value.length - fresh.length;
+    groups.push(fresh);
+  });
+
+  const candidates = interleave(groups);
+  const existing = await existingSourceUrls(candidates.map((c) => c.link));
+  const todo = candidates.filter((c) => !existing.has(c.link));
+  result.skipped += candidates.length - todo.length;
+
+  for (const item of todo.slice(0, maxPerRun)) {
+    try {
+      const sourceText = await fetchArticleText(item);
+      const ai = await rewriteWithAI(item, sourceText);
+      const image = item.source.useImages ? item.image : null;
+      const base = {
+        image_url: image,
+        image_credit: image ? item.source.imageCredit ?? null : null,
+        source_name: item.source.name,
+        source_url: item.link,
+        featured: false,
+      };
+
+      if (ai) {
+        await createArticle({
+          ...base,
+          title: ai.title,
+          subtitle: ai.subtitle,
+          body: ai.body_paragraphs.join("\n\n"),
+          category: ai.category,
+          city: ai.city,
+          tags: ai.tags,
+          // Itens que a IA marcou como irrelevantes (publieditorial, horóscopo...) ficam como
+          // "rejeitados" para não serem reprocessados — você ainda pode vê-los no painel.
+          status: ai.skip ? "rejected" : "pending",
+          ai_generated: true,
+          relevance: ai.relevance,
+        });
+        if (ai.skip) result.discarded++;
+        else result.created++;
+      } else {
+        await createArticle({
+          ...base,
+          title: item.title,
+          subtitle: item.summary.split(/(?<=[.!?])\s/)[0]?.slice(0, 220) ?? "",
+          body: `${item.summary}\n\n[RASCUNHO BRUTO — reescreva com suas palavras antes de publicar. Fonte: ${item.source.name}]`,
+          category: item.source.region === "es" ? "espirito-santo" : "brasil",
+          city: null,
+          tags: item.feedCategories.slice(0, 4),
+          status: "pending",
+          ai_generated: false,
+          relevance: null,
+        });
+        result.created++;
+      }
+    } catch (e) {
+      result.errors.push(`${item.source.name} — ${item.title.slice(0, 50)}: ${(e as Error).message}`);
+    }
+  }
+  return result;
+}
