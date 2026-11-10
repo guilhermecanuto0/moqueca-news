@@ -87,15 +87,20 @@ export default async function ArticlePage({ params }: Props) {
         </div>
 
         {a.source_url && (
-          <aside className="mt-8 rounded-lg border border-line bg-surface p-4 text-sm">
-            <span className="text-muted">Com informações de </span>
-            <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-text hover:underline">
+          <p className="mt-6 text-xs text-muted">
+            Com informações de{" "}
+            <a href={a.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-brand-text">
               {a.source_name ?? "fonte original"}
             </a>
             {a.ai_generated && (
-              <p className="text-xs text-muted mt-1">Texto produzido com apoio de IA e revisado pela redação.</p>
+              <>
+                {" · "}
+                <Link href="/sobre" className="underline hover:text-brand-text">
+                  Como produzimos
+                </Link>
+              </>
             )}
-          </aside>
+          </p>
         )}
 
         <div className="mt-8 pt-6 border-t border-line">
