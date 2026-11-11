@@ -5,7 +5,7 @@ import { countByStatus, isDemoMode, listByStatus } from "@/lib/db";
 import { getCategory, type Article, type ArticleStatus } from "@/lib/types";
 import { paragraphs, timeAgo } from "@/lib/utils";
 import { deleteAction, logoutAction, setStatusAction, toggleBreakingAction, toggleFeaturedAction } from "./actions";
-import { IngestButton, InstagramButton, LoginForm, SubmitButton } from "./client";
+import { IngestButton, InstagramButton, LoginForm, ReelButton, SubmitButton } from "./client";
 
 export const metadata: Metadata = { title: "Painel", robots: { index: false } };
 
@@ -110,6 +110,15 @@ function AdminCard({ a }: { a: Article }) {
             no Instagram
           </span>
         )}
+        {a.reel_status === "postado" && (
+          <span className="rounded bg-[#0b1f2a] text-white px-1.5 py-0.5 font-semibold">🎬 reel postado</span>
+        )}
+        {a.reel_status === "gerando" && (
+          <span className="rounded bg-sea/15 text-sea-dark px-1.5 py-0.5 font-semibold">🎬 gerando reel…</span>
+        )}
+        {a.reel_status === "erro" && (
+          <span className="rounded bg-red-600/10 text-red-600 px-1.5 py-0.5 font-semibold">🎬 reel falhou</span>
+        )}
         {a.status === "published" && (a.views ?? 0) > 0 && (
           <span className="rounded bg-line text-muted px-1.5 py-0.5">{a.views} leituras</span>
         )}
@@ -168,6 +177,13 @@ function AdminCard({ a }: { a: Article }) {
                 id={a.id}
                 label="📲 Postar no Instagram"
                 className="h-9 px-4 rounded-lg bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white text-sm font-semibold hover:opacity-90"
+              />
+            )}
+            {a.reel_status !== "postado" && a.reel_status !== "gerando" && (
+              <ReelButton
+                id={a.id}
+                label={a.reel_status === "erro" ? "🎬 Tentar o reel de novo" : "🎬 Gerar reel"}
+                className="h-9 px-4 rounded-lg bg-[#0b1f2a] text-white text-sm font-semibold hover:opacity-90"
               />
             )}
             <form action={toggleFeaturedAction.bind(null, a.id)}>

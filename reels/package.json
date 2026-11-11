@@ -1,0 +1,13 @@
+{
+  "name": "moqueca-reels",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "reel": "node scripts/make-reel.mjs",
+    "post": "node scripts/post-reel.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "hyperframes": "0.9.33"
+  }
+}

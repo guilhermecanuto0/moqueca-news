@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { useFormStatus } from "react-dom";
-import { ingestAction, instagramAction, loginAction } from "./actions";
+import { ingestAction, instagramAction, loginAction, reelAction } from "./actions";
 
 export function LoginForm() {
   const [error, action] = useActionState(loginAction, null);
@@ -95,6 +95,28 @@ export function InstagramButton({
         className={`${className} disabled:opacity-60`}
       >
         {pending ? "Gerando artes e postando…" : label}
+      </button>
+      {msg && <span className={`text-xs max-w-xs ${msg.startsWith("✓") ? "text-sea-dark" : "text-red-600"}`}>{msg}</span>}
+    </span>
+  );
+}
+
+export function ReelButton({ id, label, className }: { id: string; label: string; className?: string }) {
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState<string | null>(null);
+  return (
+    <span className="inline-flex flex-col gap-1">
+      <button
+        onClick={() =>
+          start(async () => {
+            setMsg(null);
+            setMsg(await reelAction(id));
+          })
+        }
+        disabled={pending}
+        className={`${className} disabled:opacity-60`}
+      >
+        {pending ? "Pedindo o reel…" : label}
       </button>
       {msg && <span className={`text-xs max-w-xs ${msg.startsWith("✓") ? "text-sea-dark" : "text-red-600"}`}>{msg}</span>}
     </span>

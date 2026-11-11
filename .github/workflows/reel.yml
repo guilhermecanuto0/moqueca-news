@@ -1,0 +1,67 @@
+name: Reel no Instagram
+
+# Disparado pelo botão "🎬 Gerar reel" do painel (ou manualmente na aba Actions)
+on:
+  workflow_dispatch:
+    inputs:
+      article_id:
+        description: "ID da notícia"
+        required: true
+
+concurrency:
+  group: reel-${{ inputs.article_id }}
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            reels/package-lock.json
+
+      - name: FFmpeg e fontes de emoji
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+
+      - name: Dependências
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
+          npm ci --prefix reels --no-audit --no-fund
+
+      - name: Chrome do HyperFrames
+        working-directory: reels
+        run: npx hyperframes browser ensure
+
+      - name: Gerar e postar o reel
+        working-directory: reels
+        run: node scripts/post-reel.mjs "${{ inputs.article_id }}" --status
+
+      - name: Marcar erro
+        if: failure()
+        working-directory: reels
+        run: node scripts/reel-status.mjs "${{ inputs.article_id }}" erro
+
+      - name: Guardar o vídeo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ inputs.article_id }}
+          path: reels/out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

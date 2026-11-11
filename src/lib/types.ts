@@ -30,11 +30,18 @@ export interface Article {
   ig_feed_post_id?: string | null;
   ig_story_post_id?: string | null;
   ig_posted_at?: string | null;
+  /** Reel no Instagram (gerado no GitHub Actions com HyperFrames) */
+  reel_status?: "gerando" | "postado" | "erro" | null;
+  ig_reel_post_id?: string | null;
+  reel_updated_at?: string | null;
 }
 
 export type NewArticle = Omit<
   Article,
   "id" | "slug" | "created_at" | "published_at" | "updated_at" | "views" | "breaking" | "ig_feed_post_id" | "ig_story_post_id" | "ig_posted_at"
+  | "reel_status"
+  | "ig_reel_post_id"
+  | "reel_updated_at"
 > & {
   slug?: string;
 };

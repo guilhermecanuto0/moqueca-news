@@ -6,6 +6,7 @@ import { login, logout, requireAdmin } from "@/lib/auth";
 import { createArticle, deleteArticle, getById, updateArticle } from "@/lib/db";
 import { runIngest } from "@/lib/ingest";
 import { publishToInstagram } from "@/lib/social";
+import { dispatchReel } from "@/lib/reels";
 import { CATEGORY_SLUGS, type ArticleStatus, type CategorySlug } from "@/lib/types";
 
 export async function loginAction(_prev: string | null, form: FormData): Promise<string | null> {
@@ -63,6 +64,29 @@ export async function instagramAction(id: string, alsoPublishSite = false): Prom
   } catch (e) {
     return `Erro ao postar: ${(e as Error).message}`;
   }
+}
+
+/** Pede o reel ao GitHub Actions (gera o vídeo e posta nos Reels em ~3 a 5 min) */
+export async function reelAction(id: string): Promise<string> {
+  await requireAdmin();
+  const a = await getById(id);
+  if (!a) return "Notícia não encontrada";
+  if (a.status !== "published") return "Publique a notícia no site antes de gerar o reel";
+  if (a.reel_status === "postado") return "O reel desta notícia já foi postado";
+  const recent = a.reel_updated_at && Date.now() - new Date(a.reel_updated_at).getTime() < 20 * 60 * 1000;
+  if (a.reel_status === "gerando" && recent) return "O reel já está sendo gerado. Aguarde alguns minutos.";
+  try {
+    await dispatchReel(id);
+  } catch (e) {
+    return `Erro ao pedir o reel: ${(e as Error).message}`;
+  }
+  try {
+    await updateArticle(id, { reel_status: "gerando", reel_updated_at: new Date().toISOString() });
+  } catch {
+    /* colunas de reel ainda não criadas (migration-004) */
+  }
+  refresh();
+  return "✓ Reel em produção. Em 3 a 5 minutos ele aparece nos Reels do Instagram.";
 }
 
 export async function toggleBreakingAction(id: string) {
