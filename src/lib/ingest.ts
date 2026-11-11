@@ -3,6 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 import { SOURCES, MAX_AGE_HOURS, imageCredit, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
+import { classify } from "./classify";
 import { stripHtml } from "./utils";
 
 export interface FeedItem {
@@ -148,20 +149,26 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
       };
 
       if (ai) {
-        const discard = ai.skip || ai.relevance < MIN_RELEVANCE;
+        const body = ai.body_paragraphs.join("\n\n");
+        const { category, relevance } = classify({
+          ...ai,
+          sourceRegion: item.source.region,
+          text: `${ai.title}\n${ai.subtitle}\n${body}`,
+        });
+        const discard = ai.skip || relevance < MIN_RELEVANCE;
         await createArticle({
           ...base,
           title: ai.title,
           subtitle: ai.subtitle,
-          body: ai.body_paragraphs.join("\n\n"),
-          category: ai.category,
+          body,
+          category,
           city: ai.city,
           tags: ai.tags,
           // Itens irrelevantes (publieditorial, horóscopo...) ou com nota baixa para o ES ficam
           // como "rejeitados" para não serem reprocessados — você ainda pode resgatá-los no painel.
           status: discard ? "rejected" : "pending",
           ai_generated: true,
-          relevance: ai.relevance,
+          relevance,
         });
         if (discard) result.discarded++;
         else result.created++;

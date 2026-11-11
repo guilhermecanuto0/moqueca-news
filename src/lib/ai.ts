@@ -1,7 +1,7 @@
 import "server-only";
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
-import { CATEGORY_SLUGS } from "./types";
+import { SCOPES, TOPICS, KINDS } from "./classify";
 import type { FeedItem } from "./ingest";
 
 const RewriteSchema = z.object({
@@ -11,8 +11,15 @@ const RewriteSchema = z.object({
   title: z.string().describe("Título novo, original, até 110 caracteres"),
   subtitle: z.string().describe("Linha fina: uma frase que complementa o título, até 200 caracteres"),
   body_paragraphs: z.array(z.string()).describe("3 a 6 parágrafos com texto próprio"),
-  category: z.enum(CATEGORY_SLUGS),
-  city: z.string().nullable().describe("Cidade principal da notícia, ou null"),
+  scope: z
+    .enum(SCOPES)
+    .describe("Onde o fato acontece: grande-vitoria, interior (outras cidades do ES), estado (o ES como um todo, sem cidade específica) ou nacional (fora do ES ou o país inteiro)"),
+  topic: z.enum(TOPICS).describe("Assunto principal: politica, economia, esportes, cultura ou geral (cidades, polícia, saúde, educação, trânsito, clima, serviços)"),
+  kind: z
+    .enum(KINDS)
+    .describe("noticia (fato de interesse público), servico (concurso, prazo, vacinação, utilidade), comportamento (dieta, beleza, moda, dicas, curiosidades) ou celebridade (fofoca, vida de famosos)"),
+  city: z.string().nullable().describe("Cidade principal da notícia, só o nome (ex.: 'Vila Velha'), ou null"),
+  uf: z.string().nullable().describe("Sigla do estado da cidade (ES, SP, RJ...), ou null"),
   tags: z.array(z.string()).describe("3 a 5 tags curtas"),
   relevance: z.number().describe("0 a 10: importância para o leitor do Espírito Santo"),
 });
@@ -31,7 +38,11 @@ Regras:
 - Texto mais curto que o original: 3 a 6 parágrafos curtos.
 - Não mencione o veículo de origem no corpo do texto (o site cita a fonte automaticamente abaixo da matéria).
 - Em casos de crimes, preserve a presunção de inocência ("suspeito", "investigado") e não exponha vítimas menores de idade.
-- Editorias: "grande-vitoria" (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari, Fundão), "interior" (demais cidades do ES), "espirito-santo" (assuntos do Estado como um todo), "politica", "economia", "brasil" (nacional geral), "esportes", "cultura".
+- Classificação (a editoria é calculada a partir dela):
+  - scope: "grande-vitoria" (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari, Fundão), "interior" (demais cidades do ES), "estado" (só quando o fato envolve o ES inteiro e não tem cidade principal, ex.: governo estadual, PM, operação em vários municípios) ou "nacional" (o fato acontece fora do ES ou vale para o país todo, mesmo que o ES seja citado de passagem).
+  - O moqueca.news é capixaba, mas isso NÃO torna toda notícia "estado": um evento em Vitória é "grande-vitoria"; uma pesquisa nacional é "nacional".
+  - topic: o assunto; use "geral" para cidades, polícia, saúde, educação, trânsito e clima.
+  - kind: seja honesto; dica de dieta, beleza, moda e famosos são "comportamento" ou "celebridade", nunca "noticia".
 - Títulos e linha fina com maiúscula só na primeira palavra e em nomes próprios (padrão da imprensa brasileira), nunca "Title Case".
 - relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse. Notícias nacionais sem ligação direta com o ES ficam no máximo em 6, salvo fatos de enorme repercussão no país.
 - Fofoca de celebridades, vida pessoal de famosos, moda, "looks", tendências de consumo, brinquedos/colecionáveis, horóscopo e curiosidades sem interesse público: nota no máximo 3 (a menos que envolvam diretamente o ES e tenham relevância real para o capixaba).`;
