@@ -36,6 +36,10 @@ export function ArticleForm({ article }: { article?: Article }) {
       <Field label="Tags (separadas por vírgula)">
         <input name="tags" defaultValue={a?.tags.join(", ")} className={`${input} h-10`} />
       </Field>
+      {a?.image_url && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img src={a.image_url} alt="Foto atual" className="w-full max-h-72 object-cover rounded-lg border border-line" />
+      )}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="URL da imagem (opcional)">
           <input name="image_url" defaultValue={a?.image_url ?? ""} className={`${input} h-10`} />

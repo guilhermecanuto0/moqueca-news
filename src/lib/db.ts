@@ -291,3 +291,38 @@ export async function existingSourceUrls(urls: string[]): Promise<Set<string>> {
   }
   return found;
 }
+
+// ---------------------------------------------------------------- fotos (Supabase Storage)
+
+const PHOTO_BUCKET = "fotos";
+let bucketReady = false;
+
+/**
+ * Guarda a foto no Storage público do Supabase e devolve a URL.
+ * Sem Supabase (modo demonstração) devolve null e o site usa o link original.
+ */
+export async function uploadPhoto(jpg: Buffer, name: string): Promise<string | null> {
+  if (isDemoMode()) return null;
+  const storage = sb().storage;
+  if (!bucketReady) {
+    const { error } = await storage.getBucket(PHOTO_BUCKET);
+    if (error) {
+      const created = await storage.createBucket(PHOTO_BUCKET, {
+        public: true,
+        fileSizeLimit: "5MB",
+        allowedMimeTypes: ["image/jpeg"],
+      });
+      if (created.error && !/already exists/i.test(created.error.message)) throw new Error(created.error.message);
+    }
+    bucketReady = true;
+  }
+  const d = new Date();
+  const key = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${name}.jpg`;
+  const { error } = await storage.from(PHOTO_BUCKET).upload(key, jpg, {
+    contentType: "image/jpeg",
+    cacheControl: "31536000",
+    upsert: true,
+  });
+  if (error) throw new Error(error.message);
+  return storage.from(PHOTO_BUCKET).getPublicUrl(key).data.publicUrl;
+}

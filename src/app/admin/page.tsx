@@ -6,8 +6,11 @@ import { getCategory, type Article, type ArticleStatus } from "@/lib/types";
 import { paragraphs, timeAgo } from "@/lib/utils";
 import { deleteAction, logoutAction, setStatusAction, toggleBreakingAction, toggleFeaturedAction } from "./actions";
 import { IngestButton, InstagramButton, LoginForm, ReelButton, SubmitButton } from "./client";
+import { ImportLink } from "./ImportLink";
 
 export const metadata: Metadata = { title: "Painel", robots: { index: false } };
+// importar por link chama a IA e baixa fotos: pode passar dos 10s padrão
+export const maxDuration = 120;
 
 const TABS: { key: ArticleStatus; label: string }[] = [
   { key: "pending", label: "Aguardando aprovação" },
@@ -47,6 +50,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
         <IngestButton />
       </div>
+
+      <ImportLink />
 
       <div className="flex gap-1 border-b border-line mb-6 overflow-x-auto no-scrollbar">
         {TABS.map((t) => (

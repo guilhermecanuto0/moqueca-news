@@ -3,8 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { login, logout, requireAdmin } from "@/lib/auth";
-import { createArticle, deleteArticle, getById, updateArticle } from "@/lib/db";
+import { createArticle, deleteArticle, existingSourceUrls, getById, updateArticle, uploadPhoto } from "@/lib/db";
 import { runIngest } from "@/lib/ingest";
+import { rewriteWithAI } from "@/lib/ai";
+import { classify } from "@/lib/classify";
+import { BlockedError, downloadPhoto, niceHost, previewLink, type LinkPreview } from "@/lib/importer";
+import { imageCredit } from "@/lib/sources";
+import { slugify } from "@/lib/utils";
 import { publishToInstagram } from "@/lib/social";
 import { dispatchReel } from "@/lib/reels";
 import { CATEGORY_SLUGS, type ArticleStatus, type CategorySlug } from "@/lib/types";
@@ -158,4 +163,131 @@ export async function saveArticleAction(form: FormData) {
   refresh();
   const a = await getById(articleId);
   redirect(intent === "publish" && a ? `/noticia/${a.slug}` : `/admin?tab=${a?.status ?? "pending"}`);
+}
+
+// ---------------------------------------------------------------- importar por link
+
+/** 1º passo: lê a página e devolve título, texto e as fotos candidatas (já medidas) */
+export async function previewLinkAction(
+  url: string,
+): Promise<{ ok: true; preview: LinkPreview; duplicate: boolean } | { ok: false; error: string; blocked?: boolean }> {
+  await requireAdmin();
+  try {
+    const preview = await previewLink(url);
+    const duplicate = (await existingSourceUrls([preview.url, url.trim()])).size > 0;
+    return { ok: true, preview, duplicate };
+  } catch (e) {
+    if (e instanceof BlockedError)
+      return { ok: false, blocked: true, error: `${e.message} Copie o texto da matéria no site e cole abaixo que a IA reescreve do mesmo jeito.` };
+    return { ok: false, error: `Não consegui abrir o link: ${(e as Error).message}` };
+  }
+}
+
+/** 2º passo: reescreve com a IA, guarda a foto escolhida no nosso Storage e cria a notícia na fila */
+export async function importLinkAction(input: {
+  url: string;
+  imageUrl: string | null;
+  manualText?: string; // texto colado à mão (site bloqueou a leitura ou trouxe pouco texto)
+  manualTitle?: string;
+}): Promise<{ ok: true; id: string; notes: string[] } | { ok: false; error: string }> {
+  await requireAdmin();
+  const notes: string[] = [];
+  const manual = input.manualText?.trim() ?? "";
+  let p: LinkPreview;
+  try {
+    p = await previewLink(input.url);
+    if (manual.length > p.text.length) p = { ...p, text: manual.slice(0, 9000) };
+  } catch (e) {
+    if (manual.length < 200) return { ok: false, error: `Não consegui abrir o link: ${(e as Error).message}` };
+    let host: URL;
+    try {
+      host = new URL(input.url.trim());
+    } catch {
+      return { ok: false, error: "Link inválido" };
+    }
+    p = {
+      url: host.toString(),
+      title: input.manualTitle?.trim() || manual.split(/(?<=[.!?])\s/)[0].slice(0, 200),
+      subtitle: "",
+      siteName: niceHost(host),
+      publishedAt: null,
+      text: manual.slice(0, 9000),
+      images: [],
+      warnings: [],
+    };
+  }
+  if ((await existingSourceUrls([p.url, input.url.trim()])).size) {
+    return { ok: false, error: "Esta notícia já foi importada antes (procure nas abas do painel)." };
+  }
+
+  const sourceText = p.text.length >= 200 ? p.text : `${p.subtitle}\n\n${p.text}`;
+  const item = {
+    source: { name: p.siteName, url: p.url, region: "brasil" as const },
+    title: p.title,
+    link: p.url,
+    summary: p.subtitle,
+    contentHtml: "",
+    publishedAt: p.publishedAt ? new Date(p.publishedAt) : null,
+    image: input.imageUrl,
+    feedCategories: [],
+  };
+
+  let ai = null;
+  try {
+    ai = await rewriteWithAI(item, sourceText);
+  } catch (e) {
+    notes.push(`A IA não respondeu (${(e as Error).message.slice(0, 80)}); entrou como rascunho bruto para você reescrever.`);
+  }
+
+  // foto: hospeda uma cópia no nosso Storage; se falhar, usa o link original
+  let image_url: string | null = null;
+  if (input.imageUrl) {
+    try {
+      const jpg = await downloadPhoto(input.imageUrl, p.url);
+      image_url = await uploadPhoto(jpg, `${slugify(ai?.title ?? p.title).slice(0, 60)}-${Date.now().toString(36)}`);
+    } catch (e) {
+      notes.push(`Não consegui guardar uma cópia da foto (${(e as Error).message.slice(0, 80)}); usei o link original.`);
+    }
+    image_url ??= input.imageUrl;
+  }
+
+  const base = {
+    image_url,
+    image_credit: image_url ? imageCredit(p.siteName) : null,
+    source_name: p.siteName,
+    source_url: p.url,
+    featured: false,
+    status: "pending" as const,
+  };
+
+  let created;
+  if (ai) {
+    const body = ai.body_paragraphs.join("\n\n");
+    const { category, relevance } = classify({ ...ai, sourceRegion: "brasil", text: `${ai.title}\n${ai.subtitle}\n${body}` });
+    created = await createArticle({
+      ...base,
+      title: ai.title,
+      subtitle: ai.subtitle,
+      body,
+      category,
+      city: ai.city,
+      tags: ai.tags,
+      ai_generated: true,
+      relevance,
+    });
+  } else {
+    created = await createArticle({
+      ...base,
+      title: p.title,
+      subtitle: p.subtitle,
+      body: `${p.text || p.subtitle}\n\n[RASCUNHO BRUTO — reescreva com suas palavras antes de publicar. Fonte: ${p.siteName}]`,
+      category: "brasil",
+      city: null,
+      tags: [],
+      ai_generated: false,
+      relevance: null,
+    });
+  }
+  refresh();
+  return { ok: true, id: created.id, notes };
 }
