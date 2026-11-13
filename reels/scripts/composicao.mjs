@@ -35,8 +35,9 @@ const monogram = (size) => `
  * @param {{hook:string, stat:{value:string,label:string}|null, points:{kicker:string,text:string}[], cta:string}} p.script
  * @param {{name:string,color:string}} p.category
  * @param {string} p.credit
+ * @param {boolean} [p.music] trilha de fundo em assets/music.wav (já cortada na duração do vídeo)
  */
-export function buildComposition({ script, category, credit }) {
+export function buildComposition({ script, category, credit, music = false }) {
   const color = category.color || ROSA;
 
   // ---- linha do tempo ----
@@ -107,6 +108,10 @@ export function buildComposition({ script, category, credit }) {
         `<audio id="${a.id}" class="clip" src="assets/sfx/${a.file}.wav" data-start="${a.at}" data-duration="${a.file === "pop" ? 0.14 : 0.32}" data-track-index="9" data-volume="${a.vol}"></audio>`,
     )
     .join("\n  ");
+  // trilha "Plantão" bem baixa, por baixo dos efeitos (entrada e saída suaves já vêm no arquivo)
+  const musicHtml = music
+    ? `<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="${TOTAL}" data-track-index="8" data-volume="0.2"></audio>\n  `
+    : "";
 
   // ---- animação ----
   const sceneTweens = scenes
@@ -222,7 +227,7 @@ ${statHtml}${pointsHtml}
     </div>
   </div>
 
-  ${audioHtml}
+  ${musicHtml}${audioHtml}
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });

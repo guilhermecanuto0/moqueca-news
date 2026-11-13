@@ -82,7 +82,22 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir } =
   await writeFile(path.join(build, "roteiro.json"), JSON.stringify(script, null, 2));
 
   const credit = a.image_url && a.source_name ? `Foto: Reprodução ${a.source_name}` : "";
-  const { html, duration } = buildComposition({ script, category, credit });
+  // trilha de fundo: o loop "Plantão" repetido até o fim do vídeo, com entrada e saída suaves
+  const loop = path.join(build, "assets", "music", "plantao.wav");
+  let music = false;
+  if (existsSync(loop)) {
+    const { duration: total } = buildComposition({ script, category, credit });
+    const r = spawnSync("ffmpeg", [
+      "-v", "error", "-y", "-stream_loop", "-1", "-i", loop, "-t", String(total),
+      "-af", `afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, total - 2.5)}:d=2.5`,
+      path.join(build, "assets", "music.wav"),
+    ]);
+    music = r.status === 0;
+    if (!music) console.warn("  (sem trilha: ffmpeg falhou)");
+  }
+  await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
+
+  const { html, duration } = buildComposition({ script, category, credit, music });
   await writeFile(path.join(build, "index.html"), html);
   console.log(`  composição: ${build} (${duration}s)`);
 
