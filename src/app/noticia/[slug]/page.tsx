@@ -22,8 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: a.subtitle,
       type: "article",
       publishedTime: a.published_at ?? undefined,
-      images: a.image_url ? [a.image_url] : undefined,
+      modifiedTime: a.updated_at ?? a.published_at ?? undefined,
+      section: getCategory(a.category)?.name,
+      tags: a.tags,
+      images: a.image_url ? [{ url: a.image_url, alt: a.title }] : undefined,
     },
+    twitter: { card: "summary_large_image", title: a.title, description: a.subtitle },
   };
 }
 
@@ -49,14 +53,35 @@ export default async function ArticlePage({ params }: Props) {
     dateModified: a.updated_at ?? a.published_at,
     image: a.image_url ? [a.image_url] : undefined,
     articleSection: cat?.name,
-    publisher: { "@type": "Organization", name: "moqueca.news", url: siteUrl() },
-    mainEntityOfPage: `${siteUrl()}/noticia/${a.slug}`,
+    keywords: a.tags.length ? a.tags.join(", ") : undefined,
+    inLanguage: "pt-BR",
+    isAccessibleForFree: true,
+    contentLocation: a.city ? { "@type": "Place", name: `${a.city}, Espírito Santo` } : undefined,
+    author: { "@type": "Organization", name: "Redação moqueca.news", url: `${siteUrl()}/sobre#expediente` },
+    publisher: {
+      "@type": "NewsMediaOrganization",
+      "@id": `${siteUrl()}/#org`,
+      name: "moqueca.news",
+      url: siteUrl(),
+      logo: { "@type": "ImageObject", url: `${siteUrl()}/logo.png`, width: 512, height: 512 },
+    },
+    isBasedOn: a.source_url ?? undefined,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: siteUrl() },
+      { "@type": "ListItem", position: 2, name: cat?.name ?? a.category, item: `${siteUrl()}/${a.category}` },
+      { "@type": "ListItem", position: 3, name: a.title, item: url },
+    ],
   };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <ViewTracker id={a.id} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumb]).replace(/</g, "\\u003c") }} />
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_300px]">
       <article className="max-w-3xl w-full mx-auto lg:mx-0">
         <nav className="text-xs text-muted mb-3">
@@ -68,9 +93,13 @@ export default async function ArticlePage({ params }: Props) {
         <h1 className="headline text-3xl sm:text-5xl font-extrabold leading-tight">{a.title}</h1>
         <p className="text-lg sm:text-xl text-muted mt-4 leading-snug">{a.subtitle}</p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted mt-5 pb-5 border-b border-line">
-          <span className="font-semibold text-foreground">Redação moqueca.news</span>
+          <Link href="/sobre#expediente" rel="author" className="font-semibold text-foreground hover:underline">
+            Redação moqueca.news
+          </Link>
           {a.city && <span>· {a.city}</span>}
-          <span>· {formatDateTime(a.published_at)}</span>
+          <span>
+            · <time dateTime={a.published_at ?? undefined}>{formatDateTime(a.published_at)}</time>
+          </span>
           {a.updated_at && <span>· Atualizado {timeAgo(a.updated_at)}</span>}
           <span>· {readingMinutes(a.body)} min de leitura</span>
         </div>

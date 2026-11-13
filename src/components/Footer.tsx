@@ -59,6 +59,7 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2">
             <Link href="/sobre" className="hover:text-sea">Sobre e expediente</Link>
+            <Link href="/politica-editorial" className="hover:text-sea">Política editorial</Link>
             <Link href="/contato" className="hover:text-sea">Contato</Link>
             <Link href="/privacidade" className="hover:text-sea">Privacidade</Link>
             <Link href="/feed.xml" className="hover:text-sea">Feed RSS</Link>
@@ -66,7 +67,9 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 text-xs text-white/50 text-center py-4">
-        © {new Date().getFullYear()} moqueca.news
+        © {new Date().getFullYear()} moqueca.news · {SITE.city}
+        {SITE.legalName && <> · {SITE.legalName}</>}
+        {SITE.cnpj && <> · CNPJ {SITE.cnpj}</>}
       </div>
     </footer>
   );

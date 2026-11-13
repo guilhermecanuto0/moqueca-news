@@ -26,19 +26,37 @@ export default function SobrePage() {
         <li>
           <strong>Nenhuma notícia é publicada sem revisão humana.</strong> Toda matéria passa pela aprovação da redação antes de ir ao ar.
         </li>
-        <li>Sempre citamos e linkamos a fonte original ao fim de cada notícia. Fotos de terceiros trazem o crédito de reprodução.</li>
+        <li>Sempre citamos e linkamos a fonte original ao fim de cada notícia. Toda imagem traz o crédito do autor ou da origem.</li>
       </ul>
+      <p>
+        Os detalhes estão na nossa <Link href="/politica-editorial">Política editorial</Link>.
+      </p>
 
       <h2>Correções</h2>
       <p>
         Errou? Avise a gente. Se encontrar alguma informação incorreta, escreva para{" "}
         <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Corrigimos o texto e registramos a atualização na própria notícia.
+        Veja a <Link href="/politica-editorial#correcoes">política de correções</Link>.
       </p>
 
-      <h2>Expediente</h2>
+      <h2 id="expediente">Expediente</h2>
       <ul>
+        {SITE.editor && (
+          <li>
+            <strong>Editor-responsável:</strong> {SITE.editor}
+          </li>
+        )}
         <li>
-          <strong>Editor-responsável:</strong> {SITE.editor || "a definir"}
+          <strong>Redação:</strong> Redação moqueca.news
+        </li>
+        {SITE.legalName && (
+          <li>
+            <strong>Razão social:</strong> {SITE.legalName}
+            {SITE.cnpj && <> · CNPJ {SITE.cnpj}</>}
+          </li>
+        )}
+        <li>
+          <strong>No ar desde:</strong> {SITE.founded}
         </li>
         <li>
           <strong>Sede:</strong> {SITE.city}
