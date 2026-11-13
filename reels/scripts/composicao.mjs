@@ -16,6 +16,12 @@ const readTime = (text) => Math.min(6.2, Math.max(3.6, 1.1 + text.split(/\s+/).l
 
 const r2 = (n) => Math.round(n * 100) / 100;
 
+// Zonas cobertas pelo Instagram (medidas em prints reais, em px do vídeo 1080×1920):
+// - topo até ~300: título "Reels/Amigos" na aba Reels e nome do perfil + áudio no feed
+// - faixa direita (x > ~920) de y 1200 a 1870: curtir, comentar, compartilhar
+// - base a partir de ~1690: nome do perfil e legenda
+// Tudo que precisa ser lido fica entre y 320 e 1650, com margem direita de 150px na metade de baixo.
+
 const monogram = (size) => `
 <svg width="${size}" height="${size}" viewBox="0 0 96 96">
   <circle cx="48" cy="48" r="48" fill="${TURQ}"/>
@@ -144,20 +150,20 @@ export function buildComposition({ script, category, credit }) {
   #bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 35%, #12324a 0%, ${INK} 70%); }
   #blur-clip, #card-clip, #header-clip, #progress-clip, #wave-clip { position: absolute; inset: 0; }
   #blur { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-  #card { position: absolute; left: 0; top: 300px; width: 1080px; height: 720px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  #card { position: absolute; left: 0; top: 440px; width: 1080px; height: 720px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
   #photo { position: absolute; left: -60px; top: -40px; width: 1200px; height: 800px; object-fit: cover; }
   #credit { position: absolute; right: 22px; bottom: 20px; font: 700 26px "MSans"; color: #fff; background: rgba(11,31,42,.6); padding: 6px 14px; border-radius: 10px; }
-  #header { position: absolute; left: 90px; right: 90px; top: 180px; height: 72px; display: flex; align-items: center; gap: 18px; }
+  #header { position: absolute; left: 90px; right: 90px; top: 322px; height: 72px; display: flex; align-items: center; gap: 18px; }
   #header .word { font: 800 40px "MSans"; letter-spacing: -0.5px; }
   #header .cat { margin-left: auto; font: 800 28px "MSans"; letter-spacing: 3px; text-transform: uppercase; color: ${color}; background: #fff; padding: 8px 16px; border-radius: 8px; }
-  #track { position: absolute; left: 90px; right: 90px; top: 268px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
+  #track { position: absolute; left: 90px; right: 90px; top: 408px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
   #fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: ${TURQ}; border-radius: 6px; transform-origin: 0 50%; }
   #hook { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-  #hook-in { position: absolute; left: 90px; right: 90px; top: 1062px; display: flex; flex-direction: column; gap: 22px; }
+  #hook-in { position: absolute; left: 90px; right: 150px; top: 1200px; display: flex; flex-direction: column; gap: 22px; }
   #hook-title { font: 800 ${hookSize}px/1.08 "MSerif"; letter-spacing: -1px; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
   #hook-bar { width: 140px; height: 10px; border-radius: 10px; background: ${ROSA}; transform-origin: 0 50%; }
   .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-  .scene-in { position: absolute; left: 90px; right: 90px; top: 892px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+  .scene-in { position: absolute; left: 90px; right: 150px; top: 1040px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
   .row { display: flex; align-items: center; gap: 18px; }
   .kicker { font: 800 28px "MSans"; letter-spacing: 2px; text-transform: uppercase; color: #fff; padding: 10px 18px; border-radius: 10px; transform-origin: 0 50%; }
   .count { font: 800 28px "MSans"; color: rgba(255,255,255,.5); }
@@ -166,7 +172,7 @@ export function buildComposition({ script, category, credit }) {
   #stat-value { font-family: "MSans"; font-weight: 800; color: ${INK}; letter-spacing: -3px; line-height: 1.05; display: block; }
   #stat-label { font: 800 50px/1.15 "MSerif"; }
   #cta { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-  #cta-in { position: absolute; left: 90px; right: 90px; top: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; }
+  #cta-in { position: absolute; left: 90px; right: 90px; top: 470px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; }
   #cta-q { font: 800 ${ctaSize}px/1.12 "MSerif"; letter-spacing: -0.5px; }
   #cta-pill { font: 800 46px "MSans"; color: ${INK}; background: ${TURQ}; padding: 26px 48px; border-radius: 80px; }
   #cta-sub { font: 800 34px "MSans"; color: ${ROSA}; letter-spacing: 1px; }
