@@ -5,8 +5,11 @@ import { redirect } from "next/navigation";
 
 const COOKIE = "moqueca_admin";
 
+// espaços ou quebra de linha colados por engano na Vercel não podem travar o login
+const adminPassword = () => (process.env.ADMIN_PASSWORD ?? "").trim();
+
 function token(): string {
-  const pw = process.env.ADMIN_PASSWORD;
+  const pw = adminPassword();
   if (!pw) throw new Error("Defina ADMIN_PASSWORD no .env.local");
   return createHash("sha256").update(`moqueca:${pw}`).digest("hex");
 }
@@ -27,7 +30,8 @@ export async function requireAdmin() {
 }
 
 export async function login(password: string): Promise<boolean> {
-  if (!safeEqual(password, process.env.ADMIN_PASSWORD ?? "")) return false;
+  const pw = adminPassword();
+  if (!pw || !safeEqual(password.trim(), pw)) return false;
   (await cookies()).set(COOKIE, token(), {
     httpOnly: true,
     sameSite: "lax",
