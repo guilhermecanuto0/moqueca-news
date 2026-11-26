@@ -55,7 +55,7 @@ export function Footer() {
         <div className="text-sm space-y-1.5">
           <h3 className="text-white font-semibold mb-3 uppercase tracking-wide">Sobre</h3>
           <p className="text-white/60">
-            Conteúdo produzido com apoio de inteligência artificial e revisado pela nossa equipe antes de ser publicado. Sempre citamos a fonte original.
+            Conteúdo produzido com apoio de inteligência artificial e acompanhado pela nossa equipe. Sempre citamos a fonte original.
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2">
             <Link href="/sobre" className="hover:text-sea">Sobre e expediente</Link>

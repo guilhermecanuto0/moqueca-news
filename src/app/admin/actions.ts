@@ -111,7 +111,11 @@ export async function ingestAction(): Promise<string> {
   await requireAdmin();
   const r = await runIngest();
   refresh();
-  const parts = [`${r.created} nova(s) notícia(s) na fila de aprovação`];
+  const parts = [
+    r.published
+      ? `${r.published} notícia(s) publicada(s) automaticamente${r.created > r.published ? `, ${r.created - r.published} na fila de aprovação` : ""}`
+      : `${r.created} nova(s) notícia(s) na fila de aprovação`,
+  ];
   if (r.discarded) parts.push(`${r.discarded} descartada(s) por baixa relevância (veja em Rejeitadas)`);
   if (r.skipped) parts.push(`${r.skipped} já existiam ou eram antigas`);
   if (!r.aiEnabled) parts.push("IA desligada: textos entraram como rascunho bruto");

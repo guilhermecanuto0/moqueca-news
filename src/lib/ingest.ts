@@ -19,6 +19,7 @@ export interface FeedItem {
 
 export interface IngestResult {
   created: number;
+  published: number;
   discarded: number;
   skipped: number;
   aiEnabled: boolean;
@@ -113,8 +114,14 @@ function interleave(groups: FeedItem[][]): FeedItem[] {
 /** Notícias com nota abaixo disso vão direto para "Rejeitadas" (dá para resgatar no painel) */
 const MIN_RELEVANCE = Number(process.env.INGEST_MIN_RELEVANCE) || 6;
 
+/**
+ * Publicação automática: notícia reescrita pela IA e com nota suficiente vai direto ao ar.
+ * Rascunho bruto (IA fora do ar) nunca é publicado sozinho. Para voltar à aprovação manual: AUTO_PUBLISH=0.
+ */
+const AUTO_PUBLISH = process.env.AUTO_PUBLISH !== "0";
+
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
-  const result: IngestResult = { created: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
+  const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
   const cutoff = Date.now() - MAX_AGE_HOURS * 3600_000;
 
   const feeds = await Promise.allSettled(SOURCES.map(fetchFeed));
@@ -166,12 +173,15 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
           tags: ai.tags,
           // Itens irrelevantes (publieditorial, horóscopo...) ou com nota baixa para o ES ficam
           // como "rejeitados" para não serem reprocessados — você ainda pode resgatá-los no painel.
-          status: discard ? "rejected" : "pending",
+          status: discard ? "rejected" : AUTO_PUBLISH ? "published" : "pending",
           ai_generated: true,
           relevance,
         });
         if (discard) result.discarded++;
-        else result.created++;
+        else {
+          result.created++;
+          if (AUTO_PUBLISH) result.published++;
+        }
       } else {
         await createArticle({
           ...base,

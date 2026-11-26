@@ -1,15 +1,24 @@
 name: Reel no Instagram
 
-# Disparado pelo botão "🎬 Gerar reel" do painel (ou manualmente na aba Actions)
+# Dois jeitos de rodar:
+# - automático: 7 horários por dia, escolhe sozinho a notícia mais "viralizável" (scripts/auto-reel.mjs)
+# - manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia
 on:
+  schedule:
+    # horários de Brasília (UTC-3): 7h37, 9h37, 11h37, 13h37, 16h07, 18h37, 21h07
+    - cron: "37 10,12,14,16,21 * * *"
+    - cron: "7 19 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
     inputs:
       article_id:
-        description: "ID da notícia"
-        required: true
+        description: "ID da notícia (vazio = escolher automaticamente)"
+        required: false
+        default: ""
 
 concurrency:
-  group: reel-${{ inputs.article_id }}
+  # automáticos numa fila só; manuais por notícia
+  group: reel-${{ inputs.article_id || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -48,12 +57,18 @@ jobs:
         working-directory: reels
         run: npx hyperframes browser ensure
 
-      - name: Gerar e postar o reel
+      - name: Gerar e postar o reel (notícia escolhida no painel)
+        if: inputs.article_id != ''
         working-directory: reels
         run: node scripts/post-reel.mjs "${{ inputs.article_id }}" --status
 
+      - name: Escolher a notícia e postar o reel (automático)
+        if: inputs.article_id == ''
+        working-directory: reels
+        run: node scripts/auto-reel.mjs
+
       - name: Marcar erro
-        if: failure()
+        if: failure() && inputs.article_id != ''
         working-directory: reels
         run: node scripts/reel-status.mjs "${{ inputs.article_id }}" erro
 
@@ -61,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reel-${{ inputs.article_id }}
+          name: reel-${{ inputs.article_id || github.run_id }}
           path: reels/out/*.mp4
           retention-days: 7
           if-no-files-found: ignore

@@ -52,8 +52,9 @@ export default function PoliticaEditorialPage() {
       <p>
         Usamos inteligência artificial como ferramenta de apoio para organizar, resumir e reescrever informações. A IA é
         orientada a usar apenas fatos presentes na fonte, sem criar dados, números ou declarações.{" "}
-        <strong>Nenhuma notícia é publicada sem revisão e aprovação humana</strong>, e a responsabilidade pelo conteúdo é
-        sempre da redação.
+        Parte das notícias é reescrita pela IA e publicada automaticamente, sempre com link para a fonte original; a
+        redação acompanha o que vai ao ar e corrige ou retira o que for preciso. A responsabilidade pelo conteúdo é sempre
+        da redação.
       </p>
 
       <h2>Imagens</h2>

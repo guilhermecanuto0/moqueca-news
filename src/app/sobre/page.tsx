@@ -24,7 +24,8 @@ export default function SobrePage() {
           orientada a usar apenas fatos presentes na fonte, sem inventar dados ou declarações.
         </li>
         <li>
-          <strong>Nenhuma notícia é publicada sem revisão humana.</strong> Toda matéria passa pela aprovação da redação antes de ir ao ar.
+          Parte das notícias é publicada automaticamente depois de reescrita pela IA. A redação acompanha o que vai ao ar e
+          corrige ou retira o que for preciso.
         </li>
         <li>Sempre citamos e linkamos a fonte original ao fim de cada notícia. Toda imagem traz o crédito do autor ou da origem.</li>
       </ul>
