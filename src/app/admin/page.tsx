@@ -16,6 +16,7 @@ const TABS: { key: ArticleStatus; label: string }[] = [
   { key: "pending", label: "Aguardando aprovação" },
   { key: "published", label: "Publicadas" },
   { key: "rejected", label: "Rejeitadas" },
+  { key: "correio", label: "Só Correio" },
 ];
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {

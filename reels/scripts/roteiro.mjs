@@ -32,8 +32,7 @@ const SCHEMA = {
   required: ["hook", "stat", "points", "cta"],
 };
 
-const SYSTEM = `Você roteiriza reels de notícia do moqueca.news (portal do Espírito Santo).
-Use APENAS fatos do texto. Não invente números, nomes nem declarações.
+const REGRAS = `Use APENAS fatos do texto. Não invente números, nomes nem declarações.
 Frases curtas, diretas, em português do Brasil, maiúscula só no início e em nomes próprios.
 O hook é a frase de capa: concreta, com o fato mais forte (não use "Você sabia", nem clickbait enganoso).
 As 3 cenas não repetem o hook nem o número: cada uma traz uma informação nova (contexto, consequência, próximo passo).
@@ -85,7 +84,8 @@ function normalize(s, a) {
   };
 }
 
-export async function makeScript(a) {
+export async function makeScript(a, quem = "Você roteiriza reels de notícia do moqueca.news (portal do Espírito Santo).") {
+  const SYSTEM = `${quem}\n${REGRAS}`;
   if (!process.env.GEMINI_API_KEY) return fallbackScript(a);
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
   const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());

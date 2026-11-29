@@ -1,4 +1,5 @@
-export type ArticleStatus = "pending" | "published" | "rejected";
+/** "correio": coletada só para os reels do Correio do Itabira (nunca aparece no site) */
+export type ArticleStatus = "pending" | "published" | "rejected" | "correio";
 
 export interface Article {
   id: string;

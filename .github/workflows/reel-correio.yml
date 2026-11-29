@@ -1,0 +1,79 @@
+name: Reel do Correio do Itabira
+
+# Reels de Cachoeiro de Itapemirim e do Sul do ES no @correiodoitabira (visual de jornal clássico).
+# - automático: 5 horários por dia, escolhe sozinho a notícia (scripts/auto-reel.mjs --marca correio)
+# - manual: aba Actions → "Run workflow" com o ID da notícia
+on:
+  schedule:
+    # horários de Brasília (UTC-3): 7h17, 10h17, 12h47, 17h17, 19h47 (fora dos horários do Moqueca)
+    - cron: "17 10,13,20 * * *"
+    - cron: "47 15,22 * * *"
+  workflow_dispatch:
+    inputs:
+      article_id:
+        description: "ID da notícia (vazio = escolher automaticamente)"
+        required: false
+        default: ""
+
+concurrency:
+  group: reel-correio-${{ inputs.article_id || 'auto' }}
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      WOOPSOCIAL_IG_CORREIO: correiodoitabira
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            reels/package-lock.json
+
+      - name: FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Dependências
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
+          npm ci --prefix reels --no-audit --no-fund
+
+      - name: Chrome do HyperFrames
+        working-directory: reels
+        run: npx hyperframes browser ensure
+
+      - name: Gerar e postar o reel (notícia escolhida)
+        if: inputs.article_id != ''
+        working-directory: reels
+        run: node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca correio --status
+
+      - name: Escolher a notícia e postar o reel (automático)
+        if: inputs.article_id == ''
+        working-directory: reels
+        run: node scripts/auto-reel.mjs --marca correio
+
+      - name: Marcar erro
+        if: failure() && inputs.article_id != ''
+        working-directory: reels
+        run: node scripts/reel-status.mjs "${{ inputs.article_id }}" erro --marca correio
+
+      - name: Guardar o vídeo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-correio-${{ inputs.article_id || github.run_id }}
+          path: reels/out/correio/*.mp4

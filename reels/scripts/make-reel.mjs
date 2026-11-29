@@ -9,7 +9,7 @@ import { spawnSync } from "child_process";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { makeScript } from "./roteiro.mjs";
-import { buildComposition } from "./composicao.mjs";
+import { MARCAS, marcaDosArgs, semOpcoes } from "./marcas.mjs";
 
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -35,7 +35,7 @@ export async function getArticle(idOrSlug) {
 }
 
 /** Foto nítida (cartão) e versão desfocada/escura (fundo da capa) */
-async function preparePhotos(a, dir, color) {
+async function preparePhotos(a, dir, color, pb = false) {
   let buf = null;
   if (a.image_url) {
     try {
@@ -54,7 +54,10 @@ async function preparePhotos(a, dir, color) {
     );
   }
   const base = sharp(buf).rotate();
-  await base.clone().resize(1200, 800, { fit: "cover" }).jpeg({ quality: 90 }).toFile(path.join(dir, "photo.jpg"));
+  // Correio: foto em preto e branco com contraste e leve sépia, como impressa em jornal
+  const photo = base.clone().resize(1200, 800, { fit: "cover" });
+  if (pb) photo.grayscale().linear(1.18, -18).tint({ r: 112, g: 96, b: 74 });
+  await photo.jpeg({ quality: 90 }).toFile(path.join(dir, "photo.jpg"));
   await base
     .clone()
     .resize(270, 480, { fit: "cover" })
@@ -66,19 +69,21 @@ async function preparePhotos(a, dir, color) {
     .toFile(path.join(dir, "blur.jpg"));
 }
 
-export async function makeReel(idOrSlug, { scriptFile, render = true, outDir } = {}) {
+export async function makeReel(idOrSlug, { scriptFile, render = true, outDir, marca = MARCAS.moqueca } = {}) {
   const a = await getArticle(idOrSlug);
-  const category = CATEGORIES[a.category] ?? { name: "Notícia", color: "#ec3f97" };
+  const category = marca.editoria(a, CATEGORIES);
+  const buildComposition = marca.composicao;
+  const extras = { city: a.city, sourceName: a.source_name };
   console.log(`▶ ${a.title}`);
 
-  const script = scriptFile ? JSON.parse(await readFile(scriptFile, "utf8")) : await makeScript(a);
+  const script = scriptFile ? JSON.parse(await readFile(scriptFile, "utf8")) : await makeScript(a, marca.roteiroQuem);
   console.log("  roteiro:", JSON.stringify(script, null, 1));
 
-  const build = path.join(REELS, "build", a.slug);
+  const build = path.join(REELS, "build", marca.id === "moqueca" ? a.slug : `${marca.id}-${a.slug}`);
   await rm(build, { recursive: true, force: true });
   await mkdir(build, { recursive: true });
   await cp(path.join(REELS, "template", "assets"), path.join(build, "assets"), { recursive: true });
-  await preparePhotos(a, path.join(build, "assets"), category.color);
+  await preparePhotos(a, path.join(build, "assets"), category.color, marca.fotoPB);
   await writeFile(path.join(build, "roteiro.json"), JSON.stringify(script, null, 2));
 
   const credit = a.image_url && a.source_name ? `Foto: Reprodução ${a.source_name}` : "";
@@ -86,7 +91,7 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir } =
   const loop = path.join(build, "assets", "music", "plantao.wav");
   let music = false;
   if (existsSync(loop)) {
-    const { duration: total } = buildComposition({ script, category, credit });
+    const { duration: total } = buildComposition({ script, category, credit, ...extras });
     const r = spawnSync("ffmpeg", [
       "-v", "error", "-y", "-stream_loop", "-1", "-i", loop, "-t", String(total),
       "-af", `afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, total - 2.5)}:d=2.5`,
@@ -97,13 +102,13 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir } =
   }
   await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
 
-  const { html, duration } = buildComposition({ script, category, credit, music });
+  const { html, duration } = buildComposition({ script, category, credit, music, musicVolume: marca.musicaVolume, ...extras });
   await writeFile(path.join(build, "index.html"), html);
   console.log(`  composição: ${build} (${duration}s)`);
 
   if (!render) return { build, script, article: a };
 
-  const out = path.join(outDir ?? path.join(REELS, "out"), `${a.slug}.mp4`);
+  const out = path.join(outDir ?? path.join(REELS, marca.pastaSaida), `${a.slug}.mp4`);
   await mkdir(path.dirname(out), { recursive: true });
   const bin = path.join(REELS, "node_modules", ".bin", "hyperframes");
   const r = spawnSync(bin, ["render", build, "-o", out, "--quality", "delivery", "--quiet"], { stdio: "inherit" });
@@ -115,13 +120,13 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir } =
 // CLI
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
-  const id = args.find((x) => !x.startsWith("--") && !x.endsWith(".json"));
+  const id = semOpcoes(args).find((x) => !x.endsWith(".json"));
   const si = args.indexOf("--script");
   if (!id) {
-    console.error("Uso: npm run reel -- <id-ou-slug> [--script roteiro.json] [--no-render]");
+    console.error("Uso: npm run reel -- <id-ou-slug> [--marca correio] [--script roteiro.json] [--no-render]");
     process.exit(1);
   }
-  makeReel(id, { scriptFile: si >= 0 ? args[si + 1] : undefined, render: !args.includes("--no-render") }).catch((e) => {
+  makeReel(id, { scriptFile: si >= 0 ? args[si + 1] : undefined, render: !args.includes("--no-render"), marca: marcaDosArgs(args) }).catch((e) => {
     console.error("✖", e.message);
     process.exit(1);
   });

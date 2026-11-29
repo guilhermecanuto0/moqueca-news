@@ -202,7 +202,7 @@ export async function listByStatus(status: ArticleStatus, limit = 100): Promise<
 }
 
 export async function countByStatus(): Promise<Record<ArticleStatus, number>> {
-  const out: Record<ArticleStatus, number> = { pending: 0, published: 0, rejected: 0 };
+  const out: Record<ArticleStatus, number> = { pending: 0, published: 0, rejected: 0, correio: 0 };
   if (isDemoMode()) {
     for (const a of await readLocal()) out[a.status]++;
     return out;

@@ -1,6 +1,6 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { SOURCES, MAX_AGE_HOURS, imageCredit, type Source } from "./sources";
+import { SOURCES, CORREIO_SOURCES, MAX_AGE_HOURS, imageCredit, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
 import { classify } from "./classify";
@@ -120,15 +120,24 @@ const MIN_RELEVANCE = Number(process.env.INGEST_MIN_RELEVANCE) || 6;
  */
 const AUTO_PUBLISH = process.env.AUTO_PUBLISH !== "0";
 
+/** Fontes locais do Correio do Itabira: quantas notícias novas por rodada (fora a cota do Moqueca) */
+const CORREIO_MAX_PER_RUN = Number(process.env.CORREIO_MAX_PER_RUN) || 4;
+
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
+  await ingestSources(SOURCES, maxPerRun, result);
+  if (CORREIO_MAX_PER_RUN > 0) await ingestSources(CORREIO_SOURCES, CORREIO_MAX_PER_RUN, result);
+  return result;
+}
+
+async function ingestSources(sources: Source[], maxPerRun: number, result: IngestResult) {
   const cutoff = Date.now() - MAX_AGE_HOURS * 3600_000;
 
-  const feeds = await Promise.allSettled(SOURCES.map(fetchFeed));
+  const feeds = await Promise.allSettled(sources.map(fetchFeed));
   const groups: FeedItem[][] = [];
   feeds.forEach((f, i) => {
     if (f.status === "rejected") {
-      result.errors.push(`${SOURCES[i].name}: ${(f.reason as Error).message}`);
+      result.errors.push(`${sources[i].name}: ${(f.reason as Error).message}`);
       return;
     }
     const fresh = f.value
@@ -154,6 +163,33 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
         source_url: item.link,
         featured: false,
       };
+
+      // Fonte só do Correio: sem IA não guarda nada (tenta de novo na próxima rodada)
+      if (item.source.only === "correio") {
+        if (!ai) continue;
+        const body = ai.body_paragraphs.join("\n\n");
+        const { category, relevance } = classify({
+          ...ai,
+          sourceRegion: item.source.region,
+          text: `${ai.title}\n${ai.subtitle}\n${body}`,
+        });
+        await createArticle({
+          ...base,
+          title: ai.title,
+          subtitle: ai.subtitle,
+          body,
+          category,
+          city: ai.city,
+          tags: ai.tags,
+          // a nota mínima do Moqueca não vale aqui: notícia de bairro de Cachoeiro tem nota baixa para o ES
+          status: ai.skip ? "rejected" : "correio",
+          ai_generated: true,
+          relevance,
+        });
+        if (ai.skip) result.discarded++;
+        else result.created++;
+        continue;
+      }
 
       if (ai) {
         const body = ai.body_paragraphs.join("\n\n");
@@ -201,5 +237,4 @@ export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RU
       result.errors.push(`${item.source.name} — ${item.title.slice(0, 50)}: ${(e as Error).message}`);
     }
   }
-  return result;
 }

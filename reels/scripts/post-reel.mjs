@@ -8,6 +8,7 @@ import { spawnSync } from "child_process";
 import { GoogleGenAI } from "@google/genai";
 import { makeReel, getArticle } from "./make-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
+import { MARCAS, marcaDosArgs, semOpcoes } from "./marcas.mjs";
 
 const API = "https://api.woopsocial.com/v1";
 
@@ -29,24 +30,16 @@ async function upload(projectId, buf, name, type) {
   return r.mediaId;
 }
 
-const CAPTION_SYSTEM = `Você escreve legendas de Reels do Instagram para o moqueca.news, portal de notícias do Espírito Santo.
-Formato obrigatório:
-- 1ª linha: um emoji relacionado + o título curto da notícia.
-- Linha em branco, depois 2 a 3 frases curtas com o essencial, só com fatos do texto.
-- Linha em branco, depois: "📲 Leia completo: link na bio"
-- Linha em branco, depois 4 a 6 hashtags, sempre incluindo #moquecanews e #ES (sem acentos).
-Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`;
-
-async function caption(a) {
-  const fallback = `🌊 ${a.title}\n\n${a.subtitle}\n\n📲 Leia completo: link na bio\n\n#moquecanews #ES #EspiritoSanto`;
+async function caption(a, marca) {
+  const fallback = marca.legendaReserva(a);
   if (!process.env.GEMINI_API_KEY) return fallback;
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
   for (const model of (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",")) {
     try {
       const r = await ai.models.generateContent({
         model: model.trim(),
-        contents: `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\n\nTexto:\n${a.body.slice(0, 3000)}`,
-        config: { systemInstruction: CAPTION_SYSTEM },
+        contents: `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 3000)}`,
+        config: { systemInstruction: marca.legendaSystem },
       });
       if (r.text?.trim().length > 40) return r.text.trim().slice(0, 2100);
     } catch {
@@ -56,11 +49,11 @@ async function caption(a) {
   return fallback;
 }
 
-export async function postReel(idOrSlug, { video, status } = {}) {
+export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca } = {}) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
-  if (status) await setReelStatus(idOrSlug, "gerando");
+  if (status) await setReelStatus(idOrSlug, "gerando", {}, marca);
   const a = video ? await getArticle(idOrSlug) : null;
-  const made = video ? { out: video, article: a } : await makeReel(idOrSlug);
+  const made = video ? { out: video, article: a } : await makeReel(idOrSlug, { marca });
   const article = made.article;
 
   // capa = primeiro frame (foto + título)
@@ -70,13 +63,20 @@ export async function postReel(idOrSlug, { video, status } = {}) {
   const projects = await woop("/projects");
   const projectId = process.env.WOOPSOCIAL_PROJECT_ID || projects[0]?.id;
   const accounts = await woop(`/social-accounts?projectId=${projectId}`);
-  const account = accounts.find((x) => x.platform === "INSTAGRAM" && x.status === "CONNECTED");
-  if (!account) throw new Error("Nenhuma conta do Instagram conectada no WoopSocial");
+  // cada marca posta no próprio perfil; nunca no perfil da outra
+  const ig = accounts.filter((x) => x.platform === "INSTAGRAM" && x.status === "CONNECTED");
+  const alvo = marca.perfil.replace(/^@/, "").toLowerCase();
+  let account = ig.find((x) => String(x.username ?? "").replace(/^@/, "").toLowerCase() === alvo);
+  if (!account && marca.id === "moqueca" && ig.length === 1) account = ig[0];
+  if (!account)
+    throw new Error(
+      `Perfil @${alvo} não está conectado no WoopSocial (conectados: ${ig.map((x) => "@" + x.username).join(", ") || "nenhum"})`,
+    );
 
   const [videoId, coverId, text] = await Promise.all([
     upload(projectId, await readFile(made.out), path.basename(made.out), "video/mp4"),
     upload(projectId, await readFile(cover), path.basename(cover), "image/jpeg"),
-    caption(article),
+    caption(article, marca),
   ]);
 
   const post = await woop("/posts", {
@@ -93,19 +93,19 @@ export async function postReel(idOrSlug, { video, status } = {}) {
   });
   console.log(`✔ reel enviado para @${account.username} (post ${post.id})`);
 
-  await setReelStatus(article.id, "postado", { ig_reel_post_id: post.id });
+  await setReelStatus(article.id, "postado", { [marca.colunas.post]: post.id }, marca);
   return post.id;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
-  const id = args.find((x) => !x.startsWith("--") && !x.endsWith(".mp4"));
+  const id = semOpcoes(args).find((x) => !x.endsWith(".mp4"));
   const vi = args.indexOf("--video");
   if (!id) {
-    console.error("Uso: npm run post -- <id-ou-slug> [--video arquivo.mp4]");
+    console.error("Uso: npm run post -- <id-ou-slug> [--marca correio] [--video arquivo.mp4]");
     process.exit(1);
   }
-  postReel(id, { video: vi >= 0 ? path.resolve(args[vi + 1]) : undefined, status: args.includes("--status") }).catch((e) => {
+  postReel(id, { video: vi >= 0 ? path.resolve(args[vi + 1]) : undefined, status: args.includes("--status"), marca: marcaDosArgs(args) }).catch((e) => {
     console.error("✖", e.message);
     process.exit(1);
   });

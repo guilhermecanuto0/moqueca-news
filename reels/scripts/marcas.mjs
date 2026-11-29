@@ -1,0 +1,152 @@
+// Marcas que usam a máquina de reels. Cada uma tem seu perfil no Instagram, seus textos para a IA,
+// seu visual (composição HyperFrames) e suas colunas de situação do reel no banco.
+// Escolha pela linha de comando: --marca correio (padrão: moqueca)
+import { buildComposition as moquecaComposition } from "./composicao.mjs";
+import { buildComposition as correioComposition } from "./composicao-correio.mjs";
+
+const norm = (s) =>
+  String(s ?? "")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/\s*[-/(,].*$/, "")
+    .trim();
+
+/** Municípios do Sul do ES cobertos pelo Correio (Cachoeiro vem primeiro em tudo) */
+export const SUL_CIDADES = [
+  "Cachoeiro de Itapemirim", "Alegre", "Apiacá", "Atílio Vivácqua", "Bom Jesus do Norte", "Castelo",
+  "Divino de São Lourenço", "Dores do Rio Preto", "Guaçuí", "Ibitirama", "Iúna", "Irupi", "Itapemirim",
+  "Jerônimo Monteiro", "Marataízes", "Mimoso do Sul", "Muniz Freire", "Muqui", "Presidente Kennedy",
+  "Rio Novo do Sul", "São José do Calçado", "Vargem Alta",
+];
+const SUL_SET = new Set(SUL_CIDADES.map(norm));
+export const isCachoeiro = (city) => norm(city) === "cachoeiro de itapemirim" || norm(city) === "cachoeiro";
+export const isSul = (city) => isCachoeiro(city) || SUL_SET.has(norm(city));
+
+const slugTag = (s) => norm(s).replace(/[^a-z0-9]/g, "");
+
+export const MARCAS = {
+  moqueca: {
+    id: "moqueca",
+    nome: "moqueca.news",
+    // perfil no WoopSocial; se só houver uma conta do Instagram conectada, usa ela
+    perfil: process.env.WOOPSOCIAL_IG_MOQUECA || "moqueca.es",
+    colunas: { status: "reel_status", post: "ig_reel_post_id", atualizado: "reel_updated_at" },
+    pastaSaida: "out",
+    janelaHoras: Number(process.env.AUTO_REEL_WINDOW_HOURS) || 14,
+    composicao: moquecaComposition,
+    musicaVolume: 0.2,
+    fotoPB: false,
+    roteiroQuem: "Você roteiriza reels de notícia do moqueca.news (portal do Espírito Santo).",
+    editoria: (a, categorias) => categorias[a.category] ?? { name: "Notícia", color: "#ec3f97" },
+    rankSystem: `Você é o editor de redes sociais do moqueca.news, portal de notícias do Espírito Santo.
+Escolha quais notícias viram Reel no Instagram, em ordem de prioridade. O objetivo é alcance entre capixabas:
+- Prioridade máxima: assuntos do ES que as pessoas comentam e compartilham — segurança e polícia de grande repercussão,
+  trânsito e Terceira Ponte, chuva e clima, preços e bolso, empregos e concursos, obras, praias, curiosidades e orgulho capixaba,
+  Desportiva, Rio Branco e esportes com capixabas, cultura e eventos que mexem com a Grande Vitória.
+- Também entram grandes notícias nacionais, de enorme repercussão no país.
+- Evite: notas burocráticas, agenda institucional, assuntos de nicho, e temas repetidos em relação aos reels já postados hoje.
+Responda só com os IDs, do melhor para o pior.`,
+    /** notícias que podem virar reel desta marca */
+    async candidatos(sb, desde) {
+      const { data, error } = await sb
+        .from("articles")
+        .select("id,title,subtitle,category,city,relevance,image_url,published_at,reel_status")
+        .eq("status", "published")
+        .eq("ai_generated", true)
+        .not("image_url", "is", null)
+        .gte("published_at", desde)
+        .order("published_at", { ascending: false })
+        .limit(40);
+      if (error) throw error;
+      return data
+        .filter((a) => !a.reel_status)
+        .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0) || b.published_at.localeCompare(a.published_at));
+    },
+    legendaSystem: `Você escreve legendas de Reels do Instagram para o moqueca.news, portal de notícias do Espírito Santo.
+Formato obrigatório:
+- 1ª linha: um emoji relacionado + o título curto da notícia.
+- Linha em branco, depois 2 a 3 frases curtas com o essencial, só com fatos do texto.
+- Linha em branco, depois: "📲 Leia completo: link na bio"
+- Linha em branco, depois 4 a 6 hashtags, sempre incluindo #moquecanews e #ES (sem acentos).
+Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
+    legendaReserva: (a) => `🌊 ${a.title}\n\n${a.subtitle}\n\n📲 Leia completo: link na bio\n\n#moquecanews #ES #EspiritoSanto`,
+  },
+
+  correio: {
+    id: "correio",
+    nome: "Correio do Itabira",
+    perfil: process.env.WOOPSOCIAL_IG_CORREIO || "correiodoitabira",
+    colunas: { status: "correio_reel_status", post: "correio_reel_post_id", atualizado: "correio_reel_updated_at" },
+    pastaSaida: "out/correio",
+    // notícia local anda mais devagar: olha as últimas 30 horas
+    janelaHoras: Number(process.env.CORREIO_WINDOW_HOURS) || 30,
+    composicao: correioComposition,
+    musicaVolume: 0.12,
+    fotoPB: true,
+    roteiroQuem:
+      "Você roteiriza reels do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo, com cara de jornal impresso clássico. Tom sóbrio, verbo no presente.",
+    editoria: (a, categorias) => {
+      if (a.city && !isCachoeiro(a.city)) return { name: "Sul do ES", color: "#9E2A1F" };
+      const porCategoria = { politica: "Política", economia: "Economia", esportes: "Esporte", cultura: "Cultura" };
+      return { name: porCategoria[a.category] ?? "Cidade", color: "#9E2A1F" };
+    },
+    rankSystem: `Você é o editor do Correio do Itabira, perfil de notícias no Instagram de Cachoeiro de Itapemirim e do Sul do Espírito Santo.
+Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo cachoeirense segue:
+- Prioridade máxima: Cachoeiro de Itapemirim. Segurança e polícia de repercussão, trânsito, BR-101 e BR-482, chuva e enchentes do Rio Itapemirim,
+  obras, saúde, preços, empregos e concursos, prefeitura e Câmara, Estrela do Norte e esportes locais, eventos e orgulho cachoeirense.
+- Das outras cidades do Sul (Castelo, Alegre, Marataízes, Itapemirim, Guaçuí, Mimoso do Sul, Vargem Alta...): só o que tem impacto regional
+  (estradas, tragédias, saúde regional, economia, política estadual) ou muita repercussão.
+- Evite: licitações, editais, agenda institucional, notas burocráticas de prefeitura e temas repetidos em relação aos reels já postados hoje.
+Responda só com os IDs, do melhor para o pior.`,
+    async candidatos(sb, desde) {
+      const { data, error } = await sb
+        .from("articles")
+        .select("id,title,subtitle,category,city,relevance,image_url,created_at,status,correio_reel_status")
+        .in("status", ["published", "correio"])
+        .eq("ai_generated", true)
+        .not("image_url", "is", null)
+        .gte("created_at", desde)
+        .order("created_at", { ascending: false })
+        .limit(120);
+      if (error) throw error;
+      // fontes locais (status "correio"): vale cidade do Sul ou sem cidade; do Moqueca: só cidade do Sul
+      const peso = (a) => (a.relevance ?? 0) + (isCachoeiro(a.city) || (a.status === "correio" && !a.city) ? 3 : 0);
+      return data
+        .filter((a) => !a.correio_reel_status)
+        .filter((a) => isSul(a.city) || (a.status === "correio" && !a.city))
+        .sort((a, b) => peso(b) - peso(a) || b.created_at.localeCompare(a.created_at));
+    },
+    legendaSystem: `Você escreve legendas de Reels do Instagram para o Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do ES.
+O perfil tem cara de jornal impresso clássico: tom sóbrio e direto, verbo no presente, sem gírias.
+Formato obrigatório:
+- 1ª linha: a manchete em CAIXA-ALTA, sem emoji.
+- Linha em branco, depois 1 a 2 frases com o essencial (o que, onde, quando), só com fatos do texto.
+- Linha em branco, depois: "Fonte: <nome do veículo>. Leia a matéria completa no site do veículo."
+- Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #cachoeirodeitapemirim #cachoeiro #sulcapixaba e a cidade da notícia.
+No máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+    legendaReserva: (a) => {
+      const tags = ["cachoeirodeitapemirim", "cachoeiro", "sulcapixaba", "espiritosanto", a.city ? slugTag(a.city) : ""];
+      return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\nFonte: ${a.source_name ?? "veículo original"}. Leia a matéria completa no site do veículo.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
+    },
+  },
+};
+
+/** Marca escolhida por --marca <id> (padrão: moqueca) */
+export function marcaDosArgs(argv = process.argv) {
+  const i = argv.indexOf("--marca");
+  const id = i >= 0 ? argv[i + 1] : "moqueca";
+  const m = MARCAS[id];
+  if (!m) throw new Error(`Marca desconhecida: ${id}. Use: ${Object.keys(MARCAS).join(", ")}`);
+  return m;
+}
+
+/** Argumentos sem as opções (para achar o id da notícia) */
+export function semOpcoes(argv) {
+  const out = [];
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--marca" || argv[i] === "--script" || argv[i] === "--video") i++;
+    else if (!argv[i].startsWith("--")) out.push(argv[i]);
+  }
+  return out;
+}
