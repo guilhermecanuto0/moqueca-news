@@ -75,6 +75,8 @@ export const TEXTURA = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
  * @param {string|null} [p.sourceName] veículo de origem
  */
 export function buildComposition({ script, category, credit, music = false, musicVolume = 0.12, city = null, sourceName = null }) {
+  // o Correio não manda o público para o site de outro veículo
+  if (!script.cta || /mat[ée]ria completa|leia|site/i.test(script.cta)) script = { ...script, cta: "O que você acha disso? Comenta aqui." };
   // ---- linha do tempo ----
   const HOOK = 4.2;
   const scenes = [];
@@ -269,7 +271,6 @@ ${statHtml}${pointsHtml}
       <div class="rot" id="cta-sub">Cachoeiro de Itapemirim &amp; Sul do Espírito Santo</div>
       <div class="dupla-inv w100" id="cta-d2"></div>
       <div id="cta-q">${esc(script.cta)}</div>
-      ${sourceName ? `<div id="cta-box">Matéria completa: ${esc(sourceName)}</div>` : ""}
       <div id="cta-follow">Siga @correiodoitabira</div>
     </div>
   </div>
@@ -313,7 +314,6 @@ ${sceneTweens}
   tl.fromTo("#cta-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ${r2(CTA + 0.9)});
   tl.fromTo("#cta-d2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, ${r2(CTA + 0.95)});
   tl.fromTo("#cta-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, ${r2(CTA + 1.2)});
-  ${sourceName ? `tl.fromTo("#cta-box", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ${r2(CTA + 1.5)});` : ""}
   tl.fromTo("#cta-follow", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ${r2(CTA + 1.8)});
 
   window.__timelines = window.__timelines || {};

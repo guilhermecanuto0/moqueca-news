@@ -92,7 +92,7 @@ Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
     musicaVolume: 0.12,
     fotoPB: true,
     roteiroQuem:
-      "Você roteiriza reels do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo, com cara de jornal impresso clássico. Tom sóbrio, verbo no presente.",
+      "Você roteiriza reels do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo, com cara de jornal impresso clássico. Tom sóbrio, verbo no presente. O cta final é sempre uma pergunta para o público comentar; nunca mande ler a matéria completa nem ir a outro site.",
     editoria: (a, categorias) => {
       if (a.city && !isCachoeiro(a.city)) return { name: "Sul do ES", color: "#9E2A1F" };
       const porCategoria = { politica: "Política", economia: "Economia", esportes: "Esporte", cultura: "Cultura" };
@@ -129,12 +129,12 @@ O perfil tem cara de jornal impresso clássico: tom sóbrio e direto, verbo no p
 Formato obrigatório:
 - 1ª linha: a manchete em CAIXA-ALTA, sem emoji.
 - Linha em branco, depois 1 a 2 frases com o essencial (o que, onde, quando), só com fatos do texto.
-- Linha em branco, depois: "Fonte: <nome do veículo>. Leia a matéria completa no site do veículo."
+- Linha em branco, depois só: "Fonte: <nome do veículo>." Nunca mande ler a matéria em outro site nem cite link.
 - Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #cachoeirodeitapemirim #cachoeiro #sulcapixaba e a cidade da notícia.
 No máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
     legendaReserva: (a) => {
       const tags = ["cachoeirodeitapemirim", "cachoeiro", "sulcapixaba", "espiritosanto", a.city ? slugTag(a.city) : ""];
-      return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\nFonte: ${a.source_name ?? "veículo original"}. Leia a matéria completa no site do veículo.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
+      return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
     },
   },
 };
