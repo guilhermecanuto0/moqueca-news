@@ -1,16 +1,16 @@
 // Composição HyperFrames do reel do Correio do Itabira: jornal impresso clássico.
 // Papel envelhecido, tinta preta, cabeçalho gótico entre fios duplos, foto P&B, vermelho só nas editorias.
 // Mesma entrada e saída de composicao.mjs ({ script, category, credit, music } -> { html, duration }).
-const PAPEL = "#EFE7D6";
-const PAPEL2 = "#E4D9C2";
-const TINTA = "#1B1713";
-const TINTA2 = "#4A4239";
-const CARIMBO = "#9E2A1F";
+export const PAPEL = "#EFE7D6";
+export const PAPEL2 = "#E4D9C2";
+export const TINTA = "#1B1713";
+export const TINTA2 = "#4A4239";
+export const CARIMBO = "#9E2A1F";
 
 // Lançamento do perfil: edição nº 1
 const LANCAMENTO = Date.UTC(2026, 10, 29);
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const byLen = (text, steps) => {
@@ -22,20 +22,20 @@ const readTime = (text) => Math.min(6.2, Math.max(3.6, 1.1 + text.split(/\s+/).l
 const r2 = (n) => Math.round(n * 100) / 100;
 
 /** Data de hoje em Brasília, por extenso: "Domingo, 29 de novembro de 2026" */
-function dataDeHoje(now = new Date()) {
+export function dataDeHoje(now = new Date()) {
   const s = new Intl.DateTimeFormat("pt-BR", {
     timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long", year: "numeric",
   }).format(now);
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function edicao(now = new Date()) {
+export function edicao(now = new Date()) {
   const hoje = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now) + "T00:00:00Z");
   return Math.max(1, Math.floor((hoje.getTime() - LANCAMENTO) / 86400e3) + 1);
 }
 
 // Gravura do Pico do Itabira (a mesma do manual da marca)
-const gravura = (w) => `
+export const gravura = (w) => `
 <svg width="${w}" height="${Math.round((w * 400) / 600)}" viewBox="0 0 600 400">
   <defs>
     <pattern id="hach" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3.2" fill="${TINTA}"/></pattern>
@@ -59,7 +59,7 @@ const gravura = (w) => `
 </svg>`;
 
 // textura de papel: ruído fixo (não muda entre frames)
-const TEXTURA = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")`;
+export const TEXTURA = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 // Zonas cobertas pelo Instagram: as mesmas de composicao.mjs.
 // Tudo que precisa ser lido fica entre y 300 e 1650, com margem direita de 150px na metade de baixo.

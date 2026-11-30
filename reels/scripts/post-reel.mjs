@@ -49,16 +49,12 @@ async function caption(a, marca) {
   return fallback;
 }
 
-export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca } = {}) {
+/** Envia um vídeo pronto ao Instagram da marca (via WoopSocial). Devolve o id da publicação. */
+export async function publicar({ marca, video, legenda }) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
-  if (status) await setReelStatus(idOrSlug, "gerando", {}, marca);
-  const a = video ? await getArticle(idOrSlug) : null;
-  const made = video ? { out: video, article: a } : await makeReel(idOrSlug, { marca });
-  const article = made.article;
-
   // capa = primeiro frame (foto + título)
-  const cover = made.out.replace(/\.mp4$/, "-capa.jpg");
-  spawnSync("ffmpeg", ["-v", "error", "-y", "-i", made.out, "-frames:v", "1", "-q:v", "2", cover]);
+  const cover = video.replace(/\.mp4$/, "-capa.jpg");
+  spawnSync("ffmpeg", ["-v", "error", "-y", "-i", video, "-frames:v", "1", "-q:v", "2", cover]);
 
   const projects = await woop("/projects");
   const projectId = process.env.WOOPSOCIAL_PROJECT_ID || projects[0]?.id;
@@ -73,17 +69,16 @@ export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca
       `Perfil @${alvo} não está conectado no WoopSocial (conectados: ${ig.map((x) => "@" + x.username).join(", ") || "nenhum"})`,
     );
 
-  const [videoId, coverId, text] = await Promise.all([
-    upload(projectId, await readFile(made.out), path.basename(made.out), "video/mp4"),
+  const [videoId, coverId] = await Promise.all([
+    upload(projectId, await readFile(video), path.basename(video), "video/mp4"),
     upload(projectId, await readFile(cover), path.basename(cover), "image/jpeg"),
-    caption(article, marca),
   ]);
 
   const post = await woop("/posts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      content: [{ text, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
+      content: [{ text: legenda, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
       schedule: { type: "PUBLISH_NOW" },
       autoDeleteMediaAfterPublish: true,
       socialAccounts: [
@@ -92,9 +87,32 @@ export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca
     }),
   });
   console.log(`✔ reel enviado para @${account.username} (post ${post.id})`);
-
-  await setReelStatus(article.id, "postado", { [marca.colunas.post]: post.id }, marca);
   return post.id;
+}
+
+/**
+ * Gera e posta o reel de uma notícia.
+ * formato "cartao" (padrão): composição sem narração. formato "narrado": voz + legenda palavra por palavra (só Correio).
+ */
+export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca, formato = "cartao" } = {}) {
+  if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
+  if (status) await setReelStatus(idOrSlug, "gerando", {}, marca);
+  let made;
+  if (video) made = { out: video, article: await getArticle(idOrSlug) };
+  else if (formato === "narrado") {
+    try {
+      const { narradoNoticia } = await import("./narrado.mjs");
+      made = await narradoNoticia(idOrSlug);
+    } catch (e) {
+      // sem voz (serviço fora do ar, por exemplo): o reel sai como cartão em vez de não sair
+      console.warn(`  (narrado falhou: ${e.message}; seguindo com o cartão)`);
+      made = await makeReel(idOrSlug, { marca });
+    }
+  } else made = await makeReel(idOrSlug, { marca });
+  const article = made.article;
+  const postId = await publicar({ marca, video: made.out, legenda: await caption(article, marca) });
+  await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
+  return postId;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -105,7 +123,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     console.error("Uso: npm run post -- <id-ou-slug> [--marca correio] [--video arquivo.mp4]");
     process.exit(1);
   }
-  postReel(id, { video: vi >= 0 ? path.resolve(args[vi + 1]) : undefined, status: args.includes("--status"), marca: marcaDosArgs(args) }).catch((e) => {
+  postReel(id, { video: vi >= 0 ? path.resolve(args[vi + 1]) : undefined, status: args.includes("--status"), marca: marcaDosArgs(args), formato: args.includes("--formato") ? args[args.indexOf("--formato") + 1] : "cartao" }).catch((e) => {
     console.error("✖", e.message);
     process.exit(1);
   });

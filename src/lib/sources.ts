@@ -33,5 +33,20 @@ export const CORREIO_SOURCES: Source[] = [
   { name: "Prefeitura de Castelo", url: "https://www.castelo.es.gov.br/feed/", region: "es", only: "correio" },
 ];
 
+/**
+ * Fontes do Correio trazem muita notícia da Grande Vitória. Antes de gastar a IA, só segue o item
+ * que cita Cachoeiro, alguma cidade do Sul do ES ou a região ("Sul", "Caparaó").
+ */
+const CORREIO_TERMOS = [
+  "cachoeiro", "sul do es", "sul do estado", "sul capixaba", "caparaó", "caparao", "alegre", "apiacá", "atílio vivácqua",
+  "bom jesus do norte", "castelo", "divino de são lourenço", "dores do rio preto", "guaçuí", "ibitirama", "iúna", "irupi",
+  "itapemirim", "jerônimo monteiro", "marataízes", "mimoso do sul", "muniz freire", "muqui", "presidente kennedy",
+  "rio novo do sul", "são josé do calçado", "vargem alta", "br-482", "br 482", "br-101 sul",
+];
+export function interessaAoCorreio(texto: string) {
+  const t = texto.toLowerCase();
+  return CORREIO_TERMOS.some((x) => t.includes(x));
+}
+
 /** Só considera notícias publicadas nas últimas X horas */
 export const MAX_AGE_HOURS = 36;

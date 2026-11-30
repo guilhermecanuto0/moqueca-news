@@ -22,6 +22,10 @@ export const SUL_CIDADES = [
 const SUL_SET = new Set(SUL_CIDADES.map(norm));
 export const isCachoeiro = (city) => norm(city) === "cachoeiro de itapemirim" || norm(city) === "cachoeiro";
 export const isSul = (city) => isCachoeiro(city) || SUL_SET.has(norm(city));
+/** Texto que cita Cachoeiro, uma cidade do Sul do ES ou a região */
+const SEM_ACENTO = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const TERMOS_SUL = [...SUL_CIDADES.map(SEM_ACENTO), "cachoeiro", "sul do es", "sul do estado", "sul capixaba", "caparao", "br-482"];
+export const citaSul = (texto) => TERMOS_SUL.some((t) => SEM_ACENTO(texto).includes(t));
 
 const slugTag = (s) => norm(s).replace(/[^a-z0-9]/g, "");
 
@@ -114,7 +118,7 @@ Responda só com os IDs, do melhor para o pior.`,
       const peso = (a) => (a.relevance ?? 0) + (isCachoeiro(a.city) || (a.status === "correio" && !a.city) ? 3 : 0);
       return data
         .filter((a) => !a.correio_reel_status)
-        .filter((a) => isSul(a.city) || (a.status === "correio" && !a.city))
+        .filter((a) => isSul(a.city) || (a.status === "correio" && !a.city && citaSul(`${a.title} ${a.subtitle}`)))
         .sort((a, b) => peso(b) - peso(a) || b.created_at.localeCompare(a.created_at));
     },
     legendaSystem: `Você escreve legendas de Reels do Instagram para o Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do ES.
@@ -145,7 +149,7 @@ export function marcaDosArgs(argv = process.argv) {
 export function semOpcoes(argv) {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--marca" || argv[i] === "--script" || argv[i] === "--video") i++;
+    if (["--marca", "--script", "--video", "--formato"].includes(argv[i])) i++;
     else if (!argv[i].startsWith("--")) out.push(argv[i]);
   }
   return out;

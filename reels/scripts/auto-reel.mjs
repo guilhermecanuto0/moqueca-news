@@ -9,6 +9,8 @@ import { marcaDosArgs } from "./marcas.mjs";
 
 const simulate = process.argv.includes("--simular");
 const marca = marcaDosArgs();
+// cartao (padrão) | narrado (notícia com voz) | pauta (curiosidade da fila; sem pauta, vira narrado)
+const FORMATO = process.argv.includes("--formato") ? process.argv[process.argv.indexOf("--formato") + 1] : "cartao";
 const c = marca.colunas;
 const MIN_GAP_MIN = 50; // evita dois reels colados se o agendador disparar duas vezes
 
@@ -67,6 +69,20 @@ async function rank(list, posted) {
 }
 
 async function main() {
+  if (FORMATO === "pauta") {
+    const { proximaPauta, narradoPauta, marcarPautaPostada } = await import("./narrado.mjs");
+    const { publicar } = await import("./post-reel.mjs");
+    const pauta = await proximaPauta();
+    if (pauta) {
+      console.log(`Pauta da vez: ${pauta.titulo}`);
+      if (simulate) return;
+      const feito = await narradoPauta(pauta);
+      const postId = await publicar({ marca, video: feito.out, legenda: feito.legenda });
+      await marcarPautaPostada(pauta.id, postId);
+      return;
+    }
+    console.log("Fila de pautas vazia: segue com uma notícia narrada.");
+  }
   const posted = await recentReels();
   const last = posted[0]?.quando;
   if (!simulate && last && Date.now() - new Date(last).getTime() < MIN_GAP_MIN * 60e3) {
@@ -87,7 +103,7 @@ async function main() {
   for (const a of ranked.slice(0, 2)) {
     try {
       console.log(`\n▶ Reel: ${a.title}`);
-      await postReel(a.id, { status: true, marca });
+      await postReel(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado" });
       return;
     } catch (e) {
       console.error(`✖ ${e.message}`);

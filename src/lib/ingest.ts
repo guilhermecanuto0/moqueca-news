@@ -1,6 +1,6 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { SOURCES, CORREIO_SOURCES, MAX_AGE_HOURS, imageCredit, type Source } from "./sources";
+import { SOURCES, CORREIO_SOURCES, MAX_AGE_HOURS, imageCredit, interessaAoCorreio, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
 import { classify } from "./classify";
@@ -142,6 +142,7 @@ async function ingestSources(sources: Source[], maxPerRun: number, result: Inges
     }
     const fresh = f.value
       .filter((it) => it.title && it.link && it.publishedAt && it.publishedAt.getTime() >= cutoff)
+      .filter((it) => it.source.only !== "correio" || interessaAoCorreio(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`))
       .sort((a, b) => b.publishedAt!.getTime() - a.publishedAt!.getTime());
     result.skipped += f.value.length - fresh.length;
     groups.push(fresh);

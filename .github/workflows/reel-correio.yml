@@ -1,17 +1,28 @@
 name: Reel do Correio do Itabira
 
 # Reels de Cachoeiro de Itapemirim e do Sul do ES no @correiodoitabira (visual de jornal clássico).
-# - automático: 5 horários por dia, escolhe sozinho a notícia (scripts/auto-reel.mjs --marca correio)
-# - manual: aba Actions → "Run workflow" com o ID da notícia
+# 5 por dia, intercalando três formatos com o mesmo cabeçalho e papel:
+#   cartão  (notícia em texto e foto)        7h17 e 12h47
+#   narrado (notícia com voz e legenda)      10h17 e 17h17
+#   pauta   (curiosidade de Cachoeiro, voz)  19h47 — sem pauta na fila, vira narrado
+# Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional)
 on:
   schedule:
-    # horários de Brasília (UTC-3): 7h17, 10h17, 12h47, 17h17, 19h47 (fora dos horários do Moqueca)
-    - cron: "17 10,13,20 * * *"
-    - cron: "47 15,22 * * *"
+    # cada linha é um horário de Brasília (UTC-3); o formato sai do horário, no passo "Formato"
+    - cron: "17 10 * * *"
+    - cron: "17 13 * * *"
+    - cron: "47 15 * * *"
+    - cron: "17 20 * * *"
+    - cron: "47 22 * * *"
   workflow_dispatch:
     inputs:
+      formato:
+        description: "Formato do reel"
+        type: choice
+        options: [cartao, narrado, pauta]
+        default: narrado
       article_id:
-        description: "ID da notícia (vazio = escolher automaticamente)"
+        description: "ID da notícia (vazio = escolher automaticamente; não vale para pauta)"
         required: false
         default: ""
 
@@ -46,6 +57,21 @@ jobs:
       - name: FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
+      - name: Voz (vozes neurais grátis via edge-tts)
+        run: pip install --quiet edge-tts==7.3.1
+
+      - name: Formato
+        id: fmt
+        run: |
+          case "${{ github.event.schedule }}" in
+            "17 13 * * *"|"17 20 * * *") f=narrado ;;
+            "47 22 * * *") f=pauta ;;
+            "") f="${{ inputs.formato }}" ;;
+            *) f=cartao ;;
+          esac
+          echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"
+          echo "Formato: ${f:-narrado}"
+
       - name: Dependências
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -59,12 +85,12 @@ jobs:
       - name: Gerar e postar o reel (notícia escolhida)
         if: inputs.article_id != ''
         working-directory: reels
-        run: node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca correio --status
+        run: node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca correio --status --formato "${{ steps.fmt.outputs.formato == 'pauta' && 'narrado' || steps.fmt.outputs.formato }}"
 
       - name: Escolher a notícia e postar o reel (automático)
         if: inputs.article_id == ''
         working-directory: reels
-        run: node scripts/auto-reel.mjs --marca correio
+        run: node scripts/auto-reel.mjs --marca correio --formato "${{ steps.fmt.outputs.formato }}"
 
       - name: Marcar erro
         if: failure() && inputs.article_id != ''

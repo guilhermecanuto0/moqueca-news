@@ -1,0 +1,179 @@
+[
+  {
+    "id": "luz-eletrica-1903",
+    "editoria": "Memória",
+    "titulo": "Antes de Vitória, Cachoeiro acendeu a luz",
+    "fontes": "Prefeitura de Cachoeiro, IBGE e A Gazeta",
+    "pergunta": "Você sabia disso? Marca quem também não sabia.",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "historia",
+      "ilhadaluz",
+      "espiritosanto"
+    ],
+    "blocos": [
+      {
+        "fala": "Antes de Vitória, quem acendeu a luz elétrica primeiro foi Cachoeiro.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "No começo do século vinte, as cidades capixabas eram iluminadas a óleo de peixe, óleo de mamona e querosene.",
+        "imagem": "praca-jeronimo-monteiro",
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Óleo de peixe",
+            "Óleo de mamona",
+            "Querosene"
+          ]
+        }
+      },
+      {
+        "fala": "Em 1903, Cachoeiro inaugurou a própria usina, movida pela força do Rio Itapemirim.",
+        "imagem": "rio-por-do-sol",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1903",
+          "rotulo": "usina no Rio Itapemirim"
+        }
+      },
+      {
+        "fala": "Segundo a Prefeitura, foi a primeira cidade do Espírito Santo e a décima do Brasil a ter usina elétrica.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1ª",
+          "rotulo": "do ES, segundo a Prefeitura"
+        }
+      },
+      {
+        "fala": "A estação ficava na Ilha da Boa Esperança. Por causa dela, todo mundo passou a chamar o lugar de Ilha da Luz.",
+        "imagem": "cidade-noite",
+        "dado": {
+          "tipo": "troca",
+          "de": "Ilha da Boa Esperança",
+          "para": "Ilha da Luz"
+        }
+      },
+      {
+        "fala": "Você sabia disso? Marca aqui quem também não sabia.",
+        "imagem": "cidade-noite"
+      }
+    ]
+  },
+  {
+    "id": "capital-secreta",
+    "editoria": "Memória",
+    "titulo": "Quem chamou Cachoeiro de Capital Secreta do Mundo?",
+    "fontes": "A Gazeta e Academia Cachoeirense de Letras",
+    "pergunta": "Vinícius ou Rubem? Qual versão você conhece?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "capitalsecreta",
+      "rubembraga",
+      "espiritosanto"
+    ],
+    "blocos": [
+      {
+        "fala": "Todo mundo aqui fala que Cachoeiro é a Capital Secreta do Mundo. Mas de onde veio esse apelido?",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "A versão mais contada: o poeta Vinícius de Moraes, amigo de Rubem Braga, ficou impressionado com tanta gente famosa saída de uma cidade tão pequena.",
+        "imagem": "irmaos-braga",
+        "dado": {
+          "tipo": "numero",
+          "valor": "Versão 1",
+          "rotulo": "Vinícius de Moraes"
+        }
+      },
+      {
+        "fala": "Rubem Braga, cronista. Roberto Carlos, cantor. Sérgio Sampaio, compositor. Todos de Cachoeiro.",
+        "imagem": "casa-roberto-carlos",
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Rubem Braga",
+            "Roberto Carlos",
+            "Sérgio Sampaio"
+          ]
+        }
+      },
+      {
+        "fala": "A outra versão diz que foi o próprio Rubem Braga quem inventou o nome.",
+        "imagem": "rubem-braga-1966",
+        "dado": {
+          "tipo": "numero",
+          "valor": "Versão 2",
+          "rotulo": "o próprio Rubem Braga"
+        }
+      },
+      {
+        "fala": "Seja qual for a origem, o apelido pegou nos anos sessenta, segundo a Academia Cachoeirense de Letras. E nunca mais saiu daqui.",
+        "imagem": "casa-dos-braga"
+      },
+      {
+        "fala": "E você, acredita em qual versão? Comenta aí.",
+        "imagem": "pico-do-itabira"
+      }
+    ]
+  },
+  {
+    "id": "cachoeiro-encolheu",
+    "editoria": "Cidade",
+    "titulo": "Cachoeiro encolheu",
+    "fontes": "IBGE, Censos 2010 e 2022, e A Gazeta",
+    "pergunta": "E você: saiu de Cachoeiro ou ficou?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "censo",
+      "ibge",
+      "espiritosanto"
+    ],
+    "blocos": [
+      {
+        "fala": "Cachoeiro encolheu. Foi a maior queda de população do Espírito Santo no último Censo, segundo A Gazeta.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "No Censo de 2010, eram 189.889 moradores.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "numero",
+          "valor": "189.889",
+          "rotulo": "moradores em 2010"
+        }
+      },
+      {
+        "fala": "No de 2022, 185.786. Cerca de quatro mil a menos.",
+        "imagem": "rio-por-do-sol",
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "189.889",
+            "rotulo": "2010"
+          },
+          "b": {
+            "valor": "185.786",
+            "rotulo": "2022"
+          }
+        }
+      },
+      {
+        "fala": "O Censo não diz para onde cada um foi. Mas quase toda família daqui tem alguém em Vitória, no Rio ou fora do país.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Não à toa, Cachoeiro tem até um título para quem foi embora: o Cachoeirense Ausente.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "E você? Saiu de Cachoeiro ou ficou? Conta aqui.",
+        "imagem": "rio-por-do-sol"
+      }
+    ]
+  }
+]
