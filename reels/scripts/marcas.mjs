@@ -35,6 +35,7 @@ export const MARCAS = {
     nome: "moqueca.news",
     // perfil no WoopSocial; se só houver uma conta do Instagram conectada, usa ela
     perfil: process.env.WOOPSOCIAL_IG_MOQUECA || "moqueca.es",
+    hashtagsFixas: ["moquecanews", "ES", "EspiritoSanto"],
     colunas: { status: "reel_status", post: "ig_reel_post_id", atualizado: "reel_updated_at" },
     pastaSaida: "out",
     janelaHoras: Number(process.env.AUTO_REEL_WINDOW_HOURS) || 14,
@@ -81,6 +82,8 @@ Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
     id: "correio",
     nome: "Correio do Itabira",
     perfil: process.env.WOOPSOCIAL_IG_CORREIO || "correiodoitabira",
+    // vão em todas as legendas, para o Instagram associar o perfil ao público de Cachoeiro e do Sul do ES
+    hashtagsFixas: ["cachoeirodeitapemirim", "cachoeiro", "cachoeirense", "sulcapixaba", "espiritosanto"],
     colunas: { status: "correio_reel_status", post: "correio_reel_post_id", atualizado: "correio_reel_updated_at" },
     pastaSaida: "out/correio",
     // notícia local anda mais devagar: olha as últimas 30 horas
@@ -135,6 +138,17 @@ No máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧
     },
   },
 };
+
+/**
+ * Toda legenda sai com as hashtags fixas da marca (para o Instagram entender o público),
+ * mesmo quando a IA esquece. Acrescenta só as que faltam, no fim.
+ */
+export function garantirHashtags(texto, marca) {
+  const fixas = marca.hashtagsFixas ?? [];
+  const tem = new Set((String(texto).match(/#[\p{L}\p{N}_]+/gu) ?? []).map((h) => h.toLowerCase()));
+  const faltam = fixas.filter((h) => !tem.has(`#${h}`.toLowerCase()));
+  return faltam.length ? `${String(texto).trimEnd()}\n${faltam.map((h) => `#${h}`).join(" ")}` : String(texto);
+}
 
 /** Marca escolhida por --marca <id> (padrão: moqueca) */
 export function marcaDosArgs(argv = process.argv) {

@@ -8,9 +8,10 @@
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
       "historia",
-      "ilhadaluz",
-      "espiritosanto"
+      "ilhadaluz"
     ],
     "blocos": [
       {
@@ -71,9 +72,10 @@
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
       "capitalsecreta",
-      "rubembraga",
-      "espiritosanto"
+      "rubembraga"
     ],
     "blocos": [
       {
@@ -129,9 +131,10 @@
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
       "censo",
-      "ibge",
-      "espiritosanto"
+      "ibge"
     ],
     "blocos": [
       {
@@ -173,6 +176,419 @@
       {
         "fala": "E você? Saiu de Cachoeiro ou ficou? Conta aqui.",
         "imagem": "rio-por-do-sol"
+      }
+    ]
+  },
+  {
+    "id": "recorde-de-calor",
+    "editoria": "Clima",
+    "titulo": "O dia mais quente da história do ES foi aqui",
+    "fontes": "A Gazeta, com dados do Inmet",
+    "pergunta": "Qual foi o dia mais quente que você já passou aqui?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "calor",
+      "recorde"
+    ],
+    "blocos": [
+      {
+        "fala": "O dia mais quente já registrado no Espírito Santo foi em Cachoeiro.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "Foi em 9 de janeiro de 1969. Os termômetros oficiais marcaram 42,5 graus.",
+        "imagem": "rio-por-do-sol",
+        "dado": {
+          "tipo": "numero",
+          "valor": "42,5 °C",
+          "rotulo": "9 de janeiro de 1969"
+        }
+      },
+      {
+        "fala": "É o maior calor documentado na história do estado, segundo levantamento d'A Gazeta com dados do Inmet.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "E aqueles 59 graus de termômetro de rua? O Inmet explica que termômetro de rua não é medição oficial.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "troca",
+          "de": "59 °C no termômetro de rua",
+          "para": "42,5 °C oficial"
+        }
+      },
+      {
+        "fala": "Ou seja: o calor de Cachoeiro é real, mas o recorde de verdade é 42,5.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Qual foi o dia mais quente que você já passou aqui? Comenta.",
+        "imagem": "cidade-panorama"
+      }
+    ]
+  },
+  {
+    "id": "pico-do-itabira",
+    "editoria": "Memória",
+    "titulo": "O Pico do Itabira é protegido por lei",
+    "fontes": "Lei municipal 5.774/2005 e Cadastro Nacional de Unidades de Conservação",
+    "pergunta": "Você já subiu até o pé do Itabira?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "picodoitabira",
+      "itabira",
+      "natureza"
+    ],
+    "blocos": [
+      {
+        "fala": "Esse paredão de pedra dá nome a este jornal. E é protegido por lei.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "O Pico do Itabira fica a cerca de seis quilômetros do Centro de Cachoeiro.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "6 km",
+          "rotulo": "do Centro de Cachoeiro"
+        }
+      },
+      {
+        "fala": "Em 2005, uma lei municipal transformou a área em Monumento Natural do Itabira.",
+        "imagem": "pico-do-itabira",
+        "dado": {
+          "tipo": "numero",
+          "valor": "2005",
+          "rotulo": "Monumento Natural do Itabira"
+        }
+      },
+      {
+        "fala": "Monumento natural é uma categoria de unidade de conservação, criada para proteger paisagens raras.",
+        "imagem": "distrito-gruta"
+      },
+      {
+        "fala": "Desde 2014, o Itabira está no Cadastro Nacional de Unidades de Conservação.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "Você já foi até o pé do Itabira? Conta aqui.",
+        "imagem": "cidade-panorama"
+      }
+    ]
+  },
+  {
+    "id": "hino-meu-pequeno-cachoeiro",
+    "editoria": "Memória",
+    "titulo": "O hino de Cachoeiro tocou no rádio",
+    "fontes": "A Gazeta e Letras.com.br",
+    "pergunta": "Você sabe cantar Meu Pequeno Cachoeiro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "hino",
+      "robertocarlos",
+      "raulsampaio"
+    ],
+    "blocos": [
+      {
+        "fala": "Quase todo hino de cidade parece marcha de desfile. O de Cachoeiro é uma canção que tocou no rádio.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "Meu Pequeno Cachoeiro foi composta por Raul Sampaio, nascido aqui, e lançada no começo dos anos sessenta.",
+        "imagem": "cidade-noite",
+        "dado": {
+          "tipo": "numero",
+          "valor": "Raul Sampaio",
+          "rotulo": "autor de Meu Pequeno Cachoeiro"
+        }
+      },
+      {
+        "fala": "Em 1969, outro cachoeirense gravou a música: Roberto Carlos.",
+        "imagem": "casa-roberto-carlos",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1969",
+          "rotulo": "gravação de Roberto Carlos"
+        }
+      },
+      {
+        "fala": "Depois, a canção virou o hino oficial de Cachoeiro.",
+        "imagem": "praca-de-fatima"
+      },
+      {
+        "fala": "Raul Sampaio morreu em 2022, aos 93 anos. Roberto Carlos lamentou a perda do conterrâneo.",
+        "imagem": "teatro-rubem-braga"
+      },
+      {
+        "fala": "E você, sabe cantar Meu Pequeno Cachoeiro? Comenta aqui.",
+        "imagem": "cidade-noite"
+      }
+    ]
+  },
+  {
+    "id": "sergio-sampaio",
+    "editoria": "Cultura",
+    "titulo": "O bloco na rua é de Cachoeiro",
+    "fontes": "A Gazeta, Rolling Stone Brasil e Wikipedia",
+    "pergunta": "Qual música do Sérgio Sampaio você conhece?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "sergiosampaio",
+      "musica",
+      "mpb"
+    ],
+    "blocos": [
+      {
+        "fala": "Eu quero é botar meu bloco na rua. Essa frase que todo carnaval repete foi escrita por um cachoeirense.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "Sérgio Sampaio nasceu em Cachoeiro de Itapemirim em 13 de abril de 1947.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1947",
+          "rotulo": "nasce Sérgio Sampaio"
+        }
+      },
+      {
+        "fala": "Em 1972, ele apresentou a música no Festival Internacional da Canção, no Rio. Não ganhou, mas virou um dos sucessos do ano.",
+        "imagem": "teatro-rubem-braga",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1972",
+          "rotulo": "Festival Internacional da Canção"
+        }
+      },
+      {
+        "fala": "O primeiro disco dele saiu em 1973, produzido por Raul Seixas.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Sérgio morreu em 1994, no Rio. A obra dele segue sendo regravada até hoje.",
+        "imagem": "rio-por-do-sol"
+      },
+      {
+        "fala": "Qual música do Sérgio Sampaio você conhece? Comenta aqui.",
+        "imagem": "praca-jeronimo-monteiro"
+      }
+    ]
+  },
+  {
+    "id": "roberto-carlos-sao-pedro",
+    "editoria": "Memória",
+    "titulo": "O dia de São Pedro que mudou a vida de Roberto Carlos",
+    "fontes": "A Gazeta e o biógrafo Paulo Cesar de Araújo",
+    "pergunta": "Qual é a sua música favorita do Roberto?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "robertocarlos",
+      "saopedro",
+      "memoria"
+    ],
+    "blocos": [
+      {
+        "fala": "Num dia de festa em Cachoeiro, um menino de seis anos sofreu o acidente que mudaria a vida dele.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "Era 29 de junho de 1947, dia de São Pedro, o padroeiro da cidade.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "numero",
+          "valor": "29/6/1947",
+          "rotulo": "dia de São Pedro"
+        }
+      },
+      {
+        "fala": "O menino era Roberto Carlos. Ele foi atingido por um trem e perdeu parte da perna direita.",
+        "imagem": "casa-roberto-carlos"
+      },
+      {
+        "fala": "Segundo o biógrafo Paulo Cesar de Araújo, o acidente nem apareceu no jornal que cobriu a festa no dia seguinte.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Anos depois, aquele menino virou o Rei. E a casa onde ele cresceu hoje é a Casa de Cultura Roberto Carlos.",
+        "imagem": "casa-roberto-carlos"
+      },
+      {
+        "fala": "Qual é a sua música favorita do Roberto? Comenta aqui.",
+        "imagem": "rio-por-do-sol"
+      }
+    ]
+  },
+  {
+    "id": "enchente-2020",
+    "editoria": "Cidade",
+    "titulo": "A maior enchente da história de Cachoeiro",
+    "fontes": "Prefeitura de Cachoeiro, via A Gazeta",
+    "pergunta": "Onde você estava na enchente de 2020?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "enchente",
+      "rioitapemirim",
+      "chuva"
+    ],
+    "blocos": [
+      {
+        "fala": "Em janeiro de 2020, o Rio Itapemirim invadiu Cachoeiro como nunca antes.",
+        "imagem": "rio-por-do-sol"
+      },
+      {
+        "fala": "Foi no dia 25 de janeiro. O rio chegou a cerca de doze metros acima do normal, segundo a Prefeitura.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "12 m",
+          "rotulo": "acima do normal, segundo a Prefeitura"
+        }
+      },
+      {
+        "fala": "Foi a maior enchente da história do município. Mais de quinhentas lojas foram atingidas.",
+        "imagem": "praca-jeronimo-monteiro",
+        "dado": {
+          "tipo": "numero",
+          "valor": "500+",
+          "rotulo": "lojas atingidas"
+        }
+      },
+      {
+        "fala": "Dois dias depois, no dia 27, a cidade decretou estado de calamidade pública.",
+        "imagem": "praca-de-fatima"
+      },
+      {
+        "fala": "A cidade fica no vale do rio. Quando chove forte nas cabeceiras, a água desce toda para cá.",
+        "imagem": "rio-por-do-sol"
+      },
+      {
+        "fala": "Onde você estava na enchente de 2020? Conta aqui.",
+        "imagem": "cidade-noite"
+      }
+    ]
+  },
+  {
+    "id": "rubem-braga-36-anos",
+    "data": "2026-12-19",
+    "editoria": "Memória",
+    "titulo": "Há 36 anos, morria Rubem Braga",
+    "fontes": "Governo do ES e Wikipedia",
+    "pergunta": "Você já leu uma crônica do Rubem Braga?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "rubembraga",
+      "cronica",
+      "literatura"
+    ],
+    "blocos": [
+      {
+        "fala": "Há 36 anos, o Brasil perdia o maior cronista da sua história. E ele era de Cachoeiro.",
+        "imagem": "rubem-braga-1966"
+      },
+      {
+        "fala": "Rubem Braga nasceu aqui em 12 de janeiro de 1913 e morreu em 19 de dezembro de 1990.",
+        "imagem": "irmaos-braga",
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "1913",
+            "rotulo": "nasce"
+          },
+          "b": {
+            "valor": "1990",
+            "rotulo": "morre"
+          }
+        }
+      },
+      {
+        "fala": "Ele transformou a crônica, aquele texto curto de jornal, em literatura.",
+        "imagem": "rubem-braga-1966"
+      },
+      {
+        "fala": "A casa da família, no Centro, foi restaurada e reabriu em 2017 como Casa dos Braga, com museu e biblioteca.",
+        "imagem": "casa-dos-braga",
+        "dado": {
+          "tipo": "numero",
+          "valor": "2017",
+          "rotulo": "reabertura da Casa dos Braga"
+        }
+      },
+      {
+        "fala": "E o teatro municipal leva o nome dele: Teatro Rubem Braga.",
+        "imagem": "teatro-rubem-braga"
+      },
+      {
+        "fala": "Você já leu uma crônica do Rubem Braga? Comenta qual.",
+        "imagem": "casa-dos-braga"
+      }
+    ]
+  },
+  {
+    "id": "cachoeirense-ausente",
+    "data": "2026-12-23",
+    "editoria": "Memória",
+    "titulo": "A cidade que homenageia quem foi embora",
+    "fontes": "Folha Vitória",
+    "pergunta": "Quem é o cachoeirense ausente da sua família?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "cachoeirenseausente",
+      "natal",
+      "saudade"
+    ],
+    "blocos": [
+      {
+        "fala": "Muita gente volta para Cachoeiro no Natal. E a cidade tem até um título para quem foi embora.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "É o Cachoeirense Ausente, criado no fim dos anos 1930 pelo poeta Newton Braga, irmão de Rubem Braga.",
+        "imagem": "irmaos-braga",
+        "dado": {
+          "tipo": "numero",
+          "valor": "Anos 1930",
+          "rotulo": "criado por Newton Braga"
+        }
+      },
+      {
+        "fala": "O título homenageia quem nasceu aqui, mora longe, mas nunca cortou o laço com a cidade.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "A escolha é feita por uma comissão do município, em votação secreta.",
+        "imagem": "praca-de-fatima"
+      },
+      {
+        "fala": "Ou seja: aqui, até quem foi embora continua sendo de Cachoeiro.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "Marca aqui o cachoeirense ausente da sua família.",
+        "imagem": "cidade-noite"
       }
     ]
   }

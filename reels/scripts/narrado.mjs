@@ -11,7 +11,7 @@ import { spawnSync } from "child_process";
 import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
 import { getArticle, CATEGORIES } from "./make-reel.mjs";
-import { MARCAS } from "./marcas.mjs";
+import { MARCAS, garantirHashtags } from "./marcas.mjs";
 import { narrar } from "./voz.mjs";
 import { roteiroNarrado } from "./roteiro-narrado.mjs";
 import { buildNarrada } from "./composicao-narrada.mjs";
@@ -48,9 +48,17 @@ export async function marcarPautaPostada(id, postId) {
   if (error) console.warn("  (não salvou o estado das pautas:", error.message + ")");
 }
 
+/** Hoje em Brasília, AAAA-MM-DD */
+const hoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+
+/**
+ * Próxima pauta: a marcada para hoje ("data") tem prioridade; as com data futura esperam o dia;
+ * as sem data saem na ordem do arquivo. Pauta com data que já passou e não saiu, sai na primeira vaga.
+ */
 export async function proximaPauta() {
   const [lista, feitas] = await Promise.all([pautas(), pautasPostadas()]);
-  return lista.find((p) => !feitas[p.id]) ?? null;
+  const livres = lista.filter((p) => !feitas[p.id]);
+  return livres.find((p) => p.data === hoje()) ?? livres.find((p) => !p.data || p.data < hoje()) ?? null;
 }
 
 // ---- imagens ----
@@ -181,7 +189,7 @@ export async function narradoPauta(pauta, opts) {
     `Fontes: ${pauta.fontes}.`,
     `Fotos: ${[...new Set(usadas.map((f) => `${f.autor} (${f.licenca})`))].join("; ")}, via Wikimedia Commons.`,
     "",
-    pauta.hashtags.map((h) => `#${h}`).join(" "),
+    garantirHashtags(pauta.hashtags.map((h) => `#${h}`).join(" "), marca),
   ].join("\n");
   return { ...feito, pauta, legenda };
 }

@@ -8,7 +8,7 @@ import { spawnSync } from "child_process";
 import { GoogleGenAI } from "@google/genai";
 import { makeReel, getArticle } from "./make-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
-import { MARCAS, marcaDosArgs, semOpcoes } from "./marcas.mjs";
+import { MARCAS, marcaDosArgs, semOpcoes, garantirHashtags } from "./marcas.mjs";
 
 const API = "https://api.woopsocial.com/v1";
 
@@ -110,7 +110,7 @@ export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca
     }
   } else made = await makeReel(idOrSlug, { marca });
   const article = made.article;
-  const postId = await publicar({ marca, video: made.out, legenda: await caption(article, marca) });
+  const postId = await publicar({ marca, video: made.out, legenda: garantirHashtags(await caption(article, marca), marca) });
   await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
   return postId;
 }
