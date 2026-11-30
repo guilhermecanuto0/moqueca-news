@@ -69,7 +69,7 @@ async function baixarFoto(url, destino) {
   await sharp(buf).rotate().resize(1200, 820, { fit: "cover" }).jpeg({ quality: 88 }).toFile(destino);
 }
 
-const creditoAcervo = (f) => `Foto: ${f.autor} / Wikimedia Commons (${f.licenca})`;
+const creditoAcervo = (f) => `Foto: ${f.autor} (${f.licenca.replace(/^Public domain$/i, "domínio público")})`;
 
 function trilha(build, total) {
   const loop = path.join(build, "assets", "music", "plantao.wav");
@@ -145,7 +145,7 @@ export async function narradoNoticia(idOrSlug, opts) {
   const roteiro = await roteiroNarrado(a);
   console.log("  roteiro:", JSON.stringify(roteiro, null, 1));
   let imagem;
-  if (a.image_url) imagem = { url: a.image_url, credito: a.source_name ? `Foto: Reprodução ${a.source_name}` : "" };
+  if (a.image_url) imagem = { url: a.image_url, credito: a.source_name ? `Foto: ${a.source_name}` : "" };
   else {
     const f = (await acervo()).find((x) => x.id === "cidade-panorama");
     imagem = { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) };
@@ -180,7 +180,6 @@ export async function narradoPauta(pauta, opts) {
     { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
     opts,
   );
-  const usadas = [...new Set(pauta.blocos.map((b) => b.imagem))].map((id) => fotos.get(id)).filter(Boolean);
   const legenda = [
     pauta.titulo.toUpperCase(),
     "",
@@ -188,8 +187,7 @@ export async function narradoPauta(pauta, opts) {
     "",
     `${pauta.pergunta} Comenta aqui.`,
     "",
-    `Fontes: ${pauta.fontes}.`,
-    `Fotos: ${[...new Set(usadas.map((f) => `${f.autor} (${f.licenca})`))].join("; ")}, via Wikimedia Commons.`,
+    "Fontes e imagens creditadas no vídeo.",
     "",
     garantirHashtags(pauta.hashtags.map((h) => `#${h}`).join(" "), marca),
   ].join("\n");

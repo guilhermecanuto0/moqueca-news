@@ -96,7 +96,9 @@ export function buildComposition({ script, category, credit, music = false, musi
   const TOTAL = r2(CTA + CTA_DUR);
 
   const lugar = city && !/cachoeiro/i.test(city) ? `${city} · Sul do ES` : "Cachoeiro de Itapemirim";
-  const fonte = sourceName ? `Fonte: ${sourceName}` : "";
+  let fonte = sourceName ? `Fonte: ${sourceName}` : "";
+  // foto e fonte do mesmo veículo: um crédito só
+  if (sourceName && credit && credit.includes(sourceName)) [credit, fonte] = [`Foto e fonte: ${sourceName}`, ""];
 
   // ---- textos ----
   const hookSize = byLen(script.hook, [[40, 84], [58, 74], [72, 66], [999, 60]]);

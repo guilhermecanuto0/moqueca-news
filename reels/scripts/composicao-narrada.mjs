@@ -73,7 +73,7 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     .map((b, i) => {
       const ini = i === 0 ? 0 : b.inicio - 0.15;
       const fim = i === blocos.length - 1 ? FIM_VOZ : blocos[i + 1].inicio - 0.15;
-      return `<div class="clip credito" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6"><span>${esc(b.credito)}</span><span>${esc(fontes ? "Fontes: " + fontes : "")}</span></div>`;
+      return `<div class="clip credito" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6">${fontes && b.credito?.includes(fontes) ? `<span>${esc("Foto e fonte: " + fontes)}</span><span></span>` : `<span>${esc(b.credito)}</span><span>${esc(fontes ? "Fontes: " + fontes : "")}</span>`}</div>`;
     })
     .join("\n  ");
 
