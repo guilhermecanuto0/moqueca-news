@@ -62,6 +62,9 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     .map((b, i) => {
       const ini = i === 0 ? 0 : b.inicio - 0.15;
       const fim = i === blocos.length - 1 ? FIM_VOZ + 0.5 : blocos[i + 1].inicio - 0.15;
+      // vídeo: o próprio <video> é o clipe (sem Ken Burns, o movimento já vem da cena)
+      if (/\.mp4$/i.test(b.imagem))
+        return `<video id="f${i}" class="clip foto-video" src="${esc(b.imagem)}" muted playsinline data-start="${r2(ini)}" data-duration="${r2(fim - ini + 0.35)}" data-track-index="${10 + (i % 2)}" style="z-index:${3 + (i % 2)}"></video>`;
       return `<div id="f${i}" class="clip foto" data-start="${r2(ini)}" data-duration="${r2(fim - ini + 0.35)}" data-track-index="${10 + (i % 2)}" style="z-index:${3 + (i % 2)}"><img id="fi${i}" src="${esc(b.imagem)}" alt=""></div>`;
     })
     .join("\n    ");
@@ -128,7 +131,7 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     .join("\n  ");
 
   const kenBurns = blocos
-    .map((b, i) => `tl.fromTo("#fi${i}", { scale: 1.02, xPercent: ${i % 2 ? 1.5 : -1.5} }, { scale: 1.12, xPercent: ${i % 2 ? -1.5 : 1.5}, duration: ${r2(b.fim - b.inicio + 1.2)}, ease: "none" }, ${r2(Math.max(0, b.inicio - 0.15))});`)
+    .map((b, i) => (/\.mp4$/i.test(b.imagem) ? "" : `tl.fromTo("#fi${i}", { scale: 1.02, xPercent: ${i % 2 ? 1.5 : -1.5} }, { scale: 1.12, xPercent: ${i % 2 ? -1.5 : 1.5}, duration: ${r2(b.fim - b.inicio + 1.2)}, ease: "none" }, ${r2(Math.max(0, b.inicio - 0.15))});`))
     .join("\n  ");
   const trocas = blocos
     .slice(1)
@@ -167,6 +170,7 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
   #frame { position: absolute; left: 80px; top: 590px; width: 920px; height: 640px; box-sizing: border-box; border: 2px solid ${TINTA}; padding: 10px; background: ${PAPEL}; }
   .foto { position: absolute; left: 92px; top: 602px; width: 896px; height: 616px; overflow: hidden; background: ${PAPEL2}; }
   .foto img { position: absolute; left: -30px; top: -20px; width: 956px; height: 656px; object-fit: cover; filter: sepia(.18) contrast(1.04) saturate(.9); }
+  .foto-video { position: absolute; left: 92px; top: 602px; width: 896px; height: 616px; object-fit: cover; background: ${PAPEL2}; }
   .credito { position: absolute; left: 80px; right: 80px; top: 1240px; display: flex; justify-content: space-between; gap: 20px; font: italic 400 21px "CTexto"; color: ${TINTA2}; }
   .credito span:last-child { text-align: right; }
   #capa { position: absolute; left: 112px; right: 112px; top: 1010px; z-index: 7; background: ${PAPEL}; border: 2px solid ${TINTA}; padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }

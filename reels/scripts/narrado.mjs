@@ -98,7 +98,7 @@ async function renderizar(r, { render = true } = {}) {
   for (const b of r.blocos) {
     const chave = b.imagem.url ?? b.imagem.arquivo;
     if (arquivos.has(chave)) continue;
-    const nome = `img${arquivos.size}.jpg`;
+    const nome = `img${arquivos.size}${/\.mp4$/i.test(chave) ? ".mp4" : ".jpg"}`;
     const destino = path.join(build, "assets", nome);
     if (b.imagem.arquivo) await cp(b.imagem.arquivo, destino);
     else await baixarFoto(b.imagem.url, destino);
@@ -170,6 +170,8 @@ export async function narradoPauta(pauta, opts) {
   console.log(`▶ narrado (pauta): ${pauta.titulo}`);
   const fotos = new Map((await acervo()).map((f) => [f.id, f]));
   const blocos = pauta.blocos.map((b) => {
+    // teste: imagem de fora do acervo, já com crédito ({ arquivo | url, credito })
+    if (typeof b.imagem === "object") return { fala: b.fala, dado: b.dado ?? null, imagem: b.imagem };
     const f = fotos.get(b.imagem);
     if (!f) throw new Error(`Imagem "${b.imagem}" não está no acervo`);
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
@@ -178,7 +180,7 @@ export async function narradoPauta(pauta, opts) {
     { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
     opts,
   );
-  const usadas = [...new Set(pauta.blocos.map((b) => b.imagem))].map((id) => fotos.get(id));
+  const usadas = [...new Set(pauta.blocos.map((b) => b.imagem))].map((id) => fotos.get(id)).filter(Boolean);
   const legenda = [
     pauta.titulo.toUpperCase(),
     "",
