@@ -73,7 +73,7 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     .map((b, i) => {
       const ini = i === 0 ? 0 : b.inicio - 0.15;
       const fim = i === blocos.length - 1 ? FIM_VOZ : blocos[i + 1].inicio - 0.15;
-      return `<div class="clip credito" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6">${fontes && b.credito?.includes(fontes) ? `<span>${esc("Foto e fonte: " + fontes)}</span><span></span>` : `<span>${esc(b.credito)}</span><span>${esc(fontes ? "Fontes: " + fontes : "")}</span>`}</div>`;
+      return `<div class="clip credito" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6">${fontes && b.credito?.includes(fontes) ? `<span>${esc("Foto e fonte: " + fontes)}</span><span></span>` : `<span>${esc(b.credito)}</span><span>${esc(fontes ? `${/ e |,/.test(fontes) ? "Fontes" : "Fonte"}: ${fontes}` : "")}</span>`}</div>`;
     })
     .join("\n  ");
 
@@ -95,7 +95,8 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
         .map((tela, ti) => {
           const ini = tela[0][0].s - 0.12;
           const prox = telas[ti + 1]?.[0]?.[0]?.s ?? (blocos[bi + 1]?.palavras[0]?.s ?? FIM_VOZ + 0.1);
-          const fim = Math.min(prox - 0.06, ti === telas.length - 1 ? b.fim + 0.2 : prox - 0.06);
+          // a próxima tela entra 0,12 s antes da palavra: esta sai logo antes, para as duas não se sobreporem
+          const fim = Math.min(prox - 0.14, ti === telas.length - 1 ? b.fim + 0.2 : prox - 0.14);
           const linhas = tela
             .map(
               (linha) =>

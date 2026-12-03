@@ -92,6 +92,20 @@ async function baixarFoto(url, destino) {
   await sharp(buf).rotate().resize(1200, 820, { fit: "cover" }).jpeg({ quality: 88 }).toFile(destino);
 }
 
+/** Trecho de vídeo já cortado (896x616, sem som), guardado no Storage privado */
+async function baixarClipe(caminho, destino) {
+  let erro;
+  for (let i = 0; i < 3; i++) {
+    const { data, error } = await sb().storage.from(BUCKET).download(caminho);
+    if (data) return writeFile(destino, Buffer.from(await data.arrayBuffer()));
+    erro = error;
+    await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
+  }
+  throw new Error(`Não baixou o trecho ${caminho}: ${erro?.message}`);
+}
+
+const chaveImagem = (im) => im.clipe ?? im.url ?? im.arquivo;
+
 const creditoAcervo = (f) => `Foto: ${f.autor} (${f.licenca.replace(/^Public domain$/i, "domínio público")})`;
 
 function trilha(build, total) {
@@ -108,7 +122,7 @@ function trilha(build, total) {
 /**
  * Monta e renderiza um reel narrado.
  * @param {{ chave:string, titulo:string, editoria:string, lugar:string, fontes:string, pergunta:string,
- *           blocos:{fala:string, dado?:object, imagem:{url?:string, arquivo?:string, credito:string}}[] }} r
+ *           blocos:{fala:string, dado?:object, imagem:{clipe?:string, url?:string, arquivo?:string, credito:string}}[] }} r
  */
 async function renderizar(r, { render = true } = {}) {
   const build = path.join(REELS, "build", `narrado-${r.chave}`);
@@ -119,11 +133,12 @@ async function renderizar(r, { render = true } = {}) {
   // fotos (uma por endereço, reaproveitadas entre blocos)
   const arquivos = new Map();
   for (const b of r.blocos) {
-    const chave = b.imagem.url ?? b.imagem.arquivo;
+    const chave = chaveImagem(b.imagem);
     if (arquivos.has(chave)) continue;
     const nome = `img${arquivos.size}${/\.mp4$/i.test(chave) ? ".mp4" : ".jpg"}`;
     const destino = path.join(build, "assets", nome);
-    if (b.imagem.arquivo) await cp(b.imagem.arquivo, destino);
+    if (b.imagem.clipe) await baixarClipe(b.imagem.clipe, destino);
+    else if (b.imagem.arquivo) await cp(b.imagem.arquivo, destino);
     else await baixarFoto(b.imagem.url, destino);
     arquivos.set(chave, `assets/${nome}`);
   }
@@ -135,7 +150,7 @@ async function renderizar(r, { render = true } = {}) {
   );
   const blocos = r.blocos.map((b, i) => ({
     ...voz.blocos[i],
-    imagem: arquivos.get(b.imagem.url ?? b.imagem.arquivo),
+    imagem: arquivos.get(chaveImagem(b.imagem)),
     credito: b.imagem.credito,
     dado: b.dado ?? null,
   }));
@@ -193,14 +208,14 @@ export async function narradoPauta(pauta, opts) {
   console.log(`▶ narrado (pauta): ${pauta.titulo}`);
   const fotos = new Map((await acervo()).map((f) => [f.id, f]));
   const blocos = pauta.blocos.map((b) => {
-    // teste: imagem de fora do acervo, já com crédito ({ arquivo | url, credito })
+    // de fora do acervo, já com crédito: { clipe (vídeo no Storage) | arquivo | url, credito }
     if (typeof b.imagem === "object") return { fala: b.fala, dado: b.dado ?? null, imagem: b.imagem };
     const f = fotos.get(b.imagem);
     if (!f) throw new Error(`Imagem "${b.imagem}" não está no acervo`);
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
   });
   const feito = await renderizar(
-    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
+    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
     opts,
   );
   const legenda = [
