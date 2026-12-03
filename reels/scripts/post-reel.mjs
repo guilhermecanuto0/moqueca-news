@@ -26,8 +26,17 @@ async function woop(p, init = {}) {
 async function upload(projectId, buf, name, type) {
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(buf)], { type }), name);
-  const r = await woop(`/media?projectId=${projectId}`, { method: "POST", body: form });
-  return r.mediaId;
+  // o WoopSocial às vezes devolve 502 no envio do vídeo: tenta de novo (repetir o envio da mídia não publica nada)
+  for (let tentativa = 1; ; tentativa++) {
+    try {
+      const r = await woop(`/media?projectId=${projectId}`, { method: "POST", body: form });
+      return r.mediaId;
+    } catch (e) {
+      if (tentativa >= 4 || /WoopSocial 4\d\d/.test(e.message)) throw e;
+      console.warn(`  (envio de ${name} falhou: ${e.message.slice(0, 60)}; tentando de novo)`);
+      await new Promise((ok) => setTimeout(ok, tentativa * 15000));
+    }
+  }
 }
 
 async function caption(a, marca) {
@@ -49,8 +58,20 @@ async function caption(a, marca) {
   return fallback;
 }
 
-/** Envia um vídeo pronto ao Instagram da marca (via WoopSocial). Devolve o id da publicação. */
-export async function publicar({ marca, video, legenda }) {
+/** Situação da publicação no Instagram: "PUBLISHED", "FAILED"... (null se não deu para consultar) */
+export async function situacaoPost(postId) {
+  try {
+    return (await woop(`/posts/${postId}`)).socialAccountPosts?.[0]?.deliveryStatus ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Envia um vídeo pronto ao Instagram da marca (via WoopSocial). Devolve o id da publicação.
+ * quando: Date para agendar; sem ela, publica na hora.
+ */
+export async function publicar({ marca, video, legenda, quando = null }) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
   // capa = primeiro frame (foto + título)
   const cover = video.replace(/\.mp4$/, "-capa.jpg");
@@ -79,14 +100,14 @@ export async function publicar({ marca, video, legenda }) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       content: [{ text: legenda, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
-      schedule: { type: "PUBLISH_NOW" },
+      schedule: quando ? { type: "SCHEDULE_FOR_LATER", scheduledFor: quando.toISOString() } : { type: "PUBLISH_NOW" },
       autoDeleteMediaAfterPublish: true,
       socialAccounts: [
         { platform: "INSTAGRAM", socialAccountId: account.id, postType: "REEL", cover: { type: "MEDIA_LIBRARY", mediaId: coverId } },
       ],
     }),
   });
-  console.log(`✔ reel enviado para @${account.username} (post ${post.id})`);
+  console.log(`✔ reel ${quando ? `agendado para ${quando.toISOString()}` : "enviado"} em @${account.username} (post ${post.id})`);
   return post.id;
 }
 

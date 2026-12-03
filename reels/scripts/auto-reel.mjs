@@ -1,6 +1,7 @@
 // Escolhe sozinho a notícia com mais cara de "viralizar" no Instagram capixaba e posta o reel.
 // Rodado pelo GitHub Actions em horários fixos (7 por dia). Uso: node scripts/auto-reel.mjs [--marca correio] [--simular]
 import "./env.mjs";
+import { spawnSync } from "child_process";
 import { createClient } from "@supabase/supabase-js";
 import { GoogleGenAI } from "@google/genai";
 import { postReel } from "./post-reel.mjs";
@@ -68,20 +69,50 @@ async function rank(list, posted) {
   return list; // sem IA: nota e horário (já vem na ordem abaixo)
 }
 
+/** 19h de hoje em Brasília: noite, fora do trabalho, e antes da novela e do jantar */
+const HORA_CURIOSIDADE = new Date(
+  `${new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())}T19:00:00-03:00`,
+);
+
+/** Uma curiosidade por dia: agenda para as 19h ou, se já passou, publica na hora */
+async function curiosidadeDoDia() {
+  const { proximaPauta, narradoPauta, marcarPautaPostada, conferirPautas } = await import("./narrado.mjs");
+  const { publicar, situacaoPost } = await import("./post-reel.mjs");
+  const { feitaHoje } = await conferirPautas(situacaoPost, { gravar: !simulate });
+  if (feitaHoje) {
+    console.log("A curiosidade de hoje já foi ao ar ou está agendada.");
+    return "ja-tem";
+  }
+  const pauta = await proximaPauta();
+  if (!pauta) {
+    console.log("::warning::Fila de curiosidades vazia: segue com uma notícia narrada.");
+    return "vazia";
+  }
+  console.log(`Pauta da vez: ${pauta.titulo}`);
+  if (simulate) return "postada";
+  const feito = await narradoPauta(pauta);
+  // o agendamento precisa de folga; em cima da hora, publica direto
+  const quando = HORA_CURIOSIDADE.getTime() - Date.now() > 5 * 60e3 ? HORA_CURIOSIDADE : null;
+  const postId = await publicar({ marca, video: comprimir(feito.out), legenda: feito.legenda, quando });
+  await marcarPautaPostada(pauta.id, postId, quando ?? new Date());
+  return "postada";
+}
+
+/** Arquivo menor (uns 3x): envio mais seguro, e o Instagram recomprime de qualquer jeito */
+function comprimir(video) {
+  const leve = video.replace(/\.mp4$/, "-leve.mp4");
+  const r = spawnSync("ffmpeg", [
+    "-v", "error", "-y", "-i", video, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
+    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", leve,
+  ]);
+  return r.status === 0 ? leve : video;
+}
+
 async function main() {
-  if (FORMATO === "pauta") {
-    const { proximaPauta, narradoPauta, marcarPautaPostada } = await import("./narrado.mjs");
-    const { publicar } = await import("./post-reel.mjs");
-    const pauta = await proximaPauta();
-    if (pauta) {
-      console.log(`Pauta da vez: ${pauta.titulo}`);
-      if (simulate) return;
-      const feito = await narradoPauta(pauta);
-      const postId = await publicar({ marca, video: feito.out, legenda: feito.legenda });
-      await marcarPautaPostada(pauta.id, postId);
-      return;
-    }
-    console.log("Fila de pautas vazia: segue com uma notícia narrada.");
+  // curiosidade do dia: no horário dela, ou no lugar da notícia da noite se a das 19h não foi ao ar
+  if (marca.id === "correio" && (FORMATO === "pauta" || Date.now() > HORA_CURIOSIDADE.getTime() + 10 * 60e3)) {
+    const r = await curiosidadeDoDia();
+    if (r === "postada" || (r === "ja-tem" && FORMATO === "pauta")) return;
   }
   const posted = await recentReels();
   const last = posted[0]?.quando;

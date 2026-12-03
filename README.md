@@ -48,7 +48,7 @@ Segundo perfil que usa a mesma máquina: reels de **Cachoeiro de Itapemirim e do
 
 - **Notícias:** o robô também lê fontes locais (`CORREIO_SOURCES` em `src/lib/sources.ts`). Elas são reescritas pela IA e ficam com status `correio`: servem só para os reels e **nunca aparecem no moqueca.news** (aba "Só Correio" no painel). Notícias do Moqueca com cidade do Sul do ES também entram.
 - **Reels:** `node reels/scripts/auto-reel.mjs --marca correio` (ou `make-reel.mjs` / `post-reel.mjs` com `--marca correio`). Marcas, textos da IA e cidades do Sul ficam em `reels/scripts/marcas.mjs`; o visual em `reels/scripts/composicao-correio.mjs`.
-- **Agenda:** `.github/workflows/reel-correio.yml`, 5 reels por dia intercalando formatos: cartão (7h17, 12h47), narrado de notícia (10h17, 17h17) e pauta de curiosidade (19h47).
+- **Agenda:** `.github/workflows/reel-correio.yml`, 5 reels por dia intercalando formatos: cartão (7h17, 12h47), narrado de notícia (10h17, 19h47) e curiosidade (gerada às 15h47, publicada às 19h em ponto; se falhar, ocupa o horário das 19h47).
 - **Narrado:** `reels/scripts/narrado.mjs` (voz grátis com as vozes neurais da Microsoft via edge-tts, em `voz.mjs`/`voz_edge.py`; legenda palavra por palavra em `composicao-narrada.mjs`; roteiro da IA em `roteiro-narrado.mjs`, com trava de números). Se a voz falhar, o reel sai como cartão.
 - **Pautas de curiosidade:** fila em `reels/pautas/correio.json` (roteiro escrito e checado à mão). As já postadas ficam no Storage do Supabase (`correio/pautas-postadas.json`). Teste local: `node reels/scripts/narrado.mjs pauta [id]`.
 - **Acervo de fotos livres:** `reels/acervo/` (Wikimedia Commons, só CC BY, CC0 e domínio público; crédito automático na tela e na legenda).

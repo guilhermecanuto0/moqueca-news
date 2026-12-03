@@ -3,8 +3,10 @@ name: Reel do Correio do Itabira
 # Reels de Cachoeiro de Itapemirim e do Sul do ES no @correiodoitabira (visual de jornal clássico).
 # 5 por dia, intercalando três formatos com o mesmo cabeçalho e papel:
 #   cartão  (notícia em texto e foto)        7h17 e 12h47
-#   narrado (notícia com voz e legenda)      10h17 e 17h17
-#   pauta   (curiosidade de Cachoeiro, voz)  19h47 — sem pauta na fila, vira narrado
+#   narrado (notícia com voz e legenda)      10h17 e 19h47
+#   pauta   (curiosidade de Cachoeiro, voz)  gerada às 15h47 e agendada para as 19h em ponto
+# O GitHub atrasa de 50 min a 2h20; por isso a curiosidade é gerada antes e agendada no WoopSocial.
+# Se ela falhar, o horário das 19h47 publica a curiosidade no lugar da notícia.
 # Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional)
 on:
   schedule:
@@ -12,7 +14,7 @@ on:
     - cron: "17 10 * * *"
     - cron: "17 13 * * *"
     - cron: "47 15 * * *"
-    - cron: "17 20 * * *"
+    - cron: "47 18 * * *"
     - cron: "47 22 * * *"
   workflow_dispatch:
     inputs:
@@ -64,8 +66,8 @@ jobs:
         id: fmt
         run: |
           case "${{ github.event.schedule }}" in
-            "17 13 * * *"|"17 20 * * *") f=narrado ;;
-            "47 22 * * *") f=pauta ;;
+            "17 13 * * *"|"47 22 * * *") f=narrado ;;
+            "47 18 * * *") f=pauta ;;
             "") f="${{ inputs.formato }}" ;;
             *) f=cartao ;;
           esac

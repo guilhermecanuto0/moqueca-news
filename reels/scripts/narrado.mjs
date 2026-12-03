@@ -35,12 +35,16 @@ export async function pautasPostadas() {
   return JSON.parse(await data.text());
 }
 
-export async function marcarPautaPostada(id, postId) {
+export async function marcarPautaPostada(id, postId, quando = new Date()) {
+  const atual = await pautasPostadas();
+  atual[id] = { postado_em: quando.toISOString(), post: postId };
+  await salvarPostadas(atual);
+}
+
+async function salvarPostadas(atual) {
   const s = sb().storage;
   const { error: e } = await s.getBucket(BUCKET);
   if (e) await s.createBucket(BUCKET, { public: false });
-  const atual = await pautasPostadas();
-  atual[id] = { postado_em: new Date().toISOString(), post: postId };
   const { error } = await s.from(BUCKET).upload(ESTADO, Buffer.from(JSON.stringify(atual, null, 1)), {
     contentType: "application/json",
     upsert: true,
@@ -48,8 +52,27 @@ export async function marcarPautaPostada(id, postId) {
   if (error) console.warn("  (não salvou o estado das pautas:", error.message + ")");
 }
 
-/** Hoje em Brasília, AAAA-MM-DD */
-const hoje = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date());
+/** Dia em Brasília, AAAA-MM-DD */
+const dia = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
+const hoje = () => dia(new Date());
+
+/**
+ * Devolve à fila as pautas que o Instagram recusou (últimos 7 dias) e diz se já há curiosidade
+ * no ar ou agendada para hoje. situacao: função que recebe o id do post e devolve o deliveryStatus.
+ */
+export async function conferirPautas(situacao, { gravar = true } = {}) {
+  const feitas = await pautasPostadas();
+  let mudou = false;
+  for (const [id, p] of Object.entries(feitas)) {
+    if (!/^\d+$/.test(p.post) || Date.now() - new Date(p.postado_em) > 7 * 864e5) continue;
+    if ((await situacao(p.post)) !== "FAILED") continue;
+    console.log(`Pauta "${id}" falhou no Instagram: volta para a fila.`);
+    delete feitas[id];
+    mudou = true;
+  }
+  if (mudou && gravar) await salvarPostadas(feitas);
+  return { feitaHoje: Object.values(feitas).some((p) => dia(new Date(p.postado_em)) === hoje()) };
+}
 
 /**
  * Próxima pauta: a marcada para hoje ("data") tem prioridade; as com data futura esperam o dia;
