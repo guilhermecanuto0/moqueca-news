@@ -51,7 +51,7 @@ function dadoHtml(d, id) {
  * @param {number} p.duracaoVoz
  * @param {boolean} [p.music]
  */
-export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false }) {
+export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false, data = new Date() }) {
   const FIM_VOZ = r2(duracaoVoz + 0.35);
   const CTA_DUR = 3.6;
   const TOTAL = r2(FIM_VOZ + CTA_DUR);
@@ -210,11 +210,11 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
 
   <div id="head-clip" class="clip" data-start="0" data-duration="${r2(FIM_VOZ + 0.5)}" data-track-index="3" style="z-index:9">
     <div id="head">
-      <div class="linha"><span class="rot dim">Ano I · Nº ${String(edicao()).padStart(3, "0")}</span><span class="rot dim">${esc(lugar)}</span></div>
+      <div class="linha"><span class="rot dim">Ano I · Nº ${String(edicao(data)).padStart(3, "0")}</span><span class="rot dim">${esc(lugar)}</span></div>
       <div class="dupla" style="margin-top:12px"></div>
       <div id="mast">Correio do Itabira</div>
       <div class="dupla-inv"></div>
-      <div class="linha" style="margin-top:12px"><span class="rot">${esc(dataDeHoje())}</span><span class="rot">Sul do ES</span></div>
+      <div class="linha" style="margin-top:12px"><span class="rot">${esc(dataDeHoje(data))}</span><span class="rot">Sul do ES</span></div>
       <div id="track"><div id="fill"></div></div>
     </div>
   </div>

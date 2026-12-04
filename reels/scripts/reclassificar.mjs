@@ -6,6 +6,7 @@ import "./env.mjs";
 import { createClient } from "@supabase/supabase-js";
 import { GoogleGenAI } from "@google/genai";
 import { classify, SCOPES, TOPICS, KINDS } from "../../src/lib/classify.ts";
+import { MODELOS } from "./modelos.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
@@ -50,7 +51,7 @@ const SYSTEM = `Você classifica notícias do moqueca.news, portal do Espírito 
 
 const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
-const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());
+const models = MODELOS;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

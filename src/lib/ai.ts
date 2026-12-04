@@ -53,6 +53,18 @@ export function aiEnabled() {
   return !!process.env.GEMINI_API_KEY;
 }
 
+/**
+ * No plano grátis cada modelo tem a própria cota diária (e alguns ficam sobrecarregados): se um falhar, vale o próximo.
+ * GEMINI_MODELS define os primeiros; a reserva entra sempre no fim. Mesma lista em reels/scripts/modelos.mjs.
+ */
+const MODELOS = [
+  ...new Set([
+    ...(process.env.GEMINI_MODELS ?? "").split(",").map((m) => m.trim()).filter(Boolean),
+    "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash",
+    "gemini-3.5-flash", "gemini-3-flash-preview", "gemini-3.8-flash",
+  ]),
+];
+
 export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise<Rewrite | null> {
   if (!aiEnabled()) return null;
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
@@ -60,19 +72,18 @@ export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise
   const prompt = buildPrompt(item, sourceText);
   // Tenta o modelo configurado e, se estiver sobrecarregado, os alternativos
   // ordem de tentativa: o primeiro é o principal, os demais são reserva
-  const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash")
-    .split(",")
-    .map((m) => m.trim())
-    .filter(Boolean);
+  const models = MODELOS;
   let lastError: unknown;
   for (const model of models) {
     try {
-      return await callModel(model, prompt);
+      const r = await callModel(model, prompt);
+      if (r) return r; // resposta fora do formato: tenta o próximo
     } catch (e) {
       lastError = e;
     }
   }
-  throw lastError;
+  if (lastError) throw lastError;
+  return null;
 }
 
 function buildPrompt(item: FeedItem, sourceText: string) {
@@ -145,7 +156,7 @@ export async function instagramCaption(a: {
 }): Promise<string> {
   if (!aiEnabled()) return fallbackCaption(a);
   client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
-  const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());
+  const models = MODELOS;
   for (const model of models) {
     try {
       const r = await client.models.generateContent({

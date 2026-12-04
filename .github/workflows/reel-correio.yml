@@ -1,21 +1,23 @@
 name: Reel do Correio do Itabira
 
 # Reels de Cachoeiro de Itapemirim e do Sul do ES no @correiodoitabira (visual de jornal clássico).
-# 5 por dia, intercalando três formatos com o mesmo cabeçalho e papel:
-#   cartão  (notícia em texto e foto)        7h17 e 12h47
-#   narrado (notícia com voz e legenda)      10h17 e 19h47
-#   pauta   (curiosidade de Cachoeiro, voz)  gerada às 15h47 e agendada para as 19h em ponto
-# O GitHub atrasa de 50 min a 2h20; por isso a curiosidade é gerada antes e agendada no WoopSocial.
-# Se ela falhar, o horário das 19h47 publica a curiosidade no lugar da notícia.
-# Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional)
+# 10 por dia, com a grade em reels/scripts/agenda.mjs (horário de Brasília):
+#   curiosidades  12h15 e 19h (os melhores horários)
+#   notícias      6h45, 8h, 9h30, 11h, 14h, 16h, 17h30 e 21h, alternando cartão e narrado
+# O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica agendado no WoopSocial.
+# Toda execução também confere as duas curiosidades do dia e agenda a que faltar.
+# Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional); publica na hora
 on:
   schedule:
-    # cada linha é um horário de Brasília (UTC-3); o formato sai do horário, no passo "Formato"
-    - cron: "17 10 * * *"
-    - cron: "17 13 * * *"
-    - cron: "47 15 * * *"
-    - cron: "47 18 * * *"
-    - cron: "47 22 * * *"
+    # cada linha é uma vaga; a vaga sai do horário, no passo "Formato"
+    - cron: "13 7 * * *" # vai ao ar às 06:45
+    - cron: "33 8 * * *" # vai ao ar às 08:00
+    - cron: "3 10 * * *" # vai ao ar às 09:30
+    - cron: "33 11 * * *" # vai ao ar às 11:00
+    - cron: "33 14 * * *" # vai ao ar às 14:00
+    - cron: "33 16 * * *" # vai ao ar às 16:00
+    - cron: "3 18 * * *" # vai ao ar às 17:30
+    - cron: "33 21 * * *" # vai ao ar às 21:00
   workflow_dispatch:
     inputs:
       formato:
@@ -35,7 +37,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -66,13 +68,19 @@ jobs:
         id: fmt
         run: |
           case "${{ github.event.schedule }}" in
-            "17 13 * * *"|"47 22 * * *") f=narrado ;;
-            "47 18 * * *") f=pauta ;;
-            "") f="${{ inputs.formato }}" ;;
-            *) f=cartao ;;
+            "13 7 * * *") v=06:45 f=cartao ;;
+            "33 8 * * *") v=08:00 f=narrado ;;
+            "3 10 * * *") v=09:30 f=cartao ;;
+            "33 11 * * *") v=11:00 f=narrado ;;
+            "33 14 * * *") v=14:00 f=cartao ;;
+            "33 16 * * *") v=16:00 f=narrado ;;
+            "3 18 * * *") v=17:30 f=cartao ;;
+            "33 21 * * *") v=21:00 f=narrado ;;
+            *) v= f="${{ inputs.formato }}" ;;
           esac
           echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"
-          echo "Formato: ${f:-narrado}"
+          echo "vaga=$v" >> "$GITHUB_OUTPUT"
+          echo "Formato: ${f:-narrado} · vaga: ${v:-agora}"
 
       - name: Dependências
         run: |
@@ -92,7 +100,7 @@ jobs:
       - name: Escolher a notícia e postar o reel (automático)
         if: inputs.article_id == ''
         working-directory: reels
-        run: node scripts/auto-reel.mjs --marca correio --formato "${{ steps.fmt.outputs.formato }}"
+        run: node scripts/auto-reel.mjs --marca correio --formato "${{ steps.fmt.outputs.formato }}" --vaga "${{ steps.fmt.outputs.vaga }}"
 
       - name: Marcar erro
         if: failure() && inputs.article_id != ''

@@ -1,6 +1,7 @@
 // Roteiro do reel NARRADO de notícia: a IA escreve a narração em blocos curtos, só com fatos do texto.
 // Trava: todo número que aparece num quadro de dados precisa existir no texto original.
 import { GoogleGenAI } from "@google/genai";
+import { MODELOS } from "./modelos.mjs";
 
 const SCHEMA = {
   type: "object",
@@ -84,7 +85,7 @@ export async function roteiroNarrado(a) {
   const texto = `${a.title}\n${a.subtitle}\n${a.body}`;
   if (!process.env.GEMINI_API_KEY) return roteiroReserva(a);
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
-  const models = (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",").map((m) => m.trim());
+  const models = MODELOS;
   const contents = `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
   for (const model of models) {
     try {

@@ -29,6 +29,11 @@ export const SOURCES: Source[] = [
  */
 export const CORREIO_SOURCES: Source[] = [
   { name: "Aqui Notícias", url: "https://www.aquinoticias.com/feed/", region: "es", only: "correio" },
+  // a 1ª página só traz 10 itens, e o site publica mais do que isso entre uma coleta e outra
+  { name: "Aqui Notícias", url: "https://www.aquinoticias.com/feed/?paged=2", region: "es", only: "correio" },
+  { name: "Espírito Santo Notícias", url: "https://www.espiritosantonoticias.com.br/feed/", region: "es", only: "correio" },
+  { name: "Dia a Dia ES", url: "https://www.diaadiaes.com.br/feed/", region: "es", only: "correio" },
+  { name: "Maratimba", url: "https://www.maratimba.com/feed/", region: "es", only: "correio" },
   { name: "Prefeitura de Cachoeiro", url: "https://www.cachoeiro.es.gov.br/feed/", region: "es", only: "correio" },
   { name: "Prefeitura de Castelo", url: "https://www.castelo.es.gov.br/feed/", region: "es", only: "correio" },
 ];
@@ -39,8 +44,8 @@ export const CORREIO_SOURCES: Source[] = [
  */
 const CORREIO_TERMOS = [
   "cachoeiro", "sul do es", "sul do estado", "sul capixaba", "caparaó", "caparao", "alegre", "apiacá", "atílio vivácqua",
-  "bom jesus do norte", "castelo", "divino de são lourenço", "dores do rio preto", "guaçuí", "ibitirama", "iúna", "irupi",
-  "itapemirim", "jerônimo monteiro", "marataízes", "mimoso do sul", "muniz freire", "muqui", "presidente kennedy",
+  "bom jesus do norte", "castelo", "divino de são lourenço", "dores do rio preto", "guaçuí", "ibitirama", "iconha", "iúna", "irupi",
+  "itapemirim", "jerônimo monteiro", "marataízes", "mimoso do sul", "muniz freire", "muqui", "piúma", "presidente kennedy",
   "rio novo do sul", "são josé do calçado", "vargem alta", "br-482", "br 482", "br-101 sul",
 ];
 export function interessaAoCorreio(texto: string) {

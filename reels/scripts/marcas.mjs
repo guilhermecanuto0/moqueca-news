@@ -16,7 +16,7 @@ const norm = (s) =>
 export const SUL_CIDADES = [
   "Cachoeiro de Itapemirim", "Alegre", "Apiacá", "Atílio Vivácqua", "Bom Jesus do Norte", "Castelo",
   "Divino de São Lourenço", "Dores do Rio Preto", "Guaçuí", "Ibitirama", "Iúna", "Irupi", "Itapemirim",
-  "Jerônimo Monteiro", "Marataízes", "Mimoso do Sul", "Muniz Freire", "Muqui", "Presidente Kennedy",
+  "Iconha", "Jerônimo Monteiro", "Marataízes", "Mimoso do Sul", "Muniz Freire", "Muqui", "Piúma", "Presidente Kennedy",
   "Rio Novo do Sul", "São José do Calçado", "Vargem Alta",
 ];
 const SUL_SET = new Set(SUL_CIDADES.map(norm));
@@ -102,9 +102,11 @@ Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
 Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo cachoeirense segue:
 - Prioridade máxima: Cachoeiro de Itapemirim. Segurança e polícia de repercussão, trânsito, BR-101 e BR-482, chuva e enchentes do Rio Itapemirim,
   obras, saúde, preços, empregos e concursos, prefeitura e Câmara, Estrela do Norte e esportes locais, eventos e orgulho cachoeirense.
-- Das outras cidades do Sul (Castelo, Alegre, Marataízes, Itapemirim, Guaçuí, Mimoso do Sul, Vargem Alta...): só o que tem impacto regional
-  (estradas, tragédias, saúde regional, economia, política estadual) ou muita repercussão.
-- Evite: licitações, editais, agenda institucional, notas burocráticas de prefeitura e temas repetidos em relação aos reels já postados hoje.
+- Em seguida, as cidades vizinhas, com Marataízes, Itapemirim, Alegre e Castelo na frente: o que mexe com a vida do morador ou dá o que falar.
+- O que mais rende no perfil: polícia, acidentes, resgates, chuva e casos curiosos de gente da região. O que menos rende: feira de negócios,
+  curso, formatura, seminário, conferência e anúncio de prefeitura. Esses só entram se não houver nada melhor.
+- A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado (evento de ontem, vaga "desta quinta" na sexta, previsão vencida).
+- Evite: licitações, editais, agenda institucional e o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
 Responda só com os IDs, do melhor para o pior.`,
     async candidatos(sb, desde) {
       const { data, error } = await sb

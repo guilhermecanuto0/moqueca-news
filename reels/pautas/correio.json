@@ -175,6 +175,1807 @@
     ]
   },
   {
+    "id": "frade-e-a-freira",
+    "data": "2026-12-04",
+    "editoria": "Natureza",
+    "lugar": "Sul do Espírito Santo",
+    "titulo": "A lenda de amor do Frade e a Freira",
+    "fontes": "A Gazeta e Governo do ES",
+    "pergunta": "Você enxerga os dois na pedra?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "fradeeafreira",
+      "br101",
+      "montanhas"
+    ],
+    "blocos": [
+      {
+        "fala": "Quem passa pela BR-101 já viu: um frade e uma freira de pedra, um de frente para o outro.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/1.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        }
+      },
+      {
+        "fala": "A lenda conta que os dois vieram catequizar os indígenas e se apaixonaram. Como o amor era proibido, viraram pedra.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/2.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        }
+      },
+      {
+        "fala": "O conjunto tem 683 metros de altitude.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/3.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "683 m",
+          "rotulo": "de altitude"
+        }
+      },
+      {
+        "fala": "Em 1860, Dom Pedro Segundo passou por aqui e desenhou a pedra no diário. Chamou de soberbo monumento granítico.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/4.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1860",
+          "rotulo": "o desenho de D. Pedro II"
+        }
+      },
+      {
+        "fala": "Desde 2007, é monumento natural: uma área protegida.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/5.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2007",
+          "rotulo": "vira monumento natural"
+        }
+      },
+      {
+        "fala": "E você, enxerga os dois na pedra? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/frade-e-a-freira/6.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "trem-no-centro",
+    "data": "2026-12-04",
+    "editoria": "Memória",
+    "titulo": "Um trem passava no meio do centro de Cachoeiro",
+    "fontes": "Governo do ES e Folha Vitória",
+    "pergunta": "Você lembra do trem no centro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "trem",
+      "ferrovia",
+      "memoria"
+    ],
+    "blocos": [
+      {
+        "fala": "Isso aqui é um trem passando no meio da rua, no centro de Cachoeiro. Parece montagem, mas era rotina.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/1.mp4",
+          "credito": "Vídeo: Rota Capixaba / YouTube"
+        }
+      },
+      {
+        "fala": "A estação ferroviária, no bairro Guandu, é de 1903.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/2.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1903",
+          "rotulo": "ano da estação"
+        }
+      },
+      {
+        "fala": "De lá saía a ligação do Sul do estado com o Rio de Janeiro e com Vitória.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/3.mp4",
+          "credito": "Vídeo: Vitali e minha Paixão / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Cachoeiro",
+            "Rio de Janeiro",
+            "Vitória"
+          ]
+        }
+      },
+      {
+        "fala": "E o trem dividia o espaço com carro, loja e gente a pé.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/4.mp4",
+          "credito": "Vídeo: Rota Capixaba / YouTube"
+        }
+      },
+      {
+        "fala": "O trem foi embora, mas a estação ficou. Desde 2004, ela é o Museu Ferroviário Domingos Lage.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/5.mp4",
+          "credito": "Vídeo: Rota Capixaba / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2004",
+          "rotulo": "vira museu ferroviário"
+        }
+      },
+      {
+        "fala": "E você, lembra do trem no centro? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/trem-no-centro/6.mp4",
+          "credito": "Vídeo: Rota Capixaba / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "falesias-de-marataizes",
+    "data": "2026-12-05",
+    "editoria": "Natureza",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "Os paredões vermelhos de Marataízes",
+    "fontes": "Governo do ES e Tribuna Online",
+    "pergunta": "Você já viu as falésias de perto?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "falesias",
+      "praia",
+      "veraoes"
+    ],
+    "blocos": [
+      {
+        "fala": "Parece o litoral do Nordeste, mas é Marataízes, aqui no Sul do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/1.mp4",
+          "credito": "Vídeo: Drone Apex / YouTube"
+        }
+      },
+      {
+        "fala": "São cerca de 6 quilômetros de falésias na beira do mar.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/2.mp4",
+          "credito": "Vídeo: Drone Apex / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "6 km",
+          "rotulo": "de falésias"
+        }
+      },
+      {
+        "fala": "Segundo o governo do estado, os paredões chegam a 40 metros de altura.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/3.mp4",
+          "credito": "Vídeo: Vanderlei Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "40 m",
+          "rotulo": "de altura"
+        }
+      },
+      {
+        "fala": "E elas estão vivas: o mar ainda bate na base, e pedaços podem desabar.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/4.mp4",
+          "credito": "Vídeo: Vanderlei Drones / YouTube"
+        }
+      },
+      {
+        "fala": "Por isso, nada de ficar embaixo do paredão. Desde 2008, o lugar é monumento natural.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/5.mp4",
+          "credito": "Vídeo: Drone Apex / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2008",
+          "rotulo": "vira monumento natural"
+        }
+      },
+      {
+        "fala": "E você, já viu as falésias de perto? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/falesias-de-marataizes/6.mp4",
+          "credito": "Vídeo: Vanderlei Drones / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "casa-de-roberto-carlos",
+    "data": "2026-12-05",
+    "editoria": "Cultura",
+    "titulo": "A casa onde Roberto Carlos passou a infância",
+    "fontes": "A Gazeta e Folha Vitória",
+    "pergunta": "Você já visitou a casa do Rei?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "robertocarlos",
+      "casaderobertocarlos",
+      "musica"
+    ],
+    "blocos": [
+      {
+        "fala": "Foi nesta casa que o Rei Roberto Carlos passou a infância. E dá para entrar de graça.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/1.mp4",
+          "credito": "Vídeo: SW Around The World / YouTube"
+        }
+      },
+      {
+        "fala": "Fica no bairro Recanto, em Cachoeiro. Segundo a placa, ele nasceu ali em 1941 e morou até 1957.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/2.mp4",
+          "credito": "Vídeo: SW Around The World / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "1941",
+            "rotulo": "nasce Roberto Carlos"
+          },
+          "b": {
+            "valor": "1957",
+            "rotulo": "deixa a casa"
+          }
+        }
+      },
+      {
+        "fala": "A casa mantém a arquitetura original, do tempo em que ele era criança.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/3.mp4",
+          "credito": "Vídeo: SW Around The World / YouTube"
+        }
+      },
+      {
+        "fala": "Só em 2019, foram cerca de 10 mil visitantes.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/4.mp4",
+          "credito": "Vídeo: contaifer / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "10 mil",
+          "rotulo": "visitantes em 2019"
+        }
+      },
+      {
+        "fala": "A última visita registrada do próprio Roberto foi em 2009.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/5.mp4",
+          "credito": "Vídeo: SW Around The World / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2009",
+          "rotulo": "última visita do Rei"
+        }
+      },
+      {
+        "fala": "E você, já visitou a casa do Rei? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/casa-de-roberto-carlos/6.mp4",
+          "credito": "Vídeo: SW Around The World / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-fumaca",
+    "data": "2026-12-06",
+    "editoria": "Natureza",
+    "lugar": "Alegre · Sul do ES",
+    "titulo": "Uma cachoeira da altura de um prédio de 40 andares",
+    "fontes": "Governo do ES",
+    "pergunta": "Qual é a cachoeira mais bonita do Sul do estado?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "alegre",
+      "alegrees",
+      "cachoeiradafumaca",
+      "trilhas"
+    ],
+    "blocos": [
+      {
+        "fala": "Essa queda d'água é mais alta que um prédio de 40 andares. E fica no Sul do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/1.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "É a Cachoeira da Fumaça, em Alegre.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/2.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "São 144 metros de queda.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/3.mp4",
+          "credito": "Vídeo: WN Films / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "144 m",
+          "rotulo": "de queda"
+        }
+      },
+      {
+        "fala": "Olha a névoa que sobe quando a água bate nas pedras. Parece fumaça mesmo.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/4.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "A área virou reserva em 1984 e parque estadual em 1990.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/5.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1990",
+          "rotulo": "vira parque estadual"
+        }
+      },
+      {
+        "fala": "Qual é a cachoeira mais bonita do Sul do estado? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-da-fumaca/6.mp4",
+          "credito": "Vídeo: WN Films / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "viacao-itapemirim",
+    "data": "2026-12-06",
+    "editoria": "Economia",
+    "titulo": "O caminhão que deu origem à Viação Itapemirim",
+    "fontes": "Diário do Transporte e Jovem Pan",
+    "pergunta": "Qual viagem de Itapemirim você não esquece?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "viacaoitapemirim",
+      "onibusantigos",
+      "camilocola"
+    ],
+    "blocos": [
+      {
+        "fala": "Uma das empresas de ônibus mais famosas do Brasil nasceu em Cachoeiro. E começou com um caminhão.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/1.mp4",
+          "credito": "Vídeo: Mapasos / YouTube"
+        }
+      },
+      {
+        "fala": "Camilo Cola voltou da Segunda Guerra e, em 1946, comprou um caminhão Ford.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/2.mp4",
+          "credito": "Vídeo: Mapasos / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1946",
+          "rotulo": "o primeiro caminhão"
+        }
+      },
+      {
+        "fala": "Em 4 de julho de 1953, ele fundou a Viação Itapemirim.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/3.mp4",
+          "credito": "Vídeo: Ônibus Antigos / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1953",
+          "rotulo": "nasce a Itapemirim"
+        }
+      },
+      {
+        "fala": "Nos anos 80, veio o Tribus, um ônibus de três eixos feito na fábrica da própria empresa.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/4.mp4",
+          "credito": "Vídeo: Ônibus Antigos / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "Tribus",
+          "rotulo": "três eixos, feito em casa"
+        }
+      },
+      {
+        "fala": "Camilo Cola morreu em 2021, aos 97 anos. No ano seguinte, a Justiça decretou a falência da empresa.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/5.mp4",
+          "credito": "Vídeo: Ônibus Antigos / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2022",
+          "rotulo": "ano da falência"
+        }
+      },
+      {
+        "fala": "Qual viagem de Itapemirim você não esquece? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/viacao-itapemirim/6.mp4",
+          "credito": "Vídeo: Ônibus Antigos / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pedra-da-ema",
+    "data": "2026-12-07",
+    "editoria": "Natureza",
+    "titulo": "A ema gigante que só aparece com sol",
+    "fontes": "A Gazeta",
+    "pergunta": "Você já viu a ema na pedra?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "burarama",
+      "pedradaema",
+      "turismoes"
+    ],
+    "blocos": [
+      {
+        "fala": "Em Cachoeiro, uma ema gigante aparece na pedra em dia de sol. Horas depois, ela some.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/1.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "É a Pedra da Ema, em Burarama, a uns 35 quilômetros do centro.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/2.mp4",
+          "credito": "Vídeo: ZURGMAN / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "35 km",
+          "rotulo": "do centro de Cachoeiro"
+        }
+      },
+      {
+        "fala": "A ema é uma sombra. O sol bate numa falha da rocha, e o desenho se forma entre meio-dia e três da tarde.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/3.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "12h às 15h",
+          "rotulo": "a hora da ema"
+        }
+      },
+      {
+        "fala": "De junho a setembro, ela fica mais comprida. Em dia nublado, nem adianta ir.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/4.mp4",
+          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
+        }
+      },
+      {
+        "fala": "A lenda fala de um fazendeiro que virou ema para recuperar um tesouro: um sino de ouro.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/5.mp4",
+          "credito": "Vídeo: Phantasma Drones / YouTube"
+        }
+      },
+      {
+        "fala": "E você, já viu a ema na pedra? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-ema/6.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cachoeiro-encolheu",
+    "data": "2026-12-07",
+    "editoria": "Cidade",
+    "titulo": "Cachoeiro encolheu",
+    "fontes": "IBGE e A Gazeta",
+    "pergunta": "E você: saiu de Cachoeiro ou ficou?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "censo",
+      "ibge"
+    ],
+    "blocos": [
+      {
+        "fala": "Cachoeiro encolheu. Foi a maior queda de população do Espírito Santo no último Censo, segundo A Gazeta.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "No Censo de 2010, eram 189.889 moradores.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "numero",
+          "valor": "189.889",
+          "rotulo": "moradores em 2010"
+        }
+      },
+      {
+        "fala": "No de 2022, 185.786. Cerca de quatro mil a menos.",
+        "imagem": "rio-por-do-sol",
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "189.889",
+            "rotulo": "2010"
+          },
+          "b": {
+            "valor": "185.786",
+            "rotulo": "2022"
+          }
+        }
+      },
+      {
+        "fala": "O Censo não diz para onde cada um foi. Mas quase toda família daqui tem alguém em Vitória, no Rio ou fora do país.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Não à toa, Cachoeiro tem até um título para quem foi embora: o Cachoeirense Ausente.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "E você? Saiu de Cachoeiro ou ficou? Conta aqui.",
+        "imagem": "rio-por-do-sol"
+      }
+    ]
+  },
+  {
+    "id": "gruta-do-limoeiro",
+    "data": "2026-12-08",
+    "editoria": "Ciência",
+    "lugar": "Castelo · Sul do ES",
+    "titulo": "Um tigre-dentes-de-sabre viveu em Castelo",
+    "fontes": "A Gazeta e Tribuna Online",
+    "pergunta": "Você já entrou na Gruta do Limoeiro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "castelo",
+      "casteloes",
+      "grutadolimoeiro",
+      "fosseis"
+    ],
+    "blocos": [
+      {
+        "fala": "Já teve tigre-dentes-de-sabre no Sul do Espírito Santo. E a prova estava dentro de uma gruta.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/1.mp4",
+          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
+        }
+      },
+      {
+        "fala": "É a Gruta do Limoeiro, em Castelo. O fóssil tem cerca de 34 mil e 700 anos e foi o primeiro do bicho no estado.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/2.mp4",
+          "credito": "Vídeo: Vagner Caliman / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "34.700 anos",
+          "rotulo": "idade do fóssil"
+        }
+      },
+      {
+        "fala": "Lá também acharam preguiça-gigante e toxodonte, um animal que chegava a mais de duas toneladas.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/3.mp4",
+          "credito": "Vídeo: Vagner Caliman / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Tigre-dentes-de-sabre",
+            "Preguiça-gigante",
+            "Toxodonte"
+          ]
+        }
+      },
+      {
+        "fala": "E teve gente: a gruta guarda sepultamentos de mais de 4.500 anos antes de Cristo.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/4.mp4",
+          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "4.500 a.C.",
+          "rotulo": "sepultamentos humanos"
+        }
+      },
+      {
+        "fala": "É o principal sítio arqueológico do estado, tombado em 1984.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/5.mp4",
+          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1984",
+          "rotulo": "ano do tombamento"
+        }
+      },
+      {
+        "fala": "E você, já entrou na Gruta do Limoeiro? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/gruta-do-limoeiro/6.mp4",
+          "credito": "Vídeo: Vagner Caliman / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "luz-del-fuego",
+    "data": "2026-12-08",
+    "editoria": "Memória",
+    "titulo": "A cachoeirense que dançava com cobras",
+    "fontes": "Governo do ES",
+    "pergunta": "Você já conhecia a Luz del Fuego?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "luzdelfuego",
+      "mulheresnahistoria",
+      "memoria"
+    ],
+    "blocos": [
+      {
+        "fala": "Ela dançava com cobras, escandalizou o Brasil inteiro e nasceu em Cachoeiro.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/1.mp4",
+          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
+        }
+      },
+      {
+        "fala": "Dora Vivacqua nasceu aqui em 21 de fevereiro de 1917. Ficou famosa com outro nome: Luz del Fuego.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/2.mp4",
+          "credito": "Vídeo: Leandro Furlan Foto Filmes / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1917",
+          "rotulo": "nasce Dora Vivacqua"
+        }
+      },
+      {
+        "fala": "Nos anos 50, ela fundou o primeiro clube naturista do Brasil.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/3.mp4",
+          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "O primeiro",
+          "rotulo": "clube naturista do Brasil"
+        }
+      },
+      {
+        "fala": "O clube ficava na Ilha do Sol, no Rio de Janeiro. Era lá que ela morava.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/4.mp4",
+          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
+        }
+      },
+      {
+        "fala": "Luz del Fuego foi assassinada em julho de 1967. Tinha 50 anos.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/5.mp4",
+          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1967",
+          "rotulo": "o fim da história"
+        }
+      },
+      {
+        "fala": "E você, já conhecia a Luz del Fuego? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/luz-del-fuego/6.mp4",
+          "credito": "Vídeo: Pedro Henrique PHS / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "recorde-de-calor",
+    "data": "2026-12-09",
+    "editoria": "Clima",
+    "titulo": "O dia mais quente da história do ES foi aqui",
+    "fontes": "A Gazeta e Inmet",
+    "pergunta": "Qual foi o dia mais quente que você já passou aqui?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "calor",
+      "recorde"
+    ],
+    "blocos": [
+      {
+        "fala": "O dia mais quente já registrado no Espírito Santo foi em Cachoeiro.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "Foi em 9 de janeiro de 1969. Os termômetros oficiais marcaram 42,5 graus.",
+        "imagem": "rio-por-do-sol",
+        "dado": {
+          "tipo": "numero",
+          "valor": "42,5 °C",
+          "rotulo": "9 de janeiro de 1969"
+        }
+      },
+      {
+        "fala": "É o maior calor documentado na história do estado, segundo levantamento d'A Gazeta com dados do Inmet.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "E aqueles 59 graus de termômetro de rua? O Inmet explica que termômetro de rua não é medição oficial.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "troca",
+          "de": "59 °C no termômetro de rua",
+          "para": "42,5 °C oficial"
+        }
+      },
+      {
+        "fala": "Ou seja: o calor de Cachoeiro é real, mas o recorde de verdade é 42,5.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Qual foi o dia mais quente que você já passou aqui? Comenta.",
+        "imagem": "cidade-panorama"
+      }
+    ]
+  },
+  {
+    "id": "fabrica-de-pios",
+    "data": "2026-12-09",
+    "editoria": "Cultura",
+    "titulo": "Tom Jobim gravou com um som feito em Cachoeiro",
+    "fontes": "Tribuna Online e Folha Vitória",
+    "pergunta": "Você já soprou um pio da Maurílio Coelho?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "fabricadepios",
+      "tomjobim",
+      "passaros"
+    ],
+    "blocos": [
+      {
+        "fala": "Tom Jobim pôs num disco um som feito em Cachoeiro. É um apito que imita passarinho.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/1.mp4",
+          "credito": "Vídeo: Pio Coelho / YouTube"
+        }
+      },
+      {
+        "fala": "Ele se chama pio e sai da Fábrica Maurílio Coelho, na Ilha da Luz, inaugurada em 1903.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/2.mp4",
+          "credito": "Vídeo: Revista Gente! / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1903",
+          "rotulo": "abre a fábrica"
+        }
+      },
+      {
+        "fala": "No começo, o pio era coisa de caçador, para atrair a ave. Hoje, serve para observar pássaros e fazer música.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/3.mp4",
+          "credito": "Vídeo: Nossa História_ES / YouTube"
+        },
+        "dado": {
+          "tipo": "troca",
+          "de": "Caça",
+          "para": "Música"
+        }
+      },
+      {
+        "fala": "Tom Jobim usou os pios em O Boto, do disco Urubu, de 1976.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/4.mp4",
+          "credito": "Vídeo: Pio Coelho / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1976",
+          "rotulo": "O Boto, de Tom Jobim"
+        }
+      },
+      {
+        "fala": "São 34 tipos de pio. E a fábrica é a única do gênero na América Latina.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/5.mp4",
+          "credito": "Vídeo: Nossa História_ES / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "34",
+          "rotulo": "tipos de pio"
+        }
+      },
+      {
+        "fala": "E você, já soprou um pio da Maurílio Coelho? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/fabrica-de-pios/6.mp4",
+          "credito": "Vídeo: Revista Gente! / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "monte-agha",
+    "data": "2026-12-10",
+    "editoria": "Natureza",
+    "lugar": "Piúma · Sul do ES",
+    "titulo": "Tem uma pirâmide de pedra no litoral sul",
+    "fontes": "A Gazeta",
+    "pergunta": "Você já subiu o Monte Aghá?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "piuma",
+      "monteagha",
+      "itapemirim",
+      "veraoes"
+    ],
+    "blocos": [
+      {
+        "fala": "Parece uma pirâmide na beira da praia. Mas é pedra, e fica no litoral sul do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/1.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        }
+      },
+      {
+        "fala": "É o Monte Aghá, entre Piúma e Itapemirim.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/2.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Piúma",
+            "Itapemirim"
+          ]
+        }
+      },
+      {
+        "fala": "Ele tem cerca de 300 metros de altura.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/3.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "300 m",
+          "rotulo": "de altura, mais ou menos"
+        }
+      },
+      {
+        "fala": "Contam que o nome quer dizer lugar de ver Deus.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/4.mp4",
+          "credito": "Vídeo: Jorge Calazans / YouTube"
+        }
+      },
+      {
+        "fala": "A subida leva cerca de uma hora. Lá em cima, é montanha de um lado e mar do outro.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/5.mp4",
+          "credito": "Vídeo: Jorge Calazans / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1 hora",
+          "rotulo": "de subida"
+        }
+      },
+      {
+        "fala": "E você, já subiu o Monte Aghá? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/monte-agha/6.mp4",
+          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "primeiro-jogo-noturno",
+    "data": "2026-12-10",
+    "editoria": "Esporte",
+    "titulo": "O 1º jogo à noite do Espírito Santo foi em Cachoeiro",
+    "fontes": "A Gazeta",
+    "pergunta": "Você é Estrela ou Cachoeiro Futebol Clube?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "estreladonorte",
+      "futebolcapixaba",
+      "sumare"
+    ],
+    "blocos": [
+      {
+        "fala": "O primeiro jogo de futebol à noite no Espírito Santo não foi em Vitória. Foi em Cachoeiro.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/1.mp4",
+          "credito": "Vídeo: Canal Estádios / YouTube"
+        }
+      },
+      {
+        "fala": "Era 8 de agosto de 1931. O Estrela do Norte recebeu o Commercial, de Muqui, no chamado Campo da Luz.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/2.mp4",
+          "credito": "Vídeo: Canal Estádios / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "8/8/1931",
+          "rotulo": "no Campo da Luz"
+        }
+      },
+      {
+        "fala": "O Estrela ganhou por 2 a 1.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/3.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2 x 1",
+          "rotulo": "Estrela x Commercial de Muqui"
+        }
+      },
+      {
+        "fala": "E o jornal Diário da Manhã provocou: Cachoeiro mais uma vez mete Vitória no chinelo.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/4.mp4",
+          "credito": "Vídeo: Canal Estádios / YouTube"
+        }
+      },
+      {
+        "fala": "O Estrela existe desde 1916 e joga no Estádio do Sumaré.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/5.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1916",
+          "rotulo": "nasce o Estrela do Norte"
+        }
+      },
+      {
+        "fala": "E você, é Estrela ou Cachoeiro Futebol Clube? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/primeiro-jogo-noturno/6.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sergio-sampaio",
+    "data": "2026-12-11",
+    "editoria": "Cultura",
+    "titulo": "O bloco na rua é de Cachoeiro",
+    "fontes": "A Gazeta, Rolling Stone e Wikipedia",
+    "pergunta": "Qual música do Sérgio Sampaio você conhece?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "sergiosampaio",
+      "musica",
+      "mpb"
+    ],
+    "blocos": [
+      {
+        "fala": "Eu quero é botar meu bloco na rua. Essa frase que todo carnaval repete foi escrita por um cachoeirense.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "Sérgio Sampaio nasceu em Cachoeiro de Itapemirim em 13 de abril de 1947.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1947",
+          "rotulo": "nasce Sérgio Sampaio"
+        }
+      },
+      {
+        "fala": "Em 1972, ele apresentou a música no Festival Internacional da Canção, no Rio. Não ganhou, mas virou um dos sucessos do ano.",
+        "imagem": "teatro-rubem-braga",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1972",
+          "rotulo": "Festival Internacional da Canção"
+        }
+      },
+      {
+        "fala": "O primeiro disco dele saiu em 1973, produzido por Raul Seixas.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Sérgio morreu em 1994, no Rio. A obra dele segue sendo regravada até hoje.",
+        "imagem": "rio-por-do-sol"
+      },
+      {
+        "fala": "Qual música do Sérgio Sampaio você conhece? Comenta aqui.",
+        "imagem": "praca-jeronimo-monteiro"
+      }
+    ]
+  },
+  {
+    "id": "pedra-da-penha",
+    "data": "2026-12-11",
+    "editoria": "Natureza",
+    "titulo": "O ponto mais alto de Cachoeiro não é o Itabira",
+    "fontes": "A Gazeta",
+    "pergunta": "Você encara a trilha da Pedra da Penha?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "pedradapenha",
+      "trilhas",
+      "saovicente"
+    ],
+    "blocos": [
+      {
+        "fala": "O ponto mais alto de Cachoeiro não é o Pico do Itabira.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/1.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      },
+      {
+        "fala": "É a Pedra da Penha, em São Vicente, com mais de mil metros de altitude.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/2.mp4",
+          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "+ de 1.000 m",
+          "rotulo": "de altitude"
+        }
+      },
+      {
+        "fala": "A trilha tem 2 quilômetros e leva cerca de uma hora e vinte.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/3.mp4",
+          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2 km",
+          "rotulo": "de trilha, 1h20 de subida"
+        }
+      },
+      {
+        "fala": "Lá de cima, dá para ver a divisa com o Rio, parte do litoral e a região da Pedra Azul.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/4.mp4",
+          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Divisa com o Rio",
+            "Litoral",
+            "Região da Pedra Azul"
+          ]
+        }
+      },
+      {
+        "fala": "No alto, tem um altar de Nossa Senhora da Penha, feito por volta de 1930.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/5.mp4",
+          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1930",
+          "rotulo": "época do altar"
+        }
+      },
+      {
+        "fala": "E você, encara a trilha da Pedra da Penha? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/pedra-da-penha/6.mp4",
+          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sitio-historico-de-muqui",
+    "data": "2026-12-12",
+    "editoria": "Memória",
+    "lugar": "Muqui · Sul do ES",
+    "titulo": "A cidade com 186 imóveis tombados no Sul do estado",
+    "fontes": "Governo do ES",
+    "pergunta": "Qual canto de Muqui você mais gosta?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "muqui",
+      "muquies",
+      "patrimoniohistorico",
+      "casarao"
+    ],
+    "blocos": [
+      {
+        "fala": "Uma cidade pequena aqui do lado tem o maior sítio histórico do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/1.mp4",
+          "credito": "Vídeo: DRONE MIMOSO / YouTube"
+        }
+      },
+      {
+        "fala": "É Muqui. Lá, 186 imóveis são tombados, segundo o governo do estado.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/2.mp4",
+          "credito": "Vídeo: DRONE MIMOSO / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "186",
+          "rotulo": "imóveis tombados"
+        }
+      },
+      {
+        "fala": "São casarões do tempo em que o café fazia a riqueza da região.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/3.mp4",
+          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
+        }
+      },
+      {
+        "fala": "Imóvel tombado é protegido: o dono não pode derrubar nem mudar a cara da casa sem autorização.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/4.mp4",
+          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
+        }
+      },
+      {
+        "fala": "Por isso, um passeio pelo centro parece uma volta no tempo.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/5.mp4",
+          "credito": "Vídeo: DRONE MIMOSO / YouTube"
+        }
+      },
+      {
+        "fala": "Qual canto de Muqui você mais gosta? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/sitio-historico-de-muqui/6.mp4",
+          "credito": "Vídeo: DRONE MIMOSO / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "marmore-em-brasilia",
+    "data": "2026-12-12",
+    "editoria": "Economia",
+    "titulo": "Tem pedra de Cachoeiro nas obras de Brasília",
+    "fontes": "Folha Vitória",
+    "pergunta": "Alguém da sua família trabalha com pedra?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marmore",
+      "rochasornamentais",
+      "brasilia"
+    ],
+    "blocos": [
+      {
+        "fala": "Tem um pedaço de Cachoeiro em Brasília. E saiu de uma pedreira como esta.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/1.mp4",
+          "credito": "Vídeo: York Sh / YouTube"
+        }
+      },
+      {
+        "fala": "A primeira marmoraria daqui é de 1930. O primeiro bloco de mármore foi tirado em 1957.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/2.mp4",
+          "credito": "Vídeo: Agro Engenharia Social / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1957",
+          "rotulo": "o primeiro bloco"
+        }
+      },
+      {
+        "fala": "E a pedra de Cachoeiro foi parar em obras da capital do país.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/3.mp4",
+          "credito": "Vídeo: York Sh / YouTube"
+        }
+      },
+      {
+        "fala": "Hoje, a cidade abastece 80% do mercado brasileiro de mármore.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/4.mp4",
+          "credito": "Vídeo: Studio Magia / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "80%",
+          "rotulo": "do mercado brasileiro"
+        }
+      },
+      {
+        "fala": "Em 2012, o mármore daqui ganhou a Indicação Geográfica, um selo que reconhece a origem.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/5.mp4",
+          "credito": "Vídeo: Agro Engenharia Social / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2012",
+          "rotulo": "ganha o selo de origem"
+        }
+      },
+      {
+        "fala": "Alguém da sua família trabalha com pedra? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/marmore-em-brasilia/6.mp4",
+          "credito": "Vídeo: Studio Magia / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pico-do-itabira",
+    "data": "2026-12-13",
+    "editoria": "Memória",
+    "titulo": "O Pico do Itabira é protegido por lei",
+    "fontes": "Lei 5.774/2005 e Ministério do Meio Ambiente",
+    "pergunta": "Você já subiu até o pé do Itabira?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "picodoitabira",
+      "itabira",
+      "natureza"
+    ],
+    "blocos": [
+      {
+        "fala": "Esse paredão de pedra dá nome a este jornal. E é protegido por lei.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "O Pico do Itabira fica a cerca de seis quilômetros do Centro de Cachoeiro.",
+        "imagem": "cidade-panorama",
+        "dado": {
+          "tipo": "numero",
+          "valor": "6 km",
+          "rotulo": "do Centro de Cachoeiro"
+        }
+      },
+      {
+        "fala": "Em 2005, uma lei municipal transformou a área em Monumento Natural do Itabira.",
+        "imagem": "pico-do-itabira",
+        "dado": {
+          "tipo": "numero",
+          "valor": "2005",
+          "rotulo": "Monumento Natural do Itabira"
+        }
+      },
+      {
+        "fala": "Monumento natural é uma categoria de unidade de conservação, criada para proteger paisagens raras.",
+        "imagem": "distrito-gruta"
+      },
+      {
+        "fala": "Desde 2014, o Itabira está no Cadastro Nacional de Unidades de Conservação.",
+        "imagem": "pico-do-itabira"
+      },
+      {
+        "fala": "Você já foi até o pé do Itabira? Conta aqui.",
+        "imagem": "cidade-panorama"
+      }
+    ]
+  },
+  {
+    "id": "tapetes-de-castelo",
+    "data": "2026-12-13",
+    "editoria": "Cultura",
+    "lugar": "Castelo · Sul do ES",
+    "titulo": "A freira que inventou os tapetes de Castelo",
+    "fontes": "A Gazeta e Folha Vitória",
+    "pergunta": "Você já ajudou a fazer um tapete?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "castelo",
+      "casteloes",
+      "corpuschristi",
+      "fe"
+    ],
+    "blocos": [
+      {
+        "fala": "Todo ano, as ruas de Castelo viram tapete. E tudo começou com uma freira.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/1.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        }
+      },
+      {
+        "fala": "Irmã Vicência veio do Recife em 1953.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/2.mp4",
+          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1953",
+          "rotulo": "ela chega do Recife"
+        }
+      },
+      {
+        "fala": "Dez anos depois, ela fez o primeiro tapete de Corpus Christi da cidade, com folhas e flores.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/3.mp4",
+          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1963",
+          "rotulo": "o primeiro tapete"
+        }
+      },
+      {
+        "fala": "Hoje, são cerca de 3 mil voluntários.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/4.mp4",
+          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "3 mil",
+          "rotulo": "voluntários"
+        }
+      },
+      {
+        "fala": "E um quilômetro e meio de tapetes, para a procissão passar.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/5.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1,5 km",
+          "rotulo": "de tapetes"
+        }
+      },
+      {
+        "fala": "E você, já ajudou a fazer um tapete? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/tapetes-de-castelo/6.mp4",
+          "credito": "Vídeo: Rubinho nas alturas / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sao-pedro-do-itabapoana",
+    "data": "2026-12-14",
+    "editoria": "Memória",
+    "lugar": "Mimoso do Sul · Sul do ES",
+    "titulo": "A vila que já mandou em Mimoso do Sul",
+    "fontes": "Tribuna Online e IBGE",
+    "pergunta": "Você já foi ao festival de São Pedro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "mimosodosul",
+      "saopedrodoitabapoana",
+      "sanfona",
+      "viola"
+    ],
+    "blocos": [
+      {
+        "fala": "Esta vila pequena já foi a sede de um município inteiro.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/1.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        }
+      },
+      {
+        "fala": "É São Pedro do Itabapoana, que hoje faz parte de Mimoso do Sul. Ela foi a sede até 1930.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/2.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1930",
+          "rotulo": "deixa de ser sede"
+        }
+      },
+      {
+        "fala": "As ruas são de pedra, e os casarões são do século 19.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/3.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "Século 19",
+          "rotulo": "casarões e ruas de pedra"
+        }
+      },
+      {
+        "fala": "E virou a capital estadual da sanfona e da viola.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/4.mp4",
+          "credito": "Vídeo: Kenio Rezende / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Sanfona",
+            "Viola"
+          ]
+        }
+      },
+      {
+        "fala": "O festival que enche as ruas de pedra já chegou à edição de número 26.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/5.mp4",
+          "credito": "Vídeo: Kenio Rezende / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "26ª",
+          "rotulo": "edição do festival"
+        }
+      },
+      {
+        "fala": "E você, já foi ao festival de São Pedro? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/sao-pedro-do-itabapoana/6.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mestra-do-caxambu",
+    "data": "2026-12-14",
+    "editoria": "Cultura",
+    "titulo": "Parteira, coveira e mestra do Caxambu",
+    "fontes": "Governo do ES",
+    "pergunta": "Você já viu uma roda de Caxambu?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "quilombo",
+      "caxambu",
+      "jongo",
+      "pacotuba"
+    ],
+    "blocos": [
+      {
+        "fala": "Ela já trouxe gente ao mundo, já enterrou gente e há mais de 60 anos comanda o tambor.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/1.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        }
+      },
+      {
+        "fala": "É Maria Laurinda Adão, parteira, coveira e mestra do Caxambu Santa Cruz.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/2.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Parteira",
+            "Coveira",
+            "Mestra do Caxambu"
+          ]
+        }
+      },
+      {
+        "fala": "Ela é do Quilombo Monte Alegre, em Pacotuba, no interior de Cachoeiro.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/3.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        }
+      },
+      {
+        "fala": "O Caxambu é dança de roda com tambor, parente do jongo, que o Iphan registrou em 2005.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/4.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2005",
+          "rotulo": "registro do jongo"
+        }
+      },
+      {
+        "fala": "Em 2010, Maria Laurinda virou Patrimônio Vivo de Cachoeiro. A grande festa é em 13 de maio.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/5.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "13 de maio",
+          "rotulo": "dia da festa"
+        }
+      },
+      {
+        "fala": "E você, já viu uma roda de Caxambu? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/mestra-do-caxambu/6.mp4",
+          "credito": "Vídeo: Fabio L / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "roberto-carlos-sao-pedro",
+    "data": "2026-12-15",
+    "editoria": "Memória",
+    "titulo": "O dia de São Pedro que mudou a vida de Roberto Carlos",
+    "fontes": "A Gazeta e Paulo Cesar de Araújo",
+    "pergunta": "Qual é a sua música favorita do Roberto?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "robertocarlos",
+      "saopedro",
+      "memoria"
+    ],
+    "blocos": [
+      {
+        "fala": "Num dia de festa em Cachoeiro, um menino de seis anos sofreu o acidente que mudaria a vida dele.",
+        "imagem": "cidade-panorama"
+      },
+      {
+        "fala": "Era 29 de junho de 1947, dia de São Pedro, o padroeiro da cidade.",
+        "imagem": "praca-de-fatima",
+        "dado": {
+          "tipo": "numero",
+          "valor": "29/6/1947",
+          "rotulo": "dia de São Pedro"
+        }
+      },
+      {
+        "fala": "O menino era Roberto Carlos. Ele foi atingido por um trem e perdeu parte da perna direita.",
+        "imagem": "casa-roberto-carlos"
+      },
+      {
+        "fala": "Segundo o biógrafo Paulo Cesar de Araújo, o acidente nem apareceu no jornal que cobriu a festa no dia seguinte.",
+        "imagem": "cidade-noite"
+      },
+      {
+        "fala": "Anos depois, aquele menino virou o Rei. E a casa onde ele cresceu hoje é a Casa de Cultura Roberto Carlos.",
+        "imagem": "casa-roberto-carlos"
+      },
+      {
+        "fala": "Qual é a sua música favorita do Roberto? Comenta aqui.",
+        "imagem": "rio-por-do-sol"
+      }
+    ]
+  },
+  {
+    "id": "boi-pintadinho",
+    "data": "2026-12-15",
+    "editoria": "Cultura",
+    "lugar": "Muqui · Sul do ES",
+    "titulo": "Em Muqui, quem manda no Carnaval é o boi",
+    "fontes": "Governo do ES",
+    "pergunta": "Qual é o melhor Carnaval do Sul do estado?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "muqui",
+      "boipintadinho",
+      "carnaval",
+      "folclore"
+    ],
+    "blocos": [
+      {
+        "fala": "Em Muqui, quem manda no Carnaval é um boi.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/1.mp4",
+          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+        }
+      },
+      {
+        "fala": "É o Boi Pintadinho, símbolo da festa e patrimônio cultural da cidade.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/2.mp4",
+          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+        }
+      },
+      {
+        "fala": "O boi dança no meio do povo, com bateria e bandeira.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/3.mp4",
+          "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
+        }
+      },
+      {
+        "fala": "Em 2025, a prefeitura esperava 10 mil pessoas por dia.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/4.mp4",
+          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "10 mil",
+          "rotulo": "pessoas por dia"
+        }
+      },
+      {
+        "fala": "E o próximo Carnaval já está chegando.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/5.mp4",
+          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+        }
+      },
+      {
+        "fala": "Qual é o melhor Carnaval do Sul do estado? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/boi-pintadinho/6.mp4",
+          "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hino-meu-pequeno-cachoeiro",
+    "data": "2026-12-16",
+    "editoria": "Memória",
+    "titulo": "O hino de Cachoeiro tocou no rádio",
+    "fontes": "A Gazeta e Letras",
+    "pergunta": "Você sabe cantar Meu Pequeno Cachoeiro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "hino",
+      "robertocarlos",
+      "raulsampaio"
+    ],
+    "blocos": [
+      {
+        "fala": "Quase todo hino de cidade parece marcha de desfile. O de Cachoeiro é uma canção que tocou no rádio.",
+        "imagem": "praca-jeronimo-monteiro"
+      },
+      {
+        "fala": "Meu Pequeno Cachoeiro foi composta por Raul Sampaio, nascido aqui, e lançada no começo dos anos sessenta.",
+        "imagem": "cidade-noite",
+        "dado": {
+          "tipo": "numero",
+          "valor": "Raul Sampaio",
+          "rotulo": "autor de Meu Pequeno Cachoeiro"
+        }
+      },
+      {
+        "fala": "Em 1969, outro cachoeirense gravou a música: Roberto Carlos.",
+        "imagem": "casa-roberto-carlos",
+        "dado": {
+          "tipo": "numero",
+          "valor": "1969",
+          "rotulo": "gravação de Roberto Carlos"
+        }
+      },
+      {
+        "fala": "Depois, a canção virou o hino oficial de Cachoeiro.",
+        "imagem": "praca-de-fatima"
+      },
+      {
+        "fala": "Raul Sampaio morreu em 2022, aos 93 anos. Roberto Carlos lamentou a perda do conterrâneo.",
+        "imagem": "teatro-rubem-braga"
+      },
+      {
+        "fala": "E você, sabe cantar Meu Pequeno Cachoeiro? Comenta aqui.",
+        "imagem": "cidade-noite"
+      }
+    ]
+  },
+  {
     "id": "rubem-braga-36-anos",
     "data": "2026-12-19",
     "editoria": "Memória",
@@ -282,1273 +2083,8 @@
     ]
   },
   {
-    "id": "trem-no-centro",
-    "editoria": "Memória",
-    "titulo": "Um trem passava no meio do centro de Cachoeiro",
-    "fontes": "Governo do ES e Folha Vitória",
-    "pergunta": "Você lembra do trem no centro?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "trem",
-      "ferrovia",
-      "memoria"
-    ],
-    "blocos": [
-      {
-        "fala": "Isso aqui é um trem passando no meio da rua, no centro de Cachoeiro. Parece montagem, mas era rotina.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/1.mp4",
-          "credito": "Vídeo: Rota Capixaba / YouTube"
-        }
-      },
-      {
-        "fala": "A estação ferroviária, no bairro Guandu, é de 1903.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/2.mp4",
-          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1903",
-          "rotulo": "ano da estação"
-        }
-      },
-      {
-        "fala": "De lá saía a ligação do Sul do estado com o Rio de Janeiro e com Vitória.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/3.mp4",
-          "credito": "Vídeo: Vitali e minha Paixão / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Cachoeiro",
-            "Rio de Janeiro",
-            "Vitória"
-          ]
-        }
-      },
-      {
-        "fala": "E o trem dividia o espaço com carro, loja e gente a pé.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/4.mp4",
-          "credito": "Vídeo: Rota Capixaba / YouTube"
-        }
-      },
-      {
-        "fala": "O trem foi embora, mas a estação ficou. Desde 2004, ela é o Museu Ferroviário Domingos Lage.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/5.mp4",
-          "credito": "Vídeo: Rota Capixaba / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2004",
-          "rotulo": "vira museu ferroviário"
-        }
-      },
-      {
-        "fala": "E você, lembra do trem no centro? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/trem-no-centro/6.mp4",
-          "credito": "Vídeo: Rota Capixaba / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "frade-e-a-freira",
-    "editoria": "Natureza",
-    "lugar": "Sul do Espírito Santo",
-    "titulo": "A lenda de amor do Frade e a Freira",
-    "fontes": "A Gazeta e Governo do ES",
-    "pergunta": "Você enxerga os dois na pedra?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "fradeeafreira",
-      "br101",
-      "montanhas"
-    ],
-    "blocos": [
-      {
-        "fala": "Quem passa pela BR-101 já viu: um frade e uma freira de pedra, um de frente para o outro.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/1.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        }
-      },
-      {
-        "fala": "A lenda conta que os dois vieram catequizar os indígenas e se apaixonaram. Como o amor era proibido, viraram pedra.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/2.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        }
-      },
-      {
-        "fala": "O conjunto tem 683 metros de altitude.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/3.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "683 m",
-          "rotulo": "de altitude"
-        }
-      },
-      {
-        "fala": "Em 1860, Dom Pedro Segundo passou por aqui e desenhou a pedra no diário. Chamou de soberbo monumento granítico.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/4.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1860",
-          "rotulo": "o desenho de D. Pedro II"
-        }
-      },
-      {
-        "fala": "Desde 2007, é monumento natural: uma área protegida.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/5.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2007",
-          "rotulo": "vira monumento natural"
-        }
-      },
-      {
-        "fala": "E você, enxerga os dois na pedra? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/frade-e-a-freira/6.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "cachoeiro-encolheu",
-    "editoria": "Cidade",
-    "titulo": "Cachoeiro encolheu",
-    "fontes": "IBGE e A Gazeta",
-    "pergunta": "E você: saiu de Cachoeiro ou ficou?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "censo",
-      "ibge"
-    ],
-    "blocos": [
-      {
-        "fala": "Cachoeiro encolheu. Foi a maior queda de população do Espírito Santo no último Censo, segundo A Gazeta.",
-        "imagem": "cidade-panorama"
-      },
-      {
-        "fala": "No Censo de 2010, eram 189.889 moradores.",
-        "imagem": "praca-de-fatima",
-        "dado": {
-          "tipo": "numero",
-          "valor": "189.889",
-          "rotulo": "moradores em 2010"
-        }
-      },
-      {
-        "fala": "No de 2022, 185.786. Cerca de quatro mil a menos.",
-        "imagem": "rio-por-do-sol",
-        "dado": {
-          "tipo": "comparacao",
-          "a": {
-            "valor": "189.889",
-            "rotulo": "2010"
-          },
-          "b": {
-            "valor": "185.786",
-            "rotulo": "2022"
-          }
-        }
-      },
-      {
-        "fala": "O Censo não diz para onde cada um foi. Mas quase toda família daqui tem alguém em Vitória, no Rio ou fora do país.",
-        "imagem": "cidade-noite"
-      },
-      {
-        "fala": "Não à toa, Cachoeiro tem até um título para quem foi embora: o Cachoeirense Ausente.",
-        "imagem": "pico-do-itabira"
-      },
-      {
-        "fala": "E você? Saiu de Cachoeiro ou ficou? Conta aqui.",
-        "imagem": "rio-por-do-sol"
-      }
-    ]
-  },
-  {
-    "id": "casa-de-roberto-carlos",
-    "editoria": "Cultura",
-    "titulo": "A casa onde Roberto Carlos passou a infância",
-    "fontes": "A Gazeta e Folha Vitória",
-    "pergunta": "Você já visitou a casa do Rei?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "robertocarlos",
-      "casaderobertocarlos",
-      "musica"
-    ],
-    "blocos": [
-      {
-        "fala": "Foi nesta casa que o Rei Roberto Carlos passou a infância. E dá para entrar de graça.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/1.mp4",
-          "credito": "Vídeo: SW Around The World / YouTube"
-        }
-      },
-      {
-        "fala": "Fica no bairro Recanto, em Cachoeiro. Segundo a placa, ele nasceu ali em 1941 e morou até 1957.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/2.mp4",
-          "credito": "Vídeo: SW Around The World / YouTube"
-        },
-        "dado": {
-          "tipo": "comparacao",
-          "a": {
-            "valor": "1941",
-            "rotulo": "nasce Roberto Carlos"
-          },
-          "b": {
-            "valor": "1957",
-            "rotulo": "deixa a casa"
-          }
-        }
-      },
-      {
-        "fala": "A casa mantém a arquitetura original, do tempo em que ele era criança.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/3.mp4",
-          "credito": "Vídeo: SW Around The World / YouTube"
-        }
-      },
-      {
-        "fala": "Só em 2019, foram cerca de 10 mil visitantes.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/4.mp4",
-          "credito": "Vídeo: contaifer / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "10 mil",
-          "rotulo": "visitantes em 2019"
-        }
-      },
-      {
-        "fala": "A última visita registrada do próprio Roberto foi em 2009.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/5.mp4",
-          "credito": "Vídeo: SW Around The World / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2009",
-          "rotulo": "última visita do Rei"
-        }
-      },
-      {
-        "fala": "E você, já visitou a casa do Rei? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/casa-de-roberto-carlos/6.mp4",
-          "credito": "Vídeo: SW Around The World / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "pedra-da-ema",
-    "editoria": "Natureza",
-    "titulo": "A ema gigante que só aparece com sol",
-    "fontes": "A Gazeta",
-    "pergunta": "Você já viu a ema na pedra?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "burarama",
-      "pedradaema",
-      "turismoes"
-    ],
-    "blocos": [
-      {
-        "fala": "Em Cachoeiro, uma ema gigante aparece na pedra em dia de sol. Horas depois, ela some.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/1.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        }
-      },
-      {
-        "fala": "É a Pedra da Ema, em Burarama, a uns 35 quilômetros do centro.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/2.mp4",
-          "credito": "Vídeo: ZURGMAN / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "35 km",
-          "rotulo": "do centro de Cachoeiro"
-        }
-      },
-      {
-        "fala": "A ema é uma sombra. O sol bate numa falha da rocha, e o desenho se forma entre meio-dia e três da tarde.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/3.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "12h às 15h",
-          "rotulo": "a hora da ema"
-        }
-      },
-      {
-        "fala": "De junho a setembro, ela fica mais comprida. Em dia nublado, nem adianta ir.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/4.mp4",
-          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
-        }
-      },
-      {
-        "fala": "A lenda fala de um fazendeiro que virou ema para recuperar um tesouro: um sino de ouro.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/5.mp4",
-          "credito": "Vídeo: Phantasma Drones / YouTube"
-        }
-      },
-      {
-        "fala": "E você, já viu a ema na pedra? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-ema/6.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "viacao-itapemirim",
-    "editoria": "Economia",
-    "titulo": "O caminhão que deu origem à Viação Itapemirim",
-    "fontes": "Diário do Transporte e Jovem Pan",
-    "pergunta": "Qual viagem de Itapemirim você não esquece?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "viacaoitapemirim",
-      "onibusantigos",
-      "camilocola"
-    ],
-    "blocos": [
-      {
-        "fala": "Uma das empresas de ônibus mais famosas do Brasil nasceu em Cachoeiro. E começou com um caminhão.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/1.mp4",
-          "credito": "Vídeo: Mapasos / YouTube"
-        }
-      },
-      {
-        "fala": "Camilo Cola voltou da Segunda Guerra e, em 1946, comprou um caminhão Ford.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/2.mp4",
-          "credito": "Vídeo: Mapasos / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1946",
-          "rotulo": "o primeiro caminhão"
-        }
-      },
-      {
-        "fala": "Em 4 de julho de 1953, ele fundou a Viação Itapemirim.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/3.mp4",
-          "credito": "Vídeo: Ônibus Antigos / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1953",
-          "rotulo": "nasce a Itapemirim"
-        }
-      },
-      {
-        "fala": "Nos anos 80, veio o Tribus, um ônibus de três eixos feito na fábrica da própria empresa.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/4.mp4",
-          "credito": "Vídeo: Ônibus Antigos / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "Tribus",
-          "rotulo": "três eixos, feito em casa"
-        }
-      },
-      {
-        "fala": "Camilo Cola morreu em 2021, aos 97 anos. No ano seguinte, a Justiça decretou a falência da empresa.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/5.mp4",
-          "credito": "Vídeo: Ônibus Antigos / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2022",
-          "rotulo": "ano da falência"
-        }
-      },
-      {
-        "fala": "Qual viagem de Itapemirim você não esquece? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/viacao-itapemirim/6.mp4",
-          "credito": "Vídeo: Ônibus Antigos / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "recorde-de-calor",
-    "editoria": "Clima",
-    "titulo": "O dia mais quente da história do ES foi aqui",
-    "fontes": "A Gazeta e Inmet",
-    "pergunta": "Qual foi o dia mais quente que você já passou aqui?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "calor",
-      "recorde"
-    ],
-    "blocos": [
-      {
-        "fala": "O dia mais quente já registrado no Espírito Santo foi em Cachoeiro.",
-        "imagem": "cidade-panorama"
-      },
-      {
-        "fala": "Foi em 9 de janeiro de 1969. Os termômetros oficiais marcaram 42,5 graus.",
-        "imagem": "rio-por-do-sol",
-        "dado": {
-          "tipo": "numero",
-          "valor": "42,5 °C",
-          "rotulo": "9 de janeiro de 1969"
-        }
-      },
-      {
-        "fala": "É o maior calor documentado na história do estado, segundo levantamento d'A Gazeta com dados do Inmet.",
-        "imagem": "praca-jeronimo-monteiro"
-      },
-      {
-        "fala": "E aqueles 59 graus de termômetro de rua? O Inmet explica que termômetro de rua não é medição oficial.",
-        "imagem": "praca-de-fatima",
-        "dado": {
-          "tipo": "troca",
-          "de": "59 °C no termômetro de rua",
-          "para": "42,5 °C oficial"
-        }
-      },
-      {
-        "fala": "Ou seja: o calor de Cachoeiro é real, mas o recorde de verdade é 42,5.",
-        "imagem": "cidade-noite"
-      },
-      {
-        "fala": "Qual foi o dia mais quente que você já passou aqui? Comenta.",
-        "imagem": "cidade-panorama"
-      }
-    ]
-  },
-  {
-    "id": "gruta-do-limoeiro",
-    "editoria": "Ciência",
-    "lugar": "Castelo · Sul do ES",
-    "titulo": "Um tigre-dentes-de-sabre viveu em Castelo",
-    "fontes": "A Gazeta e Tribuna Online",
-    "pergunta": "Você já entrou na Gruta do Limoeiro?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "castelo",
-      "casteloes",
-      "grutadolimoeiro",
-      "fosseis"
-    ],
-    "blocos": [
-      {
-        "fala": "Já teve tigre-dentes-de-sabre no Sul do Espírito Santo. E a prova estava dentro de uma gruta.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/1.mp4",
-          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
-        }
-      },
-      {
-        "fala": "É a Gruta do Limoeiro, em Castelo. O fóssil tem cerca de 34 mil e 700 anos e foi o primeiro do bicho no estado.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/2.mp4",
-          "credito": "Vídeo: Vagner Caliman / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "34.700 anos",
-          "rotulo": "idade do fóssil"
-        }
-      },
-      {
-        "fala": "Lá também acharam preguiça-gigante e toxodonte, um animal que chegava a mais de duas toneladas.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/3.mp4",
-          "credito": "Vídeo: Vagner Caliman / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Tigre-dentes-de-sabre",
-            "Preguiça-gigante",
-            "Toxodonte"
-          ]
-        }
-      },
-      {
-        "fala": "E teve gente: a gruta guarda sepultamentos de mais de 4.500 anos antes de Cristo.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/4.mp4",
-          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "4.500 a.C.",
-          "rotulo": "sepultamentos humanos"
-        }
-      },
-      {
-        "fala": "É o principal sítio arqueológico do estado, tombado em 1984.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/5.mp4",
-          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1984",
-          "rotulo": "ano do tombamento"
-        }
-      },
-      {
-        "fala": "E você, já entrou na Gruta do Limoeiro? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/gruta-do-limoeiro/6.mp4",
-          "credito": "Vídeo: Vagner Caliman / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "luz-del-fuego",
-    "editoria": "Memória",
-    "titulo": "A cachoeirense que dançava com cobras",
-    "fontes": "Governo do ES",
-    "pergunta": "Você já conhecia a Luz del Fuego?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "luzdelfuego",
-      "mulheresnahistoria",
-      "memoria"
-    ],
-    "blocos": [
-      {
-        "fala": "Ela dançava com cobras, escandalizou o Brasil inteiro e nasceu em Cachoeiro.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/1.mp4",
-          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
-        }
-      },
-      {
-        "fala": "Dora Vivacqua nasceu aqui em 21 de fevereiro de 1917. Ficou famosa com outro nome: Luz del Fuego.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/2.mp4",
-          "credito": "Vídeo: Leandro Furlan Foto Filmes / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1917",
-          "rotulo": "nasce Dora Vivacqua"
-        }
-      },
-      {
-        "fala": "Nos anos 50, ela fundou o primeiro clube naturista do Brasil.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/3.mp4",
-          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "O primeiro",
-          "rotulo": "clube naturista do Brasil"
-        }
-      },
-      {
-        "fala": "O clube ficava na Ilha do Sol, no Rio de Janeiro. Era lá que ela morava.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/4.mp4",
-          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
-        }
-      },
-      {
-        "fala": "Luz del Fuego foi assassinada em julho de 1967. Tinha 50 anos.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/5.mp4",
-          "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1967",
-          "rotulo": "o fim da história"
-        }
-      },
-      {
-        "fala": "E você, já conhecia a Luz del Fuego? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/luz-del-fuego/6.mp4",
-          "credito": "Vídeo: Pedro Henrique PHS / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "falesias-de-marataizes",
-    "editoria": "Natureza",
-    "lugar": "Marataízes · Sul do ES",
-    "titulo": "Os paredões vermelhos de Marataízes",
-    "fontes": "Governo do ES e Tribuna Online",
-    "pergunta": "Você já viu as falésias de perto?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "marataizes",
-      "falesias",
-      "praia",
-      "veraoes"
-    ],
-    "blocos": [
-      {
-        "fala": "Parece o litoral do Nordeste, mas é Marataízes, aqui no Sul do Espírito Santo.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/1.mp4",
-          "credito": "Vídeo: Drone Apex / YouTube"
-        }
-      },
-      {
-        "fala": "São cerca de 6 quilômetros de falésias na beira do mar.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/2.mp4",
-          "credito": "Vídeo: Drone Apex / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "6 km",
-          "rotulo": "de falésias"
-        }
-      },
-      {
-        "fala": "Segundo o governo do estado, os paredões chegam a 40 metros de altura.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/3.mp4",
-          "credito": "Vídeo: Vanderlei Drones / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "40 m",
-          "rotulo": "de altura"
-        }
-      },
-      {
-        "fala": "E elas estão vivas: o mar ainda bate na base, e pedaços podem desabar.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/4.mp4",
-          "credito": "Vídeo: Vanderlei Drones / YouTube"
-        }
-      },
-      {
-        "fala": "Por isso, nada de ficar embaixo do paredão. Desde 2008, o lugar é monumento natural.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/5.mp4",
-          "credito": "Vídeo: Drone Apex / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2008",
-          "rotulo": "vira monumento natural"
-        }
-      },
-      {
-        "fala": "E você, já viu as falésias de perto? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/falesias-de-marataizes/6.mp4",
-          "credito": "Vídeo: Vanderlei Drones / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sergio-sampaio",
-    "editoria": "Cultura",
-    "titulo": "O bloco na rua é de Cachoeiro",
-    "fontes": "A Gazeta, Rolling Stone e Wikipedia",
-    "pergunta": "Qual música do Sérgio Sampaio você conhece?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "sergiosampaio",
-      "musica",
-      "mpb"
-    ],
-    "blocos": [
-      {
-        "fala": "Eu quero é botar meu bloco na rua. Essa frase que todo carnaval repete foi escrita por um cachoeirense.",
-        "imagem": "praca-jeronimo-monteiro"
-      },
-      {
-        "fala": "Sérgio Sampaio nasceu em Cachoeiro de Itapemirim em 13 de abril de 1947.",
-        "imagem": "cidade-panorama",
-        "dado": {
-          "tipo": "numero",
-          "valor": "1947",
-          "rotulo": "nasce Sérgio Sampaio"
-        }
-      },
-      {
-        "fala": "Em 1972, ele apresentou a música no Festival Internacional da Canção, no Rio. Não ganhou, mas virou um dos sucessos do ano.",
-        "imagem": "teatro-rubem-braga",
-        "dado": {
-          "tipo": "numero",
-          "valor": "1972",
-          "rotulo": "Festival Internacional da Canção"
-        }
-      },
-      {
-        "fala": "O primeiro disco dele saiu em 1973, produzido por Raul Seixas.",
-        "imagem": "cidade-noite"
-      },
-      {
-        "fala": "Sérgio morreu em 1994, no Rio. A obra dele segue sendo regravada até hoje.",
-        "imagem": "rio-por-do-sol"
-      },
-      {
-        "fala": "Qual música do Sérgio Sampaio você conhece? Comenta aqui.",
-        "imagem": "praca-jeronimo-monteiro"
-      }
-    ]
-  },
-  {
-    "id": "fabrica-de-pios",
-    "editoria": "Cultura",
-    "titulo": "Tom Jobim gravou com um som feito em Cachoeiro",
-    "fontes": "Tribuna Online e Folha Vitória",
-    "pergunta": "Você já soprou um pio da Maurílio Coelho?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "fabricadepios",
-      "tomjobim",
-      "passaros"
-    ],
-    "blocos": [
-      {
-        "fala": "Tom Jobim pôs num disco um som feito em Cachoeiro. É um apito que imita passarinho.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/1.mp4",
-          "credito": "Vídeo: Pio Coelho / YouTube"
-        }
-      },
-      {
-        "fala": "Ele se chama pio e sai da Fábrica Maurílio Coelho, na Ilha da Luz, inaugurada em 1903.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/2.mp4",
-          "credito": "Vídeo: Revista Gente! / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1903",
-          "rotulo": "abre a fábrica"
-        }
-      },
-      {
-        "fala": "No começo, o pio era coisa de caçador, para atrair a ave. Hoje, serve para observar pássaros e fazer música.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/3.mp4",
-          "credito": "Vídeo: Nossa História_ES / YouTube"
-        },
-        "dado": {
-          "tipo": "troca",
-          "de": "Caça",
-          "para": "Música"
-        }
-      },
-      {
-        "fala": "Tom Jobim usou os pios em O Boto, do disco Urubu, de 1976.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/4.mp4",
-          "credito": "Vídeo: Pio Coelho / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1976",
-          "rotulo": "O Boto, de Tom Jobim"
-        }
-      },
-      {
-        "fala": "São 34 tipos de pio. E a fábrica é a única do gênero na América Latina.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/5.mp4",
-          "credito": "Vídeo: Nossa História_ES / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "34",
-          "rotulo": "tipos de pio"
-        }
-      },
-      {
-        "fala": "E você, já soprou um pio da Maurílio Coelho? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/fabrica-de-pios/6.mp4",
-          "credito": "Vídeo: Revista Gente! / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "cachoeira-da-fumaca",
-    "editoria": "Natureza",
-    "lugar": "Alegre · Sul do ES",
-    "titulo": "Uma cachoeira da altura de um prédio de 40 andares",
-    "fontes": "Governo do ES",
-    "pergunta": "Qual é a cachoeira mais bonita do Sul do estado?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "alegre",
-      "alegrees",
-      "cachoeiradafumaca",
-      "trilhas"
-    ],
-    "blocos": [
-      {
-        "fala": "Essa queda d'água é mais alta que um prédio de 40 andares. E fica no Sul do Espírito Santo.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/1.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        }
-      },
-      {
-        "fala": "É a Cachoeira da Fumaça, em Alegre.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/2.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        }
-      },
-      {
-        "fala": "São 144 metros de queda.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/3.mp4",
-          "credito": "Vídeo: WN Films / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "144 m",
-          "rotulo": "de queda"
-        }
-      },
-      {
-        "fala": "Olha a névoa que sobe quando a água bate nas pedras. Parece fumaça mesmo.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/4.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        }
-      },
-      {
-        "fala": "A área virou reserva em 1984 e parque estadual em 1990.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/5.mp4",
-          "credito": "Vídeo: Takesdrone / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1990",
-          "rotulo": "vira parque estadual"
-        }
-      },
-      {
-        "fala": "Qual é a cachoeira mais bonita do Sul do estado? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/cachoeira-da-fumaca/6.mp4",
-          "credito": "Vídeo: WN Films / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "primeiro-jogo-noturno",
-    "editoria": "Esporte",
-    "titulo": "O 1º jogo à noite do Espírito Santo foi em Cachoeiro",
-    "fontes": "A Gazeta",
-    "pergunta": "Você é Estrela ou Cachoeiro Futebol Clube?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "estreladonorte",
-      "futebolcapixaba",
-      "sumare"
-    ],
-    "blocos": [
-      {
-        "fala": "O primeiro jogo de futebol à noite no Espírito Santo não foi em Vitória. Foi em Cachoeiro.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/1.mp4",
-          "credito": "Vídeo: Canal Estádios / YouTube"
-        }
-      },
-      {
-        "fala": "Era 8 de agosto de 1931. O Estrela do Norte recebeu o Commercial, de Muqui, no chamado Campo da Luz.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/2.mp4",
-          "credito": "Vídeo: Canal Estádios / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "8/8/1931",
-          "rotulo": "no Campo da Luz"
-        }
-      },
-      {
-        "fala": "O Estrela ganhou por 2 a 1.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/3.mp4",
-          "credito": "Vídeo: CapixabaSporTV / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2 x 1",
-          "rotulo": "Estrela x Commercial de Muqui"
-        }
-      },
-      {
-        "fala": "E o jornal Diário da Manhã provocou: Cachoeiro mais uma vez mete Vitória no chinelo.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/4.mp4",
-          "credito": "Vídeo: Canal Estádios / YouTube"
-        }
-      },
-      {
-        "fala": "O Estrela existe desde 1916 e joga no Estádio do Sumaré.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/5.mp4",
-          "credito": "Vídeo: CapixabaSporTV / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1916",
-          "rotulo": "nasce o Estrela do Norte"
-        }
-      },
-      {
-        "fala": "E você, é Estrela ou Cachoeiro Futebol Clube? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/primeiro-jogo-noturno/6.mp4",
-          "credito": "Vídeo: CapixabaSporTV / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "pico-do-itabira",
-    "editoria": "Memória",
-    "titulo": "O Pico do Itabira é protegido por lei",
-    "fontes": "Lei 5.774/2005 e Ministério do Meio Ambiente",
-    "pergunta": "Você já subiu até o pé do Itabira?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "picodoitabira",
-      "itabira",
-      "natureza"
-    ],
-    "blocos": [
-      {
-        "fala": "Esse paredão de pedra dá nome a este jornal. E é protegido por lei.",
-        "imagem": "pico-do-itabira"
-      },
-      {
-        "fala": "O Pico do Itabira fica a cerca de seis quilômetros do Centro de Cachoeiro.",
-        "imagem": "cidade-panorama",
-        "dado": {
-          "tipo": "numero",
-          "valor": "6 km",
-          "rotulo": "do Centro de Cachoeiro"
-        }
-      },
-      {
-        "fala": "Em 2005, uma lei municipal transformou a área em Monumento Natural do Itabira.",
-        "imagem": "pico-do-itabira",
-        "dado": {
-          "tipo": "numero",
-          "valor": "2005",
-          "rotulo": "Monumento Natural do Itabira"
-        }
-      },
-      {
-        "fala": "Monumento natural é uma categoria de unidade de conservação, criada para proteger paisagens raras.",
-        "imagem": "distrito-gruta"
-      },
-      {
-        "fala": "Desde 2014, o Itabira está no Cadastro Nacional de Unidades de Conservação.",
-        "imagem": "pico-do-itabira"
-      },
-      {
-        "fala": "Você já foi até o pé do Itabira? Conta aqui.",
-        "imagem": "cidade-panorama"
-      }
-    ]
-  },
-  {
-    "id": "pedra-da-penha",
-    "editoria": "Natureza",
-    "titulo": "O ponto mais alto de Cachoeiro não é o Itabira",
-    "fontes": "A Gazeta",
-    "pergunta": "Você encara a trilha da Pedra da Penha?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "pedradapenha",
-      "trilhas",
-      "saovicente"
-    ],
-    "blocos": [
-      {
-        "fala": "O ponto mais alto de Cachoeiro não é o Pico do Itabira.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/1.mp4",
-          "credito": "Vídeo: Phantasma Drone / YouTube"
-        }
-      },
-      {
-        "fala": "É a Pedra da Penha, em São Vicente, com mais de mil metros de altitude.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/2.mp4",
-          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "+ de 1.000 m",
-          "rotulo": "de altitude"
-        }
-      },
-      {
-        "fala": "A trilha tem 2 quilômetros e leva cerca de uma hora e vinte.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/3.mp4",
-          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2 km",
-          "rotulo": "de trilha, 1h20 de subida"
-        }
-      },
-      {
-        "fala": "Lá de cima, dá para ver a divisa com o Rio, parte do litoral e a região da Pedra Azul.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/4.mp4",
-          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Divisa com o Rio",
-            "Litoral",
-            "Região da Pedra Azul"
-          ]
-        }
-      },
-      {
-        "fala": "No alto, tem um altar de Nossa Senhora da Penha, feito por volta de 1930.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/5.mp4",
-          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1930",
-          "rotulo": "época do altar"
-        }
-      },
-      {
-        "fala": "E você, encara a trilha da Pedra da Penha? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/pedra-da-penha/6.mp4",
-          "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "marmore-em-brasilia",
-    "editoria": "Economia",
-    "titulo": "Tem pedra de Cachoeiro nas obras de Brasília",
-    "fontes": "Folha Vitória",
-    "pergunta": "Alguém da sua família trabalha com pedra?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "marmore",
-      "rochasornamentais",
-      "brasilia"
-    ],
-    "blocos": [
-      {
-        "fala": "Tem um pedaço de Cachoeiro em Brasília. E saiu de uma pedreira como esta.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/1.mp4",
-          "credito": "Vídeo: York Sh / YouTube"
-        }
-      },
-      {
-        "fala": "A primeira marmoraria daqui é de 1930. O primeiro bloco de mármore foi tirado em 1957.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/2.mp4",
-          "credito": "Vídeo: Agro Engenharia Social / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1957",
-          "rotulo": "o primeiro bloco"
-        }
-      },
-      {
-        "fala": "E a pedra de Cachoeiro foi parar em obras da capital do país.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/3.mp4",
-          "credito": "Vídeo: York Sh / YouTube"
-        }
-      },
-      {
-        "fala": "Hoje, a cidade abastece 80% do mercado brasileiro de mármore.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/4.mp4",
-          "credito": "Vídeo: Studio Magia / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "80%",
-          "rotulo": "do mercado brasileiro"
-        }
-      },
-      {
-        "fala": "Em 2012, o mármore daqui ganhou a Indicação Geográfica, um selo que reconhece a origem.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/5.mp4",
-          "credito": "Vídeo: Agro Engenharia Social / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2012",
-          "rotulo": "ganha o selo de origem"
-        }
-      },
-      {
-        "fala": "Alguém da sua família trabalha com pedra? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/marmore-em-brasilia/6.mp4",
-          "credito": "Vídeo: Studio Magia / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "roberto-carlos-sao-pedro",
-    "editoria": "Memória",
-    "titulo": "O dia de São Pedro que mudou a vida de Roberto Carlos",
-    "fontes": "A Gazeta e Paulo Cesar de Araújo",
-    "pergunta": "Qual é a sua música favorita do Roberto?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "robertocarlos",
-      "saopedro",
-      "memoria"
-    ],
-    "blocos": [
-      {
-        "fala": "Num dia de festa em Cachoeiro, um menino de seis anos sofreu o acidente que mudaria a vida dele.",
-        "imagem": "cidade-panorama"
-      },
-      {
-        "fala": "Era 29 de junho de 1947, dia de São Pedro, o padroeiro da cidade.",
-        "imagem": "praca-de-fatima",
-        "dado": {
-          "tipo": "numero",
-          "valor": "29/6/1947",
-          "rotulo": "dia de São Pedro"
-        }
-      },
-      {
-        "fala": "O menino era Roberto Carlos. Ele foi atingido por um trem e perdeu parte da perna direita.",
-        "imagem": "casa-roberto-carlos"
-      },
-      {
-        "fala": "Segundo o biógrafo Paulo Cesar de Araújo, o acidente nem apareceu no jornal que cobriu a festa no dia seguinte.",
-        "imagem": "cidade-noite"
-      },
-      {
-        "fala": "Anos depois, aquele menino virou o Rei. E a casa onde ele cresceu hoje é a Casa de Cultura Roberto Carlos.",
-        "imagem": "casa-roberto-carlos"
-      },
-      {
-        "fala": "Qual é a sua música favorita do Roberto? Comenta aqui.",
-        "imagem": "rio-por-do-sol"
-      }
-    ]
-  },
-  {
     "id": "folia-de-reis-de-muqui",
+    "data": "2026-12-24",
     "editoria": "Cultura",
     "lugar": "Muqui · Sul do ES",
     "titulo": "O encontro de Folia de Reis mais antigo do país é aqui do lado",
@@ -1615,516 +2151,6 @@
         "imagem": {
           "clipe": "clipes/folia-de-reis-de-muqui/6.mp4",
           "credito": "Vídeo: vandim vandimsilva / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "tapetes-de-castelo",
-    "editoria": "Cultura",
-    "lugar": "Castelo · Sul do ES",
-    "titulo": "A freira que inventou os tapetes de Castelo",
-    "fontes": "A Gazeta e Folha Vitória",
-    "pergunta": "Você já ajudou a fazer um tapete?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "castelo",
-      "casteloes",
-      "corpuschristi",
-      "fe"
-    ],
-    "blocos": [
-      {
-        "fala": "Todo ano, as ruas de Castelo viram tapete. E tudo começou com uma freira.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/1.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        }
-      },
-      {
-        "fala": "Irmã Vicência veio do Recife em 1953.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/2.mp4",
-          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1953",
-          "rotulo": "ela chega do Recife"
-        }
-      },
-      {
-        "fala": "Dez anos depois, ela fez o primeiro tapete de Corpus Christi da cidade, com folhas e flores.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/3.mp4",
-          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1963",
-          "rotulo": "o primeiro tapete"
-        }
-      },
-      {
-        "fala": "Hoje, são cerca de 3 mil voluntários.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/4.mp4",
-          "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "3 mil",
-          "rotulo": "voluntários"
-        }
-      },
-      {
-        "fala": "E um quilômetro e meio de tapetes, para a procissão passar.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/5.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1,5 km",
-          "rotulo": "de tapetes"
-        }
-      },
-      {
-        "fala": "E você, já ajudou a fazer um tapete? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/tapetes-de-castelo/6.mp4",
-          "credito": "Vídeo: Rubinho nas alturas / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "hino-meu-pequeno-cachoeiro",
-    "editoria": "Memória",
-    "titulo": "O hino de Cachoeiro tocou no rádio",
-    "fontes": "A Gazeta e Letras",
-    "pergunta": "Você sabe cantar Meu Pequeno Cachoeiro?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "hino",
-      "robertocarlos",
-      "raulsampaio"
-    ],
-    "blocos": [
-      {
-        "fala": "Quase todo hino de cidade parece marcha de desfile. O de Cachoeiro é uma canção que tocou no rádio.",
-        "imagem": "praca-jeronimo-monteiro"
-      },
-      {
-        "fala": "Meu Pequeno Cachoeiro foi composta por Raul Sampaio, nascido aqui, e lançada no começo dos anos sessenta.",
-        "imagem": "cidade-noite",
-        "dado": {
-          "tipo": "numero",
-          "valor": "Raul Sampaio",
-          "rotulo": "autor de Meu Pequeno Cachoeiro"
-        }
-      },
-      {
-        "fala": "Em 1969, outro cachoeirense gravou a música: Roberto Carlos.",
-        "imagem": "casa-roberto-carlos",
-        "dado": {
-          "tipo": "numero",
-          "valor": "1969",
-          "rotulo": "gravação de Roberto Carlos"
-        }
-      },
-      {
-        "fala": "Depois, a canção virou o hino oficial de Cachoeiro.",
-        "imagem": "praca-de-fatima"
-      },
-      {
-        "fala": "Raul Sampaio morreu em 2022, aos 93 anos. Roberto Carlos lamentou a perda do conterrâneo.",
-        "imagem": "teatro-rubem-braga"
-      },
-      {
-        "fala": "E você, sabe cantar Meu Pequeno Cachoeiro? Comenta aqui.",
-        "imagem": "cidade-noite"
-      }
-    ]
-  },
-  {
-    "id": "sitio-historico-de-muqui",
-    "editoria": "Memória",
-    "lugar": "Muqui · Sul do ES",
-    "titulo": "A cidade com 186 imóveis tombados no Sul do estado",
-    "fontes": "Governo do ES",
-    "pergunta": "Qual canto de Muqui você mais gosta?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "muqui",
-      "muquies",
-      "patrimoniohistorico",
-      "casarao"
-    ],
-    "blocos": [
-      {
-        "fala": "Uma cidade pequena aqui do lado tem o maior sítio histórico do Espírito Santo.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/1.mp4",
-          "credito": "Vídeo: DRONE MIMOSO / YouTube"
-        }
-      },
-      {
-        "fala": "É Muqui. Lá, 186 imóveis são tombados, segundo o governo do estado.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/2.mp4",
-          "credito": "Vídeo: DRONE MIMOSO / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "186",
-          "rotulo": "imóveis tombados"
-        }
-      },
-      {
-        "fala": "São casarões do tempo em que o café fazia a riqueza da região.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/3.mp4",
-          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
-        }
-      },
-      {
-        "fala": "Imóvel tombado é protegido: o dono não pode derrubar nem mudar a cara da casa sem autorização.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/4.mp4",
-          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
-        }
-      },
-      {
-        "fala": "Por isso, um passeio pelo centro parece uma volta no tempo.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/5.mp4",
-          "credito": "Vídeo: DRONE MIMOSO / YouTube"
-        }
-      },
-      {
-        "fala": "Qual canto de Muqui você mais gosta? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/sitio-historico-de-muqui/6.mp4",
-          "credito": "Vídeo: DRONE MIMOSO / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "monte-agha",
-    "editoria": "Natureza",
-    "lugar": "Piúma · Sul do ES",
-    "titulo": "Tem uma pirâmide de pedra no litoral sul",
-    "fontes": "A Gazeta",
-    "pergunta": "Você já subiu o Monte Aghá?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "piuma",
-      "monteagha",
-      "itapemirim",
-      "veraoes"
-    ],
-    "blocos": [
-      {
-        "fala": "Parece uma pirâmide na beira da praia. Mas é pedra, e fica no litoral sul do Espírito Santo.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/1.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        }
-      },
-      {
-        "fala": "É o Monte Aghá, entre Piúma e Itapemirim.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/2.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Piúma",
-            "Itapemirim"
-          ]
-        }
-      },
-      {
-        "fala": "Ele tem cerca de 300 metros de altura.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/3.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "300 m",
-          "rotulo": "de altura, mais ou menos"
-        }
-      },
-      {
-        "fala": "Contam que o nome quer dizer lugar de ver Deus.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/4.mp4",
-          "credito": "Vídeo: Jorge Calazans / YouTube"
-        }
-      },
-      {
-        "fala": "A subida leva cerca de uma hora. Lá em cima, é montanha de um lado e mar do outro.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/5.mp4",
-          "credito": "Vídeo: Jorge Calazans / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1 hora",
-          "rotulo": "de subida"
-        }
-      },
-      {
-        "fala": "E você, já subiu o Monte Aghá? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/monte-agha/6.mp4",
-          "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "sao-pedro-do-itabapoana",
-    "editoria": "Memória",
-    "lugar": "Mimoso do Sul · Sul do ES",
-    "titulo": "A vila que já mandou em Mimoso do Sul",
-    "fontes": "Tribuna Online e IBGE",
-    "pergunta": "Você já foi ao festival de São Pedro?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "mimosodosul",
-      "saopedrodoitabapoana",
-      "sanfona",
-      "viola"
-    ],
-    "blocos": [
-      {
-        "fala": "Esta vila pequena já foi a sede de um município inteiro.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/1.mp4",
-          "credito": "Vídeo: Tchannel / YouTube"
-        }
-      },
-      {
-        "fala": "É São Pedro do Itabapoana, que hoje faz parte de Mimoso do Sul. Ela foi a sede até 1930.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/2.mp4",
-          "credito": "Vídeo: Tchannel / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1930",
-          "rotulo": "deixa de ser sede"
-        }
-      },
-      {
-        "fala": "As ruas são de pedra, e os casarões são do século 19.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/3.mp4",
-          "credito": "Vídeo: Tchannel / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "Século 19",
-          "rotulo": "casarões e ruas de pedra"
-        }
-      },
-      {
-        "fala": "E virou a capital estadual da sanfona e da viola.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/4.mp4",
-          "credito": "Vídeo: Kenio Rezende / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Sanfona",
-            "Viola"
-          ]
-        }
-      },
-      {
-        "fala": "O festival que enche as ruas de pedra já chegou à edição de número 26.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/5.mp4",
-          "credito": "Vídeo: Kenio Rezende / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "26ª",
-          "rotulo": "edição do festival"
-        }
-      },
-      {
-        "fala": "E você, já foi ao festival de São Pedro? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/sao-pedro-do-itabapoana/6.mp4",
-          "credito": "Vídeo: Tchannel / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "mestra-do-caxambu",
-    "editoria": "Cultura",
-    "titulo": "Parteira, coveira e mestra do Caxambu",
-    "fontes": "Governo do ES",
-    "pergunta": "Você já viu uma roda de Caxambu?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "quilombo",
-      "caxambu",
-      "jongo",
-      "pacotuba"
-    ],
-    "blocos": [
-      {
-        "fala": "Ela já trouxe gente ao mundo, já enterrou gente e há mais de 60 anos comanda o tambor.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/1.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        }
-      },
-      {
-        "fala": "É Maria Laurinda Adão, parteira, coveira e mestra do Caxambu Santa Cruz.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/2.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "Parteira",
-            "Coveira",
-            "Mestra do Caxambu"
-          ]
-        }
-      },
-      {
-        "fala": "Ela é do Quilombo Monte Alegre, em Pacotuba, no interior de Cachoeiro.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/3.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        }
-      },
-      {
-        "fala": "O Caxambu é dança de roda com tambor, parente do jongo, que o Iphan registrou em 2005.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/4.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "2005",
-          "rotulo": "registro do jongo"
-        }
-      },
-      {
-        "fala": "Em 2010, Maria Laurinda virou Patrimônio Vivo de Cachoeiro. A grande festa é em 13 de maio.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/5.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "13 de maio",
-          "rotulo": "dia da festa"
-        }
-      },
-      {
-        "fala": "E você, já viu uma roda de Caxambu? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/mestra-do-caxambu/6.mp4",
-          "credito": "Vídeo: Fabio L / YouTube"
-        }
-      }
-    ]
-  },
-  {
-    "id": "boi-pintadinho",
-    "editoria": "Cultura",
-    "lugar": "Muqui · Sul do ES",
-    "titulo": "Em Muqui, quem manda no Carnaval é o boi",
-    "fontes": "Governo do ES",
-    "pergunta": "Qual é o melhor Carnaval do Sul do estado?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "muqui",
-      "boipintadinho",
-      "carnaval",
-      "folclore"
-    ],
-    "blocos": [
-      {
-        "fala": "Em Muqui, quem manda no Carnaval é um boi.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/1.mp4",
-          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
-        }
-      },
-      {
-        "fala": "É o Boi Pintadinho, símbolo da festa e patrimônio cultural da cidade.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/2.mp4",
-          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
-        }
-      },
-      {
-        "fala": "O boi dança no meio do povo, com bateria e bandeira.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/3.mp4",
-          "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
-        }
-      },
-      {
-        "fala": "Em 2025, a prefeitura esperava 10 mil pessoas por dia.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/4.mp4",
-          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "10 mil",
-          "rotulo": "pessoas por dia"
-        }
-      },
-      {
-        "fala": "E o próximo Carnaval já está chegando.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/5.mp4",
-          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
-        }
-      },
-      {
-        "fala": "Qual é o melhor Carnaval do Sul do estado? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/boi-pintadinho/6.mp4",
-          "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
         }
       }
     ]

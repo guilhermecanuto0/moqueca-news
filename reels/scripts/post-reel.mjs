@@ -9,6 +9,7 @@ import { GoogleGenAI } from "@google/genai";
 import { makeReel, getArticle } from "./make-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { MARCAS, marcaDosArgs, semOpcoes, garantirHashtags } from "./marcas.mjs";
+import { MODELOS } from "./modelos.mjs";
 
 const API = "https://api.woopsocial.com/v1";
 
@@ -43,7 +44,7 @@ async function caption(a, marca) {
   const fallback = marca.legendaReserva(a);
   if (!process.env.GEMINI_API_KEY) return fallback;
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
-  for (const model of (process.env.GEMINI_MODELS || "gemini-2.5-flash-lite,gemini-2.5-flash").split(",")) {
+  for (const model of MODELOS) {
     try {
       const r = await ai.models.generateContent({
         model: model.trim(),
@@ -115,7 +116,7 @@ export async function publicar({ marca, video, legenda, quando = null }) {
  * Gera e posta o reel de uma notícia.
  * formato "cartao" (padrão): composição sem narração. formato "narrado": voz + legenda palavra por palavra (só Correio).
  */
-export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca, formato = "cartao" } = {}) {
+export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca, formato = "cartao", quando = null } = {}) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
   if (status) await setReelStatus(idOrSlug, "gerando", {}, marca);
   let made;
@@ -131,7 +132,7 @@ export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca
     }
   } else made = await makeReel(idOrSlug, { marca });
   const article = made.article;
-  const postId = await publicar({ marca, video: made.out, legenda: garantirHashtags(await caption(article, marca), marca) });
+  const postId = await publicar({ marca, video: made.out, legenda: garantirHashtags(await caption(article, marca), marca), quando });
   await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
   return postId;
 }

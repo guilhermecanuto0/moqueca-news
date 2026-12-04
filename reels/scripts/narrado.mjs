@@ -15,6 +15,7 @@ import { MARCAS, garantirHashtags } from "./marcas.mjs";
 import { narrar } from "./voz.mjs";
 import { roteiroNarrado } from "./roteiro-narrado.mjs";
 import { buildNarrada } from "./composicao-narrada.mjs";
+import { dia } from "./agenda.mjs";
 
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const marca = MARCAS.correio;
@@ -35,9 +36,9 @@ export async function pautasPostadas() {
   return JSON.parse(await data.text());
 }
 
-export async function marcarPautaPostada(id, postId, quando = new Date()) {
+export async function marcarPautaPostada(id, postId, quando = new Date(), vaga = null) {
   const atual = await pautasPostadas();
-  atual[id] = { postado_em: quando.toISOString(), post: postId };
+  atual[id] = { postado_em: quando.toISOString(), post: postId, ...(vaga && { vaga }) };
   await salvarPostadas(atual);
 }
 
@@ -52,13 +53,11 @@ async function salvarPostadas(atual) {
   if (error) console.warn("  (não salvou o estado das pautas:", error.message + ")");
 }
 
-/** Dia em Brasília, AAAA-MM-DD */
-const dia = (d) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
-const hoje = () => dia(new Date());
+const hoje = () => dia();
 
 /**
- * Devolve à fila as pautas que o Instagram recusou (últimos 7 dias) e diz se já há curiosidade
- * no ar ou agendada para hoje. situacao: função que recebe o id do post e devolve o deliveryStatus.
+ * Devolve à fila as pautas que o Instagram recusou (últimos 7 dias) e devolve as vagas de
+ * hoje ("12:15", "19:00") que já têm curiosidade no ar ou agendada. situacao: função que recebe o id do post e devolve o deliveryStatus.
  */
 export async function conferirPautas(situacao, { gravar = true } = {}) {
   const feitas = await pautasPostadas();
@@ -71,17 +70,40 @@ export async function conferirPautas(situacao, { gravar = true } = {}) {
     mudou = true;
   }
   if (mudou && gravar) await salvarPostadas(feitas);
-  return { feitaHoje: Object.values(feitas).some((p) => dia(new Date(p.postado_em)) === hoje()) };
+  return { vagasFeitas: Object.values(feitas).filter((p) => p.vaga && dia(new Date(p.postado_em)) === hoje()).map((p) => p.vaga) };
 }
 
 /**
  * Próxima pauta: a marcada para hoje ("data") tem prioridade; as com data futura esperam o dia;
  * as sem data saem na ordem do arquivo. Pauta com data que já passou e não saiu, sai na primeira vaga.
  */
-export async function proximaPauta() {
+export async function proximaPauta(fora = []) {
   const [lista, feitas] = await Promise.all([pautas(), pautasPostadas()]);
-  const livres = lista.filter((p) => !feitas[p.id]);
+  const livres = lista.filter((p) => !feitas[p.id] && !fora.includes(p.id));
   return livres.find((p) => p.data === hoje()) ?? livres.find((p) => !p.data || p.data < hoje()) ?? null;
+}
+
+// ---- vídeos adiantados: feitos no computador (preparar-curiosidades.mjs), só falta postar ----
+export const caminhoPronto = (id, d) => `prontos/${d}/${id}.mp4`;
+
+/** Vídeo já pronto com a data de hoje no cabeçalho (null = precisa gerar aqui) */
+export async function baixarPronto(pauta) {
+  const { data } = await sb().storage.from(BUCKET).download(caminhoPronto(pauta.id, hoje()));
+  if (!data) return null;
+  const out = path.join(REELS, marca.pastaSaida, `narrado-${pauta.id}-leve.mp4`);
+  await mkdir(path.dirname(out), { recursive: true });
+  await writeFile(out, Buffer.from(await data.arrayBuffer()));
+  return out;
+}
+
+/** Arquivo menor (uns 3x): envio mais seguro, e o Instagram recomprime de qualquer jeito */
+export function comprimir(video) {
+  const leve = video.replace(/\.mp4$/, "-leve.mp4");
+  const r = spawnSync("ffmpeg", [
+    "-v", "error", "-y", "-i", video, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
+    "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", leve,
+  ]);
+  return r.status === 0 ? leve : video;
 }
 
 // ---- imagens ----
@@ -154,7 +176,7 @@ async function renderizar(r, { render = true } = {}) {
     credito: b.imagem.credito,
     dado: b.dado ?? null,
   }));
-  const base = { titulo: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao };
+  const base = { titulo: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao, data: r.data };
   const { duration } = buildNarrada(base);
   const music = trilha(build, duration);
   await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
@@ -215,10 +237,14 @@ export async function narradoPauta(pauta, opts) {
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
   });
   const feito = await renderizar(
-    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
+    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos, data: opts?.data },
     opts,
   );
-  const legenda = [
+  return { ...feito, pauta, legenda: legendaPauta(pauta) };
+}
+
+export function legendaPauta(pauta) {
+  return [
     pauta.titulo.toUpperCase(),
     "",
     pauta.blocos[0].fala,
@@ -229,7 +255,6 @@ export async function narradoPauta(pauta, opts) {
     "",
     garantirHashtags(pauta.hashtags.map((h) => `#${h}`).join(" "), marca),
   ].join("\n");
-  return { ...feito, pauta, legenda };
 }
 
 // CLI

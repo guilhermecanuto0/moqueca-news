@@ -120,8 +120,8 @@ const MIN_RELEVANCE = Number(process.env.INGEST_MIN_RELEVANCE) || 6;
  */
 const AUTO_PUBLISH = process.env.AUTO_PUBLISH !== "0";
 
-/** Fontes locais do Correio do Itabira: quantas notícias novas por rodada (fora a cota do Moqueca) */
-const CORREIO_MAX_PER_RUN = Number(process.env.CORREIO_MAX_PER_RUN) || 4;
+/** Fontes locais do Correio do Itabira: quantas notícias novas por rodada (fora a cota do Moqueca). São 8 reels de notícia por dia. */
+const CORREIO_MAX_PER_RUN = Number(process.env.CORREIO_MAX_PER_RUN) || 7;
 
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
