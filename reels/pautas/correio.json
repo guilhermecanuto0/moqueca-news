@@ -2154,5 +2154,2206 @@
         }
       }
     ]
+  },
+  {
+    "id": "apelidos-de-alegre",
+    "editoria": "Cultura",
+    "lugar": "Alegre · Sul do ES",
+    "titulo": "A cidade onde todo mundo é conhecido pelo apelido",
+    "fontes": "A Gazeta",
+    "pergunta": "Qual é o apelido mais famoso da sua cidade?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "alegrees",
+      "apelidos",
+      "caparao"
+    ],
+    "blocos": [
+      {
+        "fala": "Em Alegre, se você procurar alguém pelo nome, pode não achar. Mas pelo apelido, acha na hora.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/1.mp4",
+          "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
+        }
+      },
+      {
+        "fala": "Lá tem Xuxa, Maradona, Big Loira, Rosa Branca e Sorriso.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/2.mp4",
+          "credito": "Vídeo: Jean Mourao / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Xuxa",
+            "Maradona",
+            "Big Loira"
+          ]
+        }
+      },
+      {
+        "fala": "Um morador passou 10 anos anotando. Juntou mais de 400 apelidos.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/3.mp4",
+          "credito": "Vídeo: Jean Mourao / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "+ de 400",
+          "rotulo": "apelidos na lista"
+        }
+      },
+      {
+        "fala": "Isso numa cidade com menos de 30 mil habitantes.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/4.mp4",
+          "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "30 mil",
+          "rotulo": "habitantes, no máximo"
+        }
+      },
+      {
+        "fala": "A lista virou até placa, na Praça Seis de Janeiro.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/5.mp4",
+          "credito": "Vídeo: Jean Mourao / YouTube"
+        }
+      },
+      {
+        "fala": "E você, qual é o apelido mais famoso da sua cidade? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/apelidos-de-alegre/6.mp4",
+          "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-16"
+  },
+  {
+    "id": "abacaxi-de-marataizes",
+    "editoria": "Economia",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "De onde vem o abacaxi do Espírito Santo",
+    "fontes": "Governo do ES e A Gazeta",
+    "pergunta": "É o abacaxi mais doce do Brasil?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "abacaxi",
+      "agro"
+    ],
+    "blocos": [
+      {
+        "fala": "Se você comeu abacaxi capixaba, é quase certo que ele saiu daqui.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/1.mp4",
+          "credito": "Vídeo: THATI MOCHILEIRA / YouTube"
+        }
+      },
+      {
+        "fala": "Marataízes colhe mais da metade do abacaxi do estado: 58 por cento.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/2.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "58%",
+          "rotulo": "do abacaxi do estado"
+        }
+      },
+      {
+        "fala": "Com a vizinha Presidente Kennedy, são 9 em cada 10 frutos.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/3.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "9 em 10",
+          "rotulo": "saem das duas cidades"
+        }
+      },
+      {
+        "fala": "Em 2022, a previsão era de até 40 milhões de abacaxis.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/4.mp4",
+          "credito": "Vídeo: Alex C / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "40 milhões",
+          "rotulo": "de frutos, previsão de 2022"
+        }
+      },
+      {
+        "fala": "E tem fama: dizem que é doce igual ao mel.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/5.mp4",
+          "credito": "Vídeo: THATI MOCHILEIRA / YouTube"
+        }
+      },
+      {
+        "fala": "E para você, é o mais doce do Brasil? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/abacaxi-de-marataizes/6.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-17"
+  },
+  {
+    "id": "primeiro-pedagio",
+    "editoria": "Memória",
+    "titulo": "O primeiro pedágio do estado foi em Cachoeiro",
+    "fontes": "Tribuna Online e A Gazeta",
+    "pergunta": "Você pagaria para atravessar a ponte?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "pontemunicipal",
+      "historia",
+      "pedagio"
+    ],
+    "blocos": [
+      {
+        "fala": "Você já pagou pedágio para atravessar o rio em Cachoeiro? Seu trisavô, talvez.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/1.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "A Ponte Municipal foi inaugurada em 11 de junho de 1887.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/2.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "11/6/1887",
+          "rotulo": "a inauguração"
+        }
+      },
+      {
+        "fala": "E quem passava tinha que pagar. Segundo um historiador, foi o primeiro pedágio do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/3.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1º",
+          "rotulo": "pedágio do estado"
+        }
+      },
+      {
+        "fala": "Era o auge da campanha pelo fim da escravidão, um ano antes da Lei Áurea.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/4.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "1887",
+            "rotulo": "a ponte"
+          },
+          "b": {
+            "valor": "1888",
+            "rotulo": "a Lei Áurea"
+          }
+        }
+      },
+      {
+        "fala": "Hoje, a travessia é de graça. Só não é livre de trânsito.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/5.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      },
+      {
+        "fala": "E você, pagaria para atravessar a ponte? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/primeiro-pedagio/6.mp4",
+          "credito": "Vídeo: Takesdrone / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-17"
+  },
+  {
+    "id": "jararaca-ilha-dos-franceses",
+    "editoria": "Ciência",
+    "lugar": "Itapemirim · Sul do ES",
+    "titulo": "A cobra que só existe em uma ilha do Sul do ES",
+    "fontes": "Agência Fapesp e A Gazeta",
+    "pergunta": "Você teria coragem de ir até lá?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "itapemirim",
+      "ilhadosfranceses",
+      "natureza"
+    ],
+    "blocos": [
+      {
+        "fala": "Existe uma cobra que só vive em um lugar do mundo: esta ilha, no Sul do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/1.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        }
+      },
+      {
+        "fala": "É a Ilha dos Franceses, em Itapemirim. Tem o tamanho de uns 20 campos de futebol.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/2.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "15 hectares",
+          "rotulo": "o tamanho da ilha"
+        }
+      },
+      {
+        "fala": "A jararaca de lá foi apresentada à ciência em 2016. É menor que a do continente e tem olhos maiores.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/3.mp4",
+          "credito": "Vídeo: Convivendo Com Serpentes / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "60 cm",
+          "rotulo": "o tamanho dela"
+        }
+      },
+      {
+        "fala": "Na ilha, ela come lacraias, lagartos e sapinhos.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/4.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Lacraias",
+            "Lagartos",
+            "Sapinhos"
+          ]
+        }
+      },
+      {
+        "fala": "Ela está ameaçada de extinção. E a ilha é da Marinha: o desembarque é proibido.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/5.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        }
+      },
+      {
+        "fala": "E você, teria coragem de ir até lá? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/jararaca-ilha-dos-franceses/6.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-18"
+  },
+  {
+    "id": "casa-dos-braga",
+    "editoria": "Cultura",
+    "titulo": "A árvore de Cachoeiro que foi parar nos livros",
+    "fontes": "Folha Vitória",
+    "pergunta": "Você já leu Rubem Braga?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "rubembraga",
+      "casadosbraga",
+      "literatura"
+    ],
+    "blocos": [
+      {
+        "fala": "Um pé de fruta-pão, num quintal de Cachoeiro, virou personagem de livro.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/1.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        }
+      },
+      {
+        "fala": "É o quintal da Casa dos Braga, onde Rubem Braga passou a infância.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/2.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        }
+      },
+      {
+        "fala": "Ele cresceu ali com o irmão Newton, o criador da Festa de Cachoeiro.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/3.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Rubem",
+            "rotulo": "o cronista"
+          },
+          "b": {
+            "valor": "Newton",
+            "rotulo": "criou a Festa de Cachoeiro"
+          }
+        }
+      },
+      {
+        "fala": "O pai deles, o coronel Francisco Braga, foi o primeiro prefeito da cidade.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/4.mp4",
+          "credito": "Vídeo: Sullivan Silva / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1º",
+          "rotulo": "prefeito de Cachoeiro"
+        }
+      },
+      {
+        "fala": "A prefeitura comprou a casa em 1985. Ela já foi biblioteca.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/5.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1985",
+          "rotulo": "a casa vira pública"
+        }
+      },
+      {
+        "fala": "E você, já leu Rubem Braga? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/casa-dos-braga/6.mp4",
+          "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-18"
+  },
+  {
+    "id": "lagoa-do-siri",
+    "editoria": "Natureza",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "A lagoa escura que às vezes vira mar",
+    "fontes": "A Gazeta",
+    "pergunta": "Você já nadou na Lagoa do Siri?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "lagoadosiri",
+      "praia"
+    ],
+    "blocos": [
+      {
+        "fala": "Esta lagoa parece café. E, quando chove muito, ela corre para o mar.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/1.mp4",
+          "credito": "Vídeo: AXP Drones / YouTube"
+        }
+      },
+      {
+        "fala": "É a Lagoa do Siri, em Marataízes. A água é doce e escura, parecida com a do Rio Negro.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/2.mp4",
+          "credito": "Vídeo: AXP Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Lagoa",
+            "rotulo": "doce e escura"
+          },
+          "b": {
+            "valor": "Mar",
+            "rotulo": "salgado e verde"
+          }
+        }
+      },
+      {
+        "fala": "Entre ela e o mar, só uma faixa de areia.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/3.mp4",
+          "credito": "Vídeo: Mateus Maia / YouTube"
+        }
+      },
+      {
+        "fala": "Em novembro de 2021, a areia rompeu. A saída foi tão forte que formou ondas.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/4.mp4",
+          "credito": "Vídeo: Mateus Maia / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2021",
+          "rotulo": "a areia rompeu"
+        }
+      },
+      {
+        "fala": "Parece desastre, mas é natural: é assim que a água da lagoa se renova.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/5.mp4",
+          "credito": "Vídeo: Mateus Maia / YouTube"
+        }
+      },
+      {
+        "fala": "E você, já nadou na Lagoa do Siri? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/lagoa-do-siri/6.mp4",
+          "credito": "Vídeo: AXP Drones / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-19"
+  },
+  {
+    "id": "pedra-das-caveiras",
+    "editoria": "Memória",
+    "lugar": "Atílio Vivácqua · Sul do ES",
+    "titulo": "O mistério dos sete esqueletos da Pedra das Caveiras",
+    "fontes": "A Gazeta",
+    "pergunta": "Você subiria essa pedra?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "atiliovivacqua",
+      "lenda",
+      "misterio"
+    ],
+    "blocos": [
+      {
+        "fala": "Contam que um caçador entrou numa gruta desta pedra e deu de cara com sete esqueletos.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/1.mp4",
+          "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+        }
+      },
+      {
+        "fala": "Teria sido nos anos 1930, em Atílio Vivácqua. Daí o nome: Pedra das Caveiras.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/2.mp4",
+          "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "7",
+          "rotulo": "esqueletos na gruta"
+        }
+      },
+      {
+        "fala": "A lenda fala de um fazendeiro que fez um pacto e escondeu um tesouro ali.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/3.mp4",
+          "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+        }
+      },
+      {
+        "fala": "E dizem mais: quem fala de dinheiro na trilha ouve gritos.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/4.mp4",
+          "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+        }
+      },
+      {
+        "fala": "A gruta fica a 605 metros de altitude, uma hora de caminhada. É área particular: só com autorização.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/5.mp4",
+          "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "605 m",
+          "rotulo": "de altitude"
+        }
+      },
+      {
+        "fala": "E você, subiria essa pedra? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/pedra-das-caveiras/6.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-20"
+  },
+  {
+    "id": "ponte-de-ferro",
+    "editoria": "Cidade",
+    "titulo": "A ponte de Cachoeiro que veio de navio",
+    "fontes": "Assembleia Legislativa do ES",
+    "pergunta": "Você passa por ela todo dia?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "pontedeferro",
+      "historia",
+      "patrimonio"
+    ],
+    "blocos": [
+      {
+        "fala": "Esta ponte não foi feita em Cachoeiro. Ela veio da Inglaterra, de navio.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/1.mp4",
+          "credito": "Vídeo: brvlogs / YouTube"
+        }
+      },
+      {
+        "fala": "É a Ponte de Ferro, inaugurada em 1910, no governo Jerônimo Monteiro.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/2.mp4",
+          "credito": "Vídeo: brvlogs / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1910",
+          "rotulo": "a inauguração"
+        }
+      },
+      {
+        "fala": "Até o presidente da República veio para a inauguração: Nilo Peçanha.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/3.mp4",
+          "credito": "Vídeo: Odair Santana / YouTube"
+        }
+      },
+      {
+        "fala": "Nela passava o trem da Leopoldina, levando o café do Sul do estado.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/4.mp4",
+          "credito": "Vídeo: brvlogs / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Antes",
+            "rotulo": "trem e café"
+          },
+          "b": {
+            "valor": "Hoje",
+            "rotulo": "gente e carro"
+          }
+        }
+      },
+      {
+        "fala": "Hoje, ela liga o Centro ao Aquidaban.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/5.mp4",
+          "credito": "Vídeo: brvlogs / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Centro",
+            "Aquidaban"
+          ]
+        }
+      },
+      {
+        "fala": "E você, passa por ela todo dia? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/ponte-de-ferro/6.mp4",
+          "credito": "Vídeo: Odair Santana / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-20"
+  },
+  {
+    "id": "palacio-das-aguias",
+    "editoria": "Memória",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "Por que este casarão tem duas águias no telhado",
+    "fontes": "Secult ES e Histórias Capixabas",
+    "pergunta": "Você já entrou no Palácio das Águias?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "palaciodasaguias",
+      "patrimonio"
+    ],
+    "blocos": [
+      {
+        "fala": "Duas águias vigiam o telhado deste casarão em Marataízes. E elas têm um motivo.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/1.mp4",
+          "credito": "Vídeo: JA filmagens / YouTube"
+        }
+      },
+      {
+        "fala": "Em 1903, o comerciante português Simão Soares comprou o casarão.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/2.mp4",
+          "credito": "Vídeo: JA filmagens / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1903",
+          "rotulo": "o ano da compra"
+        }
+      },
+      {
+        "fala": "As águias são uma homenagem aos dois filhos dele. Uma para cada um.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/3.mp4",
+          "credito": "Vídeo: JA filmagens / YouTube"
+        }
+      },
+      {
+        "fala": "Antes do luxo, o lugar era pousada de tropeiros.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/4.mp4",
+          "credito": "Vídeo: Traveling with Tiago O Caetano / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Antes",
+            "rotulo": "pousada de tropeiros"
+          },
+          "b": {
+            "valor": "Depois",
+            "rotulo": "palácio"
+          }
+        }
+      },
+      {
+        "fala": "Hoje, é a biblioteca da cidade, com mais de 8 mil títulos.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/5.mp4",
+          "credito": "Vídeo: JA filmagens / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "8 mil",
+          "rotulo": "títulos na biblioteca"
+        }
+      },
+      {
+        "fala": "E você, já entrou no Palácio das Águias? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/palacio-das-aguias/6.mp4",
+          "credito": "Vídeo: JA filmagens / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-21"
+  },
+  {
+    "id": "estrela-campeao",
+    "editoria": "Esporte",
+    "titulo": "O Estrela esperou 98 anos por este título",
+    "fontes": "Trivela e Folha Vitória",
+    "pergunta": "Onde você estava nesse dia?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "estreladonorte",
+      "capixabao",
+      "futebolcapixaba"
+    ],
+    "blocos": [
+      {
+        "fala": "Cachoeiro parou à noite para receber um ônibus. Dentro dele, vinha uma taça esperada por 98 anos.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/1.mp4",
+          "credito": "Vídeo: Gutierrez Louzada / YouTube"
+        }
+      },
+      {
+        "fala": "O Estrela do Norte nasceu em 1916 e nunca tinha sido campeão capixaba.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/2.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1916",
+          "rotulo": "nasce o Estrela"
+        }
+      },
+      {
+        "fala": "Até 2014. Na final, fora de casa: 1 a 0 sobre o Linhares.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/3.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1 x 0",
+          "rotulo": "sobre o Linhares"
+        }
+      },
+      {
+        "fala": "O título levou o clube para a Série D, a Copa do Brasil e a Copa Verde.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/4.mp4",
+          "credito": "Vídeo: CapixabaSporTV / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Série D",
+            "Copa do Brasil",
+            "Copa Verde"
+          ]
+        }
+      },
+      {
+        "fala": "E a torcida foi esperar o time no Sumaré.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/5.mp4",
+          "credito": "Vídeo: Gutierrez Louzada / YouTube"
+        }
+      },
+      {
+        "fala": "E você, onde estava nesse dia? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/estrela-campeao/6.mp4",
+          "credito": "Vídeo: Gutierrez Louzada / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-21"
+  },
+  {
+    "id": "pico-da-bandeira",
+    "editoria": "Natureza",
+    "lugar": "Ibitirama · Caparaó",
+    "titulo": "Por que o Pico da Bandeira tem esse nome",
+    "fontes": "Estado de Minas e IBGE",
+    "pergunta": "Você já viu o sol nascer lá de cima?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "picodabandeira",
+      "caparao",
+      "ibitirama"
+    ],
+    "blocos": [
+      {
+        "fala": "O terceiro ponto mais alto do Brasil fica aqui do lado. E o nome vem de uma ordem do imperador.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/1.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        }
+      },
+      {
+        "fala": "É o Pico da Bandeira, na divisa do Espírito Santo com Minas.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/2.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        }
+      },
+      {
+        "fala": "São 2.891 metros de altura.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/3.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2.891 m",
+          "rotulo": "de altura"
+        }
+      },
+      {
+        "fala": "Em 1859, Dom Pedro Segundo teria mandado fincar a bandeira do Império lá no alto.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/4.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1859",
+          "rotulo": "a bandeira no cume"
+        }
+      },
+      {
+        "fala": "Mais alto que ele, só o Pico da Neblina e o 31 de Março, no Amazonas.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/5.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "1. Pico da Neblina",
+            "2. 31 de Março",
+            "3. Pico da Bandeira"
+          ]
+        }
+      },
+      {
+        "fala": "E você, já viu o sol nascer lá de cima? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/pico-da-bandeira/6.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-22"
+  },
+  {
+    "id": "irmaos-monteiro",
+    "editoria": "Memória",
+    "titulo": "Os irmãos de Cachoeiro que mandaram no estado",
+    "fontes": "A Gazeta, IBGE e Arquivo Público do ES",
+    "pergunta": "Você conhecia essa história?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "palacioanchieta",
+      "historia",
+      "politica"
+    ],
+    "blocos": [
+      {
+        "fala": "Dois irmãos de Cachoeiro governaram o Espírito Santo. E a briga deles acabou em tiro.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/1.mp4",
+          "credito": "Vídeo: TV Ambiental / YouTube"
+        }
+      },
+      {
+        "fala": "Jerônimo Monteiro foi o primeiro, de 1908 a 1912.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/2.mp4",
+          "credito": "Vídeo: Barbosa e Odília - Pelo Mundo! / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1908",
+          "rotulo": "Jerônimo assume"
+        }
+      },
+      {
+        "fala": "Depois veio Bernardino, de 1916 a 1920. Um terceiro irmão, Fernando, era bispo.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/3.mp4",
+          "credito": "Vídeo: Barbosa e Odília - Pelo Mundo! / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1916",
+          "rotulo": "Bernardino assume"
+        }
+      },
+      {
+        "fala": "Em 1920, os dois romperam na escolha do novo governo.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/4.mp4",
+          "credito": "Vídeo: Abacaxi Adventures / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1920",
+          "rotulo": "o rompimento"
+        }
+      },
+      {
+        "fala": "Teve tiro e barricada no Palácio Anchieta, em Vitória.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/5.mp4",
+          "credito": "Vídeo: TV Ambiental / YouTube"
+        }
+      },
+      {
+        "fala": "E você, conhecia essa história? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/irmaos-monteiro/6.mp4",
+          "credito": "Vídeo: TV Ambiental / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-22"
+  },
+  {
+    "id": "cristo-de-guacui",
+    "editoria": "Cultura",
+    "lugar": "Guaçuí · Caparaó",
+    "titulo": "O homem que fez três Cristos no Espírito Santo",
+    "fontes": "A Gazeta",
+    "pergunta": "Qual dos três você já visitou?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "guacui",
+      "cristoredentor",
+      "caparao"
+    ],
+    "blocos": [
+      {
+        "fala": "O primeiro Cristo do Espírito Santo não fica em Vitória. Fica em Guaçuí.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/1.mp4",
+          "credito": "Vídeo: Dronecidade / YouTube"
+        }
+      },
+      {
+        "fala": "Ele é de 1956 e tem mais de 20 metros de altura.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/2.mp4",
+          "credito": "Vídeo: Dronecidade / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1956",
+          "rotulo": "o primeiro do estado"
+        }
+      },
+      {
+        "fala": "Quem fez foi um morador: Antônio Francisco Moreira, que aprendeu a arte sozinho.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/3.mp4",
+          "credito": "Vídeo: Dronecidade / YouTube"
+        }
+      },
+      {
+        "fala": "Depois, ele fez mais dois: o de Colatina e o de Mimoso do Sul.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/4.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Guaçuí, 1956",
+            "Colatina, 1975",
+            "Mimoso do Sul, 1982"
+          ]
+        }
+      },
+      {
+        "fala": "O de Mimoso foi o último. Ele morreu no ano seguinte.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/5.mp4",
+          "credito": "Vídeo: Tchannel / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1982",
+          "rotulo": "o último Cristo"
+        }
+      },
+      {
+        "fala": "E você, qual dos três já visitou? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/cristo-de-guacui/6.mp4",
+          "credito": "Vídeo: Dronecidade / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-23"
+  },
+  {
+    "id": "conchas-de-piuma",
+    "editoria": "Cultura",
+    "lugar": "Piúma · Sul do ES",
+    "titulo": "As flores de Piúma que são feitas de concha",
+    "fontes": "Ufes, Tribuna Online e Folha Vitória",
+    "pergunta": "Você tem algo de concha em casa?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "piuma",
+      "artesanato",
+      "conchas"
+    ],
+    "blocos": [
+      {
+        "fala": "Em Piúma, a concha que o mar joga na areia vira flor, luminária e até viaja o mundo.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/1.mp4",
+          "credito": "Vídeo: Rota Verde TV / YouTube"
+        }
+      },
+      {
+        "fala": "Por isso, ela é chamada de Cidade das Conchas.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/2.mp4",
+          "credito": "Vídeo: Brasil de A a Z / YouTube"
+        }
+      },
+      {
+        "fala": "As flores da artesã Cristina Lauteman já foram para a África, a Argentina, a Itália e os Estados Unidos.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/3.mp4",
+          "credito": "Vídeo: Margareth Piúma / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "África",
+            "Argentina",
+            "Itália e EUA"
+          ]
+        }
+      },
+      {
+        "fala": "O artesanato virou até tema de pesquisa na Ufes.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/4.mp4",
+          "credito": "Vídeo: Margareth Piúma / YouTube"
+        }
+      },
+      {
+        "fala": "E tem feira própria: a Feira do Sol existe há mais de 30 anos.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/5.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "+ de 30 anos",
+          "rotulo": "de Feira do Sol"
+        }
+      },
+      {
+        "fala": "E você, tem algo de concha em casa? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/conchas-de-piuma/6.mp4",
+          "credito": "Vídeo: Brasil de A a Z / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-24"
+  },
+  {
+    "id": "matriz-velha",
+    "editoria": "Memória",
+    "titulo": "O que existe embaixo da igreja mais antiga de Cachoeiro",
+    "fontes": "Jornal Fato e Governo do ES",
+    "pergunta": "Você já entrou na Matriz Velha?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "matrizvelha",
+      "igreja",
+      "patrimonio"
+    ],
+    "blocos": [
+      {
+        "fala": "Embaixo do altar da igreja mais antiga de Cachoeiro, tem gente enterrada.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/1.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        }
+      },
+      {
+        "fala": "É a Matriz Velha, do Nosso Senhor dos Passos. Ela começou em 1879, como capela de uma fazenda.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/2.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1879",
+          "rotulo": "começa a obra"
+        }
+      },
+      {
+        "fala": "Na restauração, acharam restos mortais sob o piso.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/3.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        }
+      },
+      {
+        "fala": "E o chão se apoia em vigas de madeira de uns 35 centímetros.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/4.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "35 cm",
+          "rotulo": "a grossura das vigas"
+        }
+      },
+      {
+        "fala": "Quem chegava de barco pelo rio via a igreja lá no alto do morro.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/5.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        }
+      },
+      {
+        "fala": "E você, já entrou na Matriz Velha? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/matriz-velha/6.mp4",
+          "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-25"
+  },
+  {
+    "id": "tesouro-das-neves",
+    "editoria": "Memória",
+    "lugar": "Presidente Kennedy · Sul do ES",
+    "titulo": "A lenda de tesouro que quase derrubou um altar",
+    "fontes": "Folha Vitória, Tribuna Online e A Gazeta",
+    "pergunta": "Você já foi à festa das Neves?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "presidentekennedy",
+      "igrejadasneves",
+      "lenda"
+    ],
+    "blocos": [
+      {
+        "fala": "Cavaram tanto atrás de um tesouro debaixo desta igreja que o altar quase afundou.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/1.mp4",
+          "credito": "Vídeo: Voe Alto Drones / YouTube"
+        }
+      },
+      {
+        "fala": "É a Igreja das Neves, em Presidente Kennedy. Diziam que havia riqueza escondida na fundação.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/2.mp4",
+          "credito": "Vídeo: Voe Alto Drones / YouTube"
+        }
+      },
+      {
+        "fala": "A imagem de Nossa Senhora das Neves veio de Portugal em 1750.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/3.mp4",
+          "credito": "Vídeo: nicsaocamiloes / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1750",
+          "rotulo": "a imagem chega de Portugal"
+        }
+      },
+      {
+        "fala": "E a festa da padroeira é das antigas: em 2026, chegou à edição de número 276.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/4.mp4",
+          "credito": "Vídeo: MS DRONE / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "276ª",
+          "rotulo": "edição da festa, em 2026"
+        }
+      },
+      {
+        "fala": "Até hoje, tem morador que anda por lá com detector de metais e sonha em fazer um museu.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/5.mp4",
+          "credito": "Vídeo: Voe Alto Drones / YouTube"
+        }
+      },
+      {
+        "fala": "E você, já foi à festa das Neves? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/tesouro-das-neves/6.mp4",
+          "credito": "Vídeo: Voe Alto Drones / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-25"
+  },
+  {
+    "id": "atum-de-itapemirim",
+    "editoria": "Economia",
+    "lugar": "Itapemirim · Sul do ES",
+    "titulo": "A cidade do Sul que manda atum para a China",
+    "fontes": "Tribuna Online e ES Hoje",
+    "pergunta": "Você imaginava isso?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "itapemirim",
+      "itaipava",
+      "pesca"
+    ],
+    "blocos": [
+      {
+        "fala": "O atum pescado aqui no Sul do estado vai parar no prato dos chineses.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/1.mp4",
+          "credito": "Vídeo: Itaoca Rádio / YouTube"
+        }
+      },
+      {
+        "fala": "Ele sai de Itaipava, em Itapemirim.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/2.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        }
+      },
+      {
+        "fala": "São cerca de 350 toneladas exportadas por mês, para China e Estados Unidos.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/3.mp4",
+          "credito": "Vídeo: Itaoca Rádio / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "350 t",
+          "rotulo": "exportadas por mês"
+        }
+      },
+      {
+        "fala": "É o segundo maior terminal de atum do país. Só perde para o Rio Grande do Norte.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/4.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2º",
+          "rotulo": "maior terminal de atum do país"
+        }
+      },
+      {
+        "fala": "E são cerca de 2.400 pescadores registrados.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/5.mp4",
+          "credito": "Vídeo: Itaoca Rádio / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2.400",
+          "rotulo": "pescadores"
+        }
+      },
+      {
+        "fala": "E você, imaginava isso? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/atum-de-itapemirim/6.mp4",
+          "credito": "Vídeo: TR DRONES / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-26"
+  },
+  {
+    "id": "rio-itapemirim",
+    "editoria": "Natureza",
+    "titulo": "O caminho do rio que corta Cachoeiro",
+    "fontes": "Folha Vitória e Fiocruz",
+    "pergunta": "Você já nadou no Itapemirim?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "rioitapemirim",
+      "natureza",
+      "geografia"
+    ],
+    "blocos": [
+      {
+        "fala": "O rio que passa na sua porta em Cachoeiro começa em dois lugares ao mesmo tempo.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/1.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      },
+      {
+        "fala": "Um braço nasce em Minas, em Lajinha. O outro, em Ibitirama, no Caparaó.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/2.mp4",
+          "credito": "Vídeo: Bora Detectar / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Lajinha",
+            "rotulo": "um braço, em Minas"
+          },
+          "b": {
+            "valor": "Ibitirama",
+            "rotulo": "o outro, no Caparaó"
+          }
+        }
+      },
+      {
+        "fala": "Os dois se encontram em Alegre e viram um rio só.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/3.mp4",
+          "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "Alegre",
+          "rotulo": "o encontro"
+        }
+      },
+      {
+        "fala": "Depois, ele corta Cachoeiro e vai até o mar, em Marataízes.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/4.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Alegre",
+            "Cachoeiro",
+            "Marataízes"
+          ]
+        }
+      },
+      {
+        "fala": "O nome é tupi. Quer dizer pequena pedra achatada.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/5.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      },
+      {
+        "fala": "E você, já nadou no Itapemirim? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/rio-itapemirim/6.mp4",
+          "credito": "Vídeo: Phantasma Drone / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-26"
+  },
+  {
+    "id": "trapiche-de-marataizes",
+    "editoria": "Memória",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "As ruínas que já foram o porto mais forte do estado",
+    "fontes": "A Gazeta e Secult ES",
+    "pergunta": "Você sabia que o porto era ali?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "trapiche",
+      "patrimonio"
+    ],
+    "blocos": [
+      {
+        "fala": "Estas ruínas em Marataízes já guardaram a riqueza do Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/1.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        }
+      },
+      {
+        "fala": "É o Trapiche, na Barra do Itapemirim. O Barão de Itapemirim começou a obra em 1857.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/2.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1857",
+          "rotulo": "começa a obra"
+        }
+      },
+      {
+        "fala": "Era o armazém do principal porto de exportação do estado. Primeiro saía açúcar, depois café.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/3.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Primeiro, açúcar",
+            "Depois, café"
+          ]
+        }
+      },
+      {
+        "fala": "Aí o rio foi ficando raso, e o trem passou a levar a carga. O porto parou.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/4.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        }
+      },
+      {
+        "fala": "Sobraram as paredes, tombadas como patrimônio em 1998.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/5.mp4",
+          "credito": "Vídeo: MARCIO FREITAS / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1998",
+          "rotulo": "vira patrimônio"
+        }
+      },
+      {
+        "fala": "E você, sabia que o porto era ali? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/trapiche-de-marataizes/6.mp4",
+          "credito": "Vídeo: claubert Drones / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-27"
+  },
+  {
+    "id": "parapente-em-castelo",
+    "editoria": "Esporte",
+    "lugar": "Castelo · Sul do ES",
+    "titulo": "O pedaço do Sul onde o mundo vem voar",
+    "fontes": "A Gazeta e Governo do ES",
+    "pergunta": "Você teria coragem de voar?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "castelo",
+      "parapente",
+      "voolivre"
+    ],
+    "blocos": [
+      {
+        "fala": "Gente do mundo inteiro já veio a Castelo só para se jogar desta montanha.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/1.mp4",
+          "credito": "Vídeo: Arlindo Prates / YouTube"
+        }
+      },
+      {
+        "fala": "É a Rampa de Ubá, um dos pontos de voo livre mais famosos do país.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/2.mp4",
+          "credito": "Vídeo: NorteAr Voo Livre / YouTube"
+        }
+      },
+      {
+        "fala": "Em 2023, ela abriu a Copa do Mundo de parapente: 125 atletas, de 40 países.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/3.mp4",
+          "credito": "Vídeo: NorteAr Voo Livre / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "40 países",
+          "rotulo": "na Copa do Mundo de 2023"
+        }
+      },
+      {
+        "fala": "Da rampa até lá embaixo, são 740 metros de desnível.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/4.mp4",
+          "credito": "Vídeo: Gilberto Silveira - Parapente / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "740 m",
+          "rotulo": "de desnível"
+        }
+      },
+      {
+        "fala": "E é uma das rampas preferidas de quem gosta de voar longe.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/5.mp4",
+          "credito": "Vídeo: Gilberto Silveira - Parapente / YouTube"
+        }
+      },
+      {
+        "fala": "E você, teria coragem de voar? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/parapente-em-castelo/6.mp4",
+          "credito": "Vídeo: Kaddun Velasco / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-27"
+  },
+  {
+    "id": "serra-das-torres",
+    "editoria": "Ciência",
+    "lugar": "Serra das Torres · Sul do ES",
+    "titulo": "O bicho sem patas que só existe no Sul do ES",
+    "fontes": "Governo do ES",
+    "pergunta": "Você teria medo de achar um desse?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "serradastorres",
+      "muqui",
+      "mimosodosul"
+    ],
+    "blocos": [
+      {
+        "fala": "Parece minhoca, parece cobra, mas não é nenhum dos dois.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/1.mp4",
+          "credito": "Vídeo: David_Ornitologia / YouTube"
+        }
+      },
+      {
+        "fala": "É um anfíbio sem patas, parente do sapo. Em 2018, acharam uma espécie nova aqui no Sul do estado.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/2.mp4",
+          "credito": "Vídeo: David_Ornitologia / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2018",
+          "rotulo": "o achado"
+        }
+      },
+      {
+        "fala": "Este do vídeo é um primo. O raro vive na Serra das Torres e só existe no Espírito Santo.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/3.mp4",
+          "credito": "Vídeo: Escaladores.com.br / YouTube"
+        }
+      },
+      {
+        "fala": "O parente mais próximo dele tinha sido descoberto 168 anos antes.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/4.mp4",
+          "credito": "Vídeo: Escaladores.com.br / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "168 anos",
+          "rotulo": "depois do parente"
+        }
+      },
+      {
+        "fala": "A serra fica entre Muqui, Mimoso do Sul e Atílio Vivácqua. São mais de 10 mil hectares protegidos.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/5.mp4",
+          "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "Muqui",
+            "Mimoso do Sul",
+            "Atílio Vivácqua"
+          ]
+        }
+      },
+      {
+        "fala": "E você, teria medo de achar um desse? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/serra-das-torres/6.mp4",
+          "credito": "Vídeo: David_Ornitologia / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-28"
+  },
+  {
+    "id": "cafe-do-caparao",
+    "editoria": "Economia",
+    "lugar": "Dores do Rio Preto · Caparaó",
+    "titulo": "A saca de café de R$ 23.500 do Caparaó",
+    "fontes": "Folha Vitória e Diário do Comércio",
+    "pergunta": "Você pagaria por esse café?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "cafeespecial",
+      "caparao",
+      "doresdoriopreto"
+    ],
+    "blocos": [
+      {
+        "fala": "Uma saca de café do Caparaó já foi vendida por 23 mil e 500 reais.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/1.mp4",
+          "credito": "Vídeo: Coffee and Joy / YouTube"
+        }
+      },
+      {
+        "fala": "Dá quase 400 reais o quilo.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/2.mp4",
+          "credito": "Vídeo: Grão Especial / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "R$ 23.500",
+          "rotulo": "uma saca de 60 kg"
+        }
+      },
+      {
+        "fala": "Esse café nasce nas montanhas de Dores do Rio Preto, do lado capixaba da serra.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/3.mp4",
+          "credito": "Vídeo: Grão Especial / YouTube"
+        }
+      },
+      {
+        "fala": "Em 2025, o campeão do concurso nacional também saiu de lá, do Sítio Forquilha do Rio.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/4.mp4",
+          "credito": "Vídeo: Coffee and Joy / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "Campeão",
+          "rotulo": "do Brasil em 2025"
+        }
+      },
+      {
+        "fala": "E, dos 10 arábicas mais bem avaliados do país, 8 eram do Caparaó.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/5.mp4",
+          "credito": "Vídeo: Coffee and Joy / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "8 de 10",
+          "rotulo": "melhores eram do Caparaó"
+        }
+      },
+      {
+        "fala": "E você, pagaria por esse café? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/cafe-do-caparao/6.mp4",
+          "credito": "Vídeo: Grão Especial / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-28"
+  },
+  {
+    "id": "cachoeira-de-matilde",
+    "editoria": "Natureza",
+    "lugar": "Alfredo Chaves · ES",
+    "titulo": "A cachoeira que tem nome de mulher",
+    "fontes": "A Gazeta e ES Brasil",
+    "pergunta": "Você já foi a Matilde?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "matilde",
+      "alfredochaves",
+      "cachoeira"
+    ],
+    "blocos": [
+      {
+        "fala": "Esta cachoeira tem nome de mulher. E, por trás dele, um engenheiro apaixonado.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/1.mp4",
+          "credito": "Vídeo: JUCIRLEY DRONES / YouTube"
+        }
+      },
+      {
+        "fala": "O inglês Carlos Reeve trabalhava na ferrovia. Ele teria dado ao lugar o nome da esposa: Matilde.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/2.mp4",
+          "credito": "Vídeo: WanLua BR / YouTube"
+        }
+      },
+      {
+        "fala": "Fica em Alfredo Chaves e tem cerca de 70 metros de queda livre. É a maior do estado desse tipo.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/3.mp4",
+          "credito": "Vídeo: JUCIRLEY DRONES / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "70 m",
+          "rotulo": "de queda livre"
+        }
+      },
+      {
+        "fala": "No papel, quem leva o nome é ele: Cachoeira Engenheiro Reeve.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/4.mp4",
+          "credito": "Vídeo: Gilto Costa de Oliveira / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Oficial",
+            "rotulo": "Engenheiro Reeve"
+          },
+          "b": {
+            "valor": "Popular",
+            "rotulo": "Matilde"
+          }
+        }
+      },
+      {
+        "fala": "A estação de trem, de 1910, virou museu.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/5.mp4",
+          "credito": "Vídeo: WanLua BR / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1910",
+          "rotulo": "a estação de Matilde"
+        }
+      },
+      {
+        "fala": "E você, já foi a Matilde? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/cachoeira-de-matilde/6.mp4",
+          "credito": "Vídeo: Gleisson Marin Bissa / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-29"
+  },
+  {
+    "id": "guerrilha-do-caparao",
+    "editoria": "Memória",
+    "lugar": "Iúna · Caparaó",
+    "titulo": "A guerrilha que se escondeu na serra do Caparaó",
+    "fontes": "A Gazeta e Arquivo Nacional",
+    "pergunta": "Você já tinha ouvido falar disso?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "iuna",
+      "caparao",
+      "historia"
+    ],
+    "blocos": [
+      {
+        "fala": "Este filme é de 1967. Ele mostra a busca por guerrilheiros aqui na serra do Caparaó.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/1.mp4",
+          "credito": "Vídeo: Arquivo Nacional / YouTube"
+        }
+      },
+      {
+        "fala": "Era um grupo contra a ditadura militar. A maioria era de ex-militares.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/2.mp4",
+          "credito": "Vídeo: Arquivo Nacional / YouTube"
+        }
+      },
+      {
+        "fala": "Eles chegaram em 1966 e ficaram meses escondidos na mata.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/3.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1966",
+          "rotulo": "o grupo sobe a serra"
+        }
+      },
+      {
+        "fala": "Em abril de 1967, foram presos.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/4.mp4",
+          "credito": "Vídeo: Arquivo Nacional / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "Abril de 1967",
+          "rotulo": "as prisões"
+        }
+      },
+      {
+        "fala": "Décadas depois, agricultores acharam uma toca usada por eles em Iúna. Desde 2019, é sítio arqueológico.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/5.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2019",
+          "rotulo": "vira sítio arqueológico"
+        }
+      },
+      {
+        "fala": "E você, já tinha ouvido falar disso? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/guerrilha-do-caparao/6.mp4",
+          "credito": "Vídeo: Arquivo Nacional / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-29"
+  },
+  {
+    "id": "forno-grande",
+    "editoria": "Natureza",
+    "lugar": "Castelo · Sul do ES",
+    "titulo": "A montanha que tem nome de forno de pão",
+    "fontes": "Governo do ES e A Gazeta",
+    "pergunta": "Você encararia essa trilha?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "castelo",
+      "fornogrande",
+      "trilha"
+    ],
+    "blocos": [
+      {
+        "fala": "Esta montanha tem nome de forno. E não é por causa do calor.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/1.mp4",
+          "credito": "Vídeo: Comandante Romário / YouTube"
+        }
+      },
+      {
+        "fala": "É o Forno Grande, em Castelo. O formato lembra um forno de pão antigo.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/2.mp4",
+          "credito": "Vídeo: Programa É Aqui / YouTube"
+        }
+      },
+      {
+        "fala": "Passa dos 2 mil metros. É o segundo ponto mais alto do estado.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/3.mp4",
+          "credito": "Vídeo: Comandante Romário / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2 mil m",
+          "rotulo": "de altitude"
+        }
+      },
+      {
+        "fala": "Só perde para o Pico da Bandeira.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/4.mp4",
+          "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "1º Pico da Bandeira",
+            "2º Forno Grande"
+          ]
+        }
+      },
+      {
+        "fala": "É parque estadual, e a trilha do pico foi reaberta em 2019.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/5.mp4",
+          "credito": "Vídeo: Programa É Aqui / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "2019",
+          "rotulo": "a trilha reabre"
+        }
+      },
+      {
+        "fala": "E você, encararia essa trilha? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/forno-grande/6.mp4",
+          "credito": "Vídeo: Programa É Aqui / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-30"
+  },
+  {
+    "id": "fazenda-do-centro",
+    "editoria": "Memória",
+    "lugar": "Castelo · Sul do ES",
+    "titulo": "O casarão de Castelo que guarda uma história dura",
+    "fontes": "A Gazeta",
+    "pergunta": "Você já visitou a Fazenda do Centro?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "castelo",
+      "fazendadocentro",
+      "patrimonio"
+    ],
+    "blocos": [
+      {
+        "fala": "Este casarão bonito foi erguido por gente que não era livre.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/1.mp4",
+          "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
+        }
+      },
+      {
+        "fala": "É a Fazenda do Centro, em Castelo, de 1845. Centenas de pessoas escravizadas viveram aqui.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/2.mp4",
+          "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1845",
+          "rotulo": "o ano do casarão"
+        }
+      },
+      {
+        "fala": "Entre elas, havia músicos. A fazenda tinha uma banda formada por escravizados.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/3.mp4",
+          "credito": "Vídeo: Castelo Turismo Digital / YouTube"
+        }
+      },
+      {
+        "fala": "Depois da abolição, eles seguiram tocando, agora numa banda de libertos.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/4.mp4",
+          "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Antes",
+            "rotulo": "banda de escravizados"
+          },
+          "b": {
+            "valor": "Depois",
+            "rotulo": "banda de libertos"
+          }
+        }
+      },
+      {
+        "fala": "A casa virou seminário, foi tombada em 1984 e restaurada em 2011.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/5.mp4",
+          "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
+        },
+        "dado": {
+          "tipo": "lista",
+          "itens": [
+            "1984: tombada",
+            "2011: restaurada"
+          ]
+        }
+      },
+      {
+        "fala": "E você, já visitou a Fazenda do Centro? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/fazenda-do-centro/6.mp4",
+          "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-30"
+  },
+  {
+    "id": "sao-jose-do-calcado",
+    "editoria": "Cidade",
+    "lugar": "São José do Calçado · Sul do ES",
+    "titulo": "Por que São José do Calçado tem esse nome",
+    "fontes": "Governo do ES e IBGE",
+    "pergunta": "Você achava que era por causa de sapato?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "saojosedocalcado",
+      "caparao",
+      "historia"
+    ],
+    "blocos": [
+      {
+        "fala": "São José do Calçado não tem nada a ver com sapato.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/1.mp4",
+          "credito": "Vídeo: Henrique Nascimento / YouTube"
+        }
+      },
+      {
+        "fala": "O nome vem de um rio. As margens eram cheias de pedra, como se fossem calçadas.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/2.mp4",
+          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Não é",
+            "rotulo": "sapato"
+          },
+          "b": {
+            "valor": "É",
+            "rotulo": "rio calçado de pedra"
+          }
+        }
+      },
+      {
+        "fala": "O povoado começou em 1855, nas terras de um coronel.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/3.mp4",
+          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1855",
+          "rotulo": "nasce o povoado"
+        }
+      },
+      {
+        "fala": "E a cidade tem outro apelido: cidade dos escritores.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/4.mp4",
+          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
+        }
+      },
+      {
+        "fala": "Fica no Sul do estado, pertinho da divisa com o Rio de Janeiro.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/5.mp4",
+          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
+        }
+      },
+      {
+        "fala": "E você, achava que era por causa de sapato? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/6.mp4",
+          "credito": "Vídeo: Henrique Nascimento / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-31"
+  },
+  {
+    "id": "marataizes-30-anos",
+    "editoria": "Cidade",
+    "lugar": "Marataízes · Sul do ES",
+    "titulo": "A cidade do réveillon é mais nova do que você pensa",
+    "fontes": "IBGE e Tribuna Online",
+    "pergunta": "Você vai passar a virada em Marataízes?",
+    "hashtags": [
+      "cachoeirodeitapemirim",
+      "cachoeiro",
+      "sulcapixaba",
+      "espiritosanto",
+      "marataizes",
+      "reveillon",
+      "praia"
+    ],
+    "blocos": [
+      {
+        "fala": "Marataízes solta os fogos hoje e, daqui a 10 dias, faz só 30 anos.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/1.mp4",
+          "credito": "Vídeo: Cortes do Dourado / YouTube"
+        }
+      },
+      {
+        "fala": "Até os anos 1990, ela era parte de Itapemirim.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/2.mp4",
+          "credito": "Vídeo: Rodrigo Jaca / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Antes",
+            "rotulo": "praia de Itapemirim"
+          },
+          "b": {
+            "valor": "Depois",
+            "rotulo": "cidade própria"
+          }
+        }
+      },
+      {
+        "fala": "A cidade foi criada em 1992, mas só começou a funcionar em 10 de janeiro de 1997.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/3.mp4",
+          "credito": "Vídeo: Rodrigo Jaca / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "10/1/1997",
+          "rotulo": "a cidade começa"
+        }
+      },
+      {
+        "fala": "O nome é tupi: água que corre para o mar.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/4.mp4",
+          "credito": "Vídeo: Rodrigo Jaca / YouTube"
+        }
+      },
+      {
+        "fala": "E o apelido é Pérola do Sul Capixaba.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/5.mp4",
+          "credito": "Vídeo: KarlosF 788 / YouTube"
+        }
+      },
+      {
+        "fala": "E você, vai passar a virada em Marataízes? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/marataizes-30-anos/6.mp4",
+          "credito": "Vídeo: Cortes do Dourado / YouTube"
+        }
+      }
+    ],
+    "data": "2026-12-31"
   }
 ]
