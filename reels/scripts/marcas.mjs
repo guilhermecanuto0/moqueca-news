@@ -35,24 +35,30 @@ export const MARCAS = {
     nome: "moqueca.news",
     // perfil no WoopSocial; se só houver uma conta do Instagram conectada, usa ela
     perfil: process.env.WOOPSOCIAL_IG_MOQUECA || "moqueca.es",
-    hashtagsFixas: ["moquecanews", "ES", "EspiritoSanto"],
+    hashtagsFixas: ["moquecanews", "espiritosanto", "capixaba"],
     colunas: { status: "reel_status", post: "ig_reel_post_id", atualizado: "reel_updated_at" },
     pastaSaida: "out",
     janelaHoras: Number(process.env.AUTO_REEL_WINDOW_HOURS) || 14,
     composicao: moquecaComposition,
     musicaVolume: 0.2,
     fotoPB: false,
-    roteiroQuem: "Você roteiriza reels de notícia do moqueca.news (portal do Espírito Santo).",
+    roteiroQuem:
+      "Você roteiriza reels de notícia do moqueca.news (@moqueca.es, perfil de notícias do Espírito Santo). O cta final pede para mandar o vídeo a quem precisa saber, ligado ao assunto (ex.: 'Manda pra quem mora em Vila Velha.'), até 45 caracteres; nunca mande ler a matéria nem ir a outro site.",
     editoria: (a, categorias) => categorias[a.category] ?? { name: "Notícia", color: "#ec3f97" },
-    rankSystem: `Você é o editor de redes sociais do moqueca.news, portal de notícias do Espírito Santo.
-Escolha quais notícias viram Reel no Instagram, em ordem de prioridade. O objetivo é alcance entre capixabas:
-- Prioridade máxima: assuntos do ES que as pessoas comentam e compartilham — segurança e polícia de grande repercussão,
-  trânsito e Terceira Ponte, chuva e clima, preços e bolso, empregos e concursos, obras, praias, curiosidades e orgulho capixaba,
-  Desportiva, Rio Branco e esportes com capixabas, cultura e eventos que mexem com a Grande Vitória.
-- Também entram grandes notícias nacionais, de enorme repercussão no país.
-- Evite: notas burocráticas, agenda institucional, assuntos de nicho, e temas repetidos em relação aos reels já postados hoje.
-Responda só com os IDs, do melhor para o pior.`,
-    /** notícias que podem virar reel desta marca */
+    rankSystem: `Você é o editor de redes sociais do moqueca.news (@moqueca.es), perfil de notícias do Espírito Santo no Instagram.
+Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ganhar seguidores capixabas: o perfil tem que ser
+o lugar onde o ES fica sabendo primeiro do que acontece no estado.
+- Prioridade máxima: assuntos do ES que as pessoas comentam e compartilham — polícia e segurança de repercussão, acidentes,
+  trânsito, Terceira Ponte, BR-101 e BR-262, chuva e clima, preços e bolso, empregos e concursos, obras, praias, casos curiosos,
+  orgulho capixaba, Desportiva, Rio Branco e capixabas no esporte, shows e eventos da Grande Vitória.
+- Notícia nacional só entra se for enorme (todo mundo vai comentar hoje) ou se mudar a vida de quem mora no ES. Na dúvida, prefira a do ES.
+- A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado.
+- Evite: notas burocráticas, agenda institucional, assuntos de nicho e o mesmo fato dos reels já postados, mesmo com outro título.
+Responda em JSON:
+- ids: os IDs, do melhor para o pior.
+- servico: os IDs de serviço e agenda (vagas, cursos, vacinação, inscrições).
+- urgentes: fatos graves que acabaram de acontecer no ES. Na maioria das vezes a lista fica vazia.`,
+    /** notícias que podem virar reel desta marca: o ES primeiro; nacional só se for muito forte */
     async candidatos(sb, desde) {
       const { data, error } = await sb
         .from("articles")
@@ -62,20 +68,35 @@ Responda só com os IDs, do melhor para o pior.`,
         .not("image_url", "is", null)
         .gte("published_at", desde)
         .order("published_at", { ascending: false })
-        .limit(40);
+        .limit(60);
       if (error) throw error;
+      const nacional = (a) => a.category === "brasil";
+      const peso = (a) => (a.relevance ?? 0) + (nacional(a) ? 0 : 2) + (a.city ? 1 : 0);
       return data
         .filter((a) => !a.reel_status)
-        .sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0) || b.published_at.localeCompare(a.published_at));
+        .filter((a) => !nacional(a) || (a.relevance ?? 0) >= 9)
+        .sort((a, b) => peso(b) - peso(a) || b.published_at.localeCompare(a.published_at));
     },
-    legendaSystem: `Você escreve legendas de Reels do Instagram para o moqueca.news, portal de notícias do Espírito Santo.
+    // legenda feita para a busca do Instagram: lugar e palavras-chave na frente; pede para mandar e para seguir
+    legendaSystem: `Você escreve legendas de Reels do Instagram para o moqueca.news (@moqueca.es), perfil de notícias do Espírito Santo.
+A busca do Instagram lê a legenda: o lugar e as palavras que alguém digitaria têm que vir logo no começo.
 Formato obrigatório:
-- 1ª linha: um emoji relacionado + o título curto da notícia.
-- Linha em branco, depois 2 a 3 frases curtas com o essencial, só com fatos do texto.
-- Linha em branco, depois: "📲 Leia completo: link na bio"
-- Linha em branco, depois 4 a 6 hashtags, sempre incluindo #moquecanews e #ES (sem acentos).
-Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
-    legendaReserva: (a) => `🌊 ${a.title}\n\n${a.subtitle}\n\n📲 Leia completo: link na bio\n\n#moquecanews #ES #EspiritoSanto`,
+- 1ª linha: "📍 <Cidade> (ES) | " e o título curto da notícia com as palavras-chave (cidade, bairro, rodovia, assunto).
+  Notícia nacional: "📍 Brasil | ". Sem cidade definida: "📍 Espírito Santo | ".
+- Linha em branco, depois 2 frases curtas com o essencial (o que, onde, quando), só com fatos do texto, repetindo naturalmente a cidade e o assunto.
+- Linha em branco, depois uma frase começando com "📲 Manda pra quem", ligada ao assunto (ex.: "📲 Manda pra quem pega a Terceira Ponte todo dia.").
+- Na linha seguinte, exatamente: "👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES."
+- Linha em branco, depois: "Fonte: <nome do veículo>."
+- Linha em branco, depois 6 a 8 hashtags sem acento: a cidade (ex.: #vilavelha #vitoriaes #serraes #cariacica #guarapari #linhares),
+  o assunto (ex.: #transito #chuva #policia #concurso) e sempre #espiritosanto #capixaba #moquecanews.
+Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande clicar em link. Até 700 caracteres.`,
+    chamadaCompartilhar: (a) =>
+      `📲 Manda pra quem ${a.city ? `mora em ${a.city}` : "é do ES"} e precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.`,
+    legendaReserva: (a) => {
+      const lugar = a.category === "brasil" ? "Brasil" : a.city ? `${a.city} (ES)` : "Espírito Santo";
+      const tags = [a.city ? slugTag(a.city) : "", "espiritosanto", "capixaba", "noticiases", "moquecanews"];
+      return `📍 ${lugar} | ${a.title}\n\n${a.subtitle}\n\n📲 Manda pra quem precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
+    },
   },
 
   correio: {

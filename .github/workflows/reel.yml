@@ -1,20 +1,34 @@
 name: Reel no Instagram
 
-# Dois jeitos de rodar:
-# - automático: 7 horários por dia, escolhe sozinho a notícia mais "viralizável" (scripts/auto-reel.mjs)
-# - manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia
+# @moqueca.es — grade diária em reels/scripts/agenda.mjs (GRADE_MOQUECA, horário de Brasília):
+#   notícias      6h45, 8h30, 10h30, 14h, 16h30, 18h e 21h (cartão e narrado se alternam; o ES vem primeiro)
+#   curiosidades  12h15 e 19h ("o ES que você não conhecia", reels/pautas/moqueca.json)
+# O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica AGENDADO no WoopSocial.
+# Toda execução também confere as duas curiosidades do dia e agenda a que faltar.
+# Alcance: a curiosidade das 12h15 sai como reel de teste (primeiro para quem não segue); curiosidades e até 2 notícias
+# fortes vão também para o story; às 21h40 o resumo do dia e, às 22h, os 2 reels mais vistos vão para o story.
+# Manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia; publica na hora.
 on:
   schedule:
-    # horários de Brasília (UTC-3): 7h37, 9h37, 11h37, 13h37, 16h07, 18h37, 21h07
-    - cron: "37 10,12,14,16,21 * * *"
-    - cron: "7 19 * * *"
-    - cron: "7 0 * * *"
+    # cada linha é uma vaga; a vaga sai do horário, no passo "Formato"
+    - cron: "17 7 * * *" # vai ao ar às 06:45
+    - cron: "7 9 * * *" # vai ao ar às 08:30
+    - cron: "7 11 * * *" # vai ao ar às 10:30
+    - cron: "37 14 * * *" # vai ao ar às 14:00
+    - cron: "7 17 * * *" # vai ao ar às 16:30
+    - cron: "37 18 * * *" # vai ao ar às 18:00
+    - cron: "37 21 * * *" # vai ao ar às 21:00
   workflow_dispatch:
     inputs:
       article_id:
         description: "ID da notícia (vazio = escolher automaticamente)"
         required: false
         default: ""
+      formato:
+        description: "Formato (automático sem ID)"
+        type: choice
+        options: [cartao, narrado, pauta]
+        default: narrado
 
 concurrency:
   # automáticos numa fila só; manuais por notícia
@@ -24,7 +38,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -47,6 +61,26 @@ jobs:
       - name: FFmpeg e fontes de emoji
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
 
+      - name: Voz (vozes neurais grátis via edge-tts)
+        run: pip install --quiet edge-tts==7.3.1
+
+      - name: Formato
+        id: fmt
+        run: |
+          case "${{ github.event.schedule }}" in
+            "17 7 * * *") v=06:45 f=cartao ;;
+            "7 9 * * *") v=08:30 f=narrado ;;
+            "7 11 * * *") v=10:30 f=cartao ;;
+            "37 14 * * *") v=14:00 f=narrado ;;
+            "7 17 * * *") v=16:30 f=cartao ;;
+            "37 18 * * *") v=18:00 f=narrado ;;
+            "37 21 * * *") v=21:00 f=narrado ;;
+            *) v= f="${{ inputs.formato }}" ;;
+          esac
+          echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"
+          echo "vaga=$v" >> "$GITHUB_OUTPUT"
+          echo "Formato: ${f:-narrado} · vaga: ${v:-agora}"
+
       - name: Dependências
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -65,7 +99,7 @@ jobs:
       - name: Escolher a notícia e postar o reel (automático)
         if: inputs.article_id == ''
         working-directory: reels
-        run: node scripts/auto-reel.mjs
+        run: node scripts/auto-reel.mjs --marca moqueca --formato "${{ steps.fmt.outputs.formato }}" --vaga "${{ steps.fmt.outputs.vaga }}"
 
       - name: Marcar erro
         if: failure() && inputs.article_id != ''

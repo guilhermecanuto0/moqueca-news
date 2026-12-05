@@ -3,10 +3,10 @@
 import "./env.mjs";
 import { createClient } from "@supabase/supabase-js";
 import { GoogleGenAI } from "@google/genai";
-import { gerarEPostar, publicarStory } from "./post-reel.mjs";
+import { gerarEPostar, publicar, publicarStory } from "./post-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
-import { VAGAS_CURIOSIDADE, VAGAS_NOTICIA, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
+import { GRADES, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
 import { ehServico, ehUrgente, cabe, contar, testeLigado, desligarTeste, anotarTeste, testesRecentes } from "./viral.mjs";
 
@@ -18,7 +18,14 @@ const FORMATO = process.argv.includes("--formato") ? process.argv[process.argv.i
 const VAGA = process.argv.includes("--vaga") ? process.argv[process.argv.indexOf("--vaga") + 1] || null : null;
 // --urgente: roda de hora em hora, fora da grade; só posta fato grave das últimas 3 horas
 const URGENTE = process.argv.includes("--urgente");
+// grade de horários da marca (agenda.mjs)
+const GRADE = GRADES[marca.id] ?? GRADES.correio;
+const VAGAS_CURIOSIDADE = GRADE.curiosidade;
+const VAGAS_NOTICIA = GRADE.noticia;
 if (VAGA && !VAGAS_NOTICIA[VAGA]) throw new Error(`Vaga desconhecida: ${VAGA}`);
+const moqueca = marca.id === "moqueca";
+// curiosidades, reel de teste e stories: as duas marcas (o moqueca pode desligar com MOQUECA_CURIOSIDADES=0)
+const COM_CURIOSIDADES = marca.id === "correio" || (moqueca && process.env.MOQUECA_CURIOSIDADES !== "0");
 const c = marca.colunas;
 const MIN_GAP_MIN = 50; // evita dois reels colados se o agendador disparar duas vezes
 
@@ -119,7 +126,9 @@ async function rank(list, posted) {
  * se uma execução falhar, a seguinte resolve.
  */
 async function curiosidadesDoDia() {
-  const { proximaPauta, narradoPauta, marcarPautaPostada, conferirPautas, baixarPronto, legendaPauta, comprimir } = await import("./narrado.mjs");
+  const { proximaPauta, narradoPauta, marcarPautaPostada, conferirPautas, baixarPronto, legendaPauta, comprimir } = await import(
+    moqueca ? "./narrado-moqueca.mjs" : "./narrado.mjs"
+  );
   const { publicar, situacaoPost } = await import("./post-reel.mjs");
   // reel de teste recusado depois de agendado: desliga o teste (a pauta volta à fila logo abaixo)
   for (const t of await testesRecentes()) if ((await situacaoPost(t.post)) === "FAILED" && !simulate) await desligarTeste(`post ${t.post} falhou`);
@@ -164,6 +173,7 @@ async function curiosidadesDoDia() {
       postId = await publicar({ marca, video, legenda: legendaPauta(pauta), quando });
     }
     await marcarPautaPostada(pauta.id, postId, quando ?? new Date(), vaga);
+    if (moqueca) await (await import("./narrado-moqueca.mjs")).guardarVideo(postId, video);
     // o mesmo vídeo no story, 20 min depois: quem segue vê mesmo sem abrir os reels
     if (await cabe("curiosidade")) {
       if (await publicarStory({ marca, video, quando })) await contar("curiosidade");
@@ -203,9 +213,61 @@ async function urgente({ ordem, urgentes }) {
   process.exit(1);
 }
 
+/**
+ * moqueca, fim do dia: o resumo do dia e os 2 reels mais vistos das últimas 24 h vão para o story de quem segue.
+ * WoopSocial não faz enquete em story: a pergunta fica na tela final do resumo.
+ */
+async function storiesDaNoite() {
+  const { narradoResumo, comprimir, baixarVideo } = await import("./narrado-moqueca.mjs");
+  const depois = (hhmm, min = 10) => new Date(Math.max(horaDaVaga(hhmm).getTime(), Date.now() + min * 60e3));
+  if (simulate) console.log("Stories da noite: resumo do dia + 2 mais vistos (simulação: só lista os mais vistos).");
+  else if (await cabe("resumo")) {
+    try {
+      const { out } = await narradoResumo();
+      if ((await publicar({ marca, video: comprimir(out), legenda: "", quando: depois("21:40"), tipo: "STORY" }))) await contar("resumo");
+    } catch (e) {
+      console.warn(`  (resumo do dia não saiu: ${e.message.slice(0, 160)})`);
+    }
+  }
+  try {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const ontem = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+    const q = new URLSearchParams({ startDate: ontem, endDate: hoje, sortBy: "views", platform: "INSTAGRAM", limit: "40" });
+    const res = await fetch(`https://api.woopsocial.com/v1/social-account-posts/analytics?${q}`, {
+      headers: { Authorization: `Bearer ${process.env.WOOPSOCIAL_API_KEY?.trim()}` },
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!res.ok) throw new Error(`WoopSocial ${res.status}`);
+    const posts = ((await res.json()).socialAccountPosts ?? []).filter((p) => Date.now() - new Date(p.deliveryCompletedAt ?? 0) < 26 * 3600e3);
+    const horarios = ["22:00", "22:20"];
+    for (const p of posts) {
+      if (!(await cabe("maisVistos"))) break;
+      const video = await baixarVideo(p.postId); // só existe para reels do moqueca (os do Correio ficam de fora)
+      if (!video) continue;
+      console.log(`Mais visto → story: post ${p.postId} (${p.metrics?.views ?? "?"} views)`);
+      if (simulate) break;
+      await publicar({ marca, video, legenda: "", quando: depois(horarios.shift() ?? "22:40"), tipo: "STORY" });
+      await contar("maisVistos");
+    }
+  } catch (e) {
+    console.warn(`  (mais vistos não saíram: ${e.message.slice(0, 160)})`);
+  }
+}
+
+/** Reel narrado do moqueca: gerado aqui; se a voz falhar, sai como cartão */
+async function videoNarradoMoqueca(id) {
+  try {
+    const { narradoNoticia, comprimir } = await import("./narrado-moqueca.mjs");
+    return comprimir((await narradoNoticia(id)).out);
+  } catch (e) {
+    console.warn(`  (narrado falhou: ${e.message.slice(0, 200)}; seguindo com o cartão)`);
+    return undefined;
+  }
+}
+
 async function main() {
   const correio = marca.id === "correio";
-  if (correio && !URGENTE) {
+  if (COM_CURIOSIDADES && !URGENTE) {
     try {
       await curiosidadesDoDia();
     } catch (e) {
@@ -258,10 +320,16 @@ async function main() {
   for (const a of fortes.slice(0, 2)) {
     try {
       console.log(`\n▶ Reel: ${a.title}`);
-      const feito = await gerarEPostar(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado", quando });
+      let feito;
+      if (moqueca) {
+        await setReelStatus(a.id, "gerando", {}, marca);
+        const video = FORMATO === "narrado" ? await videoNarradoMoqueca(a.id) : undefined;
+        feito = await gerarEPostar(a.id, { marca, formato: "cartao", video, quando });
+        await (await import("./narrado-moqueca.mjs")).guardarVideo(feito.postId, feito.video);
+      } else feito = await gerarEPostar(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado", quando });
       // notícia de impacto também vai para o story de quem segue (até 2 por dia)
       const destaque = r.urgentes.has(a.id) || ehUrgente(a) || (a.relevance ?? 0) >= 9;
-      if (correio && destaque && (await cabe("destaque"))) if (await publicarStory({ marca, video: feito.video, quando })) await contar("destaque");
+      if (destaque && (await cabe("destaque"))) if (await publicarStory({ marca, video: feito.video, quando })) await contar("destaque");
       return;
     } catch (e) {
       console.error(`✖ ${e.message}`);
@@ -271,7 +339,12 @@ async function main() {
   process.exit(1);
 }
 
-main().catch((e) => {
+main()
+  .then(async () => {
+    // moqueca, última vaga do dia: resumo e mais vistos no story (mesmo se a vaga não teve reel)
+    if (moqueca && VAGA === "21:00" && !URGENTE) await storiesDaNoite();
+  })
+  .catch((e) => {
   console.error("✖", e.message);
   process.exit(1);
 });

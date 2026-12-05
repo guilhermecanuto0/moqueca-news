@@ -17,6 +17,29 @@ export const VAGAS_NOTICIA = {
   "21:00": "narrado",
 };
 
+/**
+ * Grade do moqueca.news (@moqueca.es): 7 notícias (cartão e narrado) e 2 curiosidades capixabas nos mesmos
+ * horários nobres do Correio (cada marca posta no próprio perfil, então não disputam a vaga).
+ */
+export const GRADE_MOQUECA = {
+  curiosidade: VAGAS_CURIOSIDADE,
+  noticia: {
+    "06:45": "cartao",
+    "08:30": "narrado",
+    "10:30": "cartao",
+    "14:00": "narrado",
+    "16:30": "cartao",
+    "18:00": "narrado",
+    "21:00": "narrado",
+  },
+};
+
+/** Grade de cada marca */
+export const GRADES = {
+  correio: { curiosidade: VAGAS_CURIOSIDADE, noticia: VAGAS_NOTICIA },
+  moqueca: GRADE_MOQUECA,
+};
+
 /** Dia em Brasília, AAAA-MM-DD */
 export const dia = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(d);
 

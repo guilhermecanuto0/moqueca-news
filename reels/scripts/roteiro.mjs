@@ -28,7 +28,7 @@ const SCHEMA = {
         required: ["kicker", "text"],
       },
     },
-    cta: { type: "string", description: "Pergunta ou chamada final, até 55 caracteres, que leva a ler a matéria completa" },
+    cta: { type: "string", description: "Pergunta curta ou chamada final, até 55 caracteres, do jeito que as instruções pedem" },
   },
   required: ["hook", "stat", "points", "cta"],
 };
@@ -70,7 +70,7 @@ export function fallbackScript(a) {
     hook: clip(a.title, 80),
     stat: null,
     points: picked.map((t, i) => ({ kicker: kickers[i], text: t })),
-    cta: "Leia a matéria completa",
+    cta: "Manda pra quem precisa saber disso",
   };
 }
 
@@ -81,7 +81,7 @@ function normalize(s, a) {
     hook: clip(s.hook || a.title, 80),
     stat: s.stat?.value && s.stat?.label && /\d/.test(s.stat.value) ? { value: clip(s.stat.value, 12), label: clip(s.stat.label, 80) } : null,
     points: points.map((p) => ({ kicker: clip(p.kicker, 24), text: clip(p.text, 115) })),
-    cta: clip(s.cta || "Leia a matéria completa", 60),
+    cta: clip(s.cta || "Manda pra quem precisa saber disso", 60),
   };
 }
 

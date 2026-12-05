@@ -8,11 +8,13 @@ import { ehServico, ehUrgente } from "./regras.mjs";
 export { ehServico, ehUrgente };
 
 /** Quantos stories de cada tipo por dia, no máximo (para quem segue não começar a pular) */
-export const LIMITE = { curiosidade: 2, destaque: 2, servico: 2, urgente: 2 };
+export const LIMITE = { curiosidade: 2, destaque: 2, servico: 2, urgente: 2, resumo: 1, maisVistos: 2 };
 
 const sb = () =>
   createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const BUCKET = "correio";
+// cada marca guarda o próprio estado; sem "--marca moqueca" na linha de comando, é o Correio (como sempre foi)
+const MARCA_ARG = process.argv.includes("--marca") ? process.argv[process.argv.indexOf("--marca") + 1] : null;
+const BUCKET = MARCA_ARG === "moqueca" ? "moqueca" : "correio";
 const ARQ = "alcance.json";
 
 async function ler() {
@@ -20,6 +22,8 @@ async function ler() {
   return data ? JSON.parse(await data.text()) : {};
 }
 async function gravar(e) {
+  const { error: semBucket } = await sb().storage.getBucket(BUCKET);
+  if (semBucket) await sb().storage.createBucket(BUCKET, { public: false });
   // guarda só os últimos 10 dias
   const dias = Object.keys(e.dias ?? {}).sort().slice(-10);
   e.dias = Object.fromEntries(dias.map((d) => [d, e.dias[d]]));

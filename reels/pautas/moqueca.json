@@ -1,0 +1,258 @@
+[
+ {
+  "id": "capital-numa-ilha",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A capital que nasceu numa ilha",
+  "lugar": "Vitória",
+  "fontes": "IBGE e Prefeitura de Vitória",
+  "pergunta": "Você sabia? Conta aqui de onde você é.",
+  "hashtags": ["vitoria", "vitoriaes", "espiritosanto", "capixaba", "curiosidades", "historia"],
+  "blocos": [
+   { "fala": "Só três capitais do Brasil nasceram numa ilha. Uma delas é Vitória.", "imagem": "vitoria-panorama" },
+   { "fala": "As outras duas são Florianópolis, em Santa Catarina, e São Luís, no Maranhão.", "imagem": "terceira-ponte", "dado": { "tipo": "lista", "itens": ["Vitória", "Florianópolis", "São Luís"] } },
+   { "fala": "Vitória foi fundada em 8 de setembro de 1551, e o centro da cidade fica na Ilha de Vitória.", "imagem": "palacio-anchieta", "dado": { "tipo": "numero", "valor": "1551", "rotulo": "fundação de Vitória" } },
+   { "fala": "Hoje, a ilha se liga ao continente por pontes, como a Terceira Ponte, que leva a Vila Velha.", "imagem": "terceira-ponte-2" },
+   { "fala": "Manda pra quem mora em Vitória e nunca tinha pensado nisso.", "imagem": "vitoria-panorama" }
+  ]
+ },
+ {
+  "id": "moqueca-panela-de-barro",
+  "editoria": "Orgulho capixaba",
+  "titulo": "O segredo da moqueca capixaba",
+  "lugar": "Vitória",
+  "fontes": "Iphan",
+  "pergunta": "Moqueca é capixaba, o resto é peixada. Concorda?",
+  "hashtags": ["moquecacapixaba", "moqueca", "paneleirasdegoiabeiras", "espiritosanto", "capixaba", "culinaria"],
+  "blocos": [
+   { "fala": "Moqueca capixaba não leva dendê nem leite de coco.", "imagem": "moqueca" },
+   { "fala": "O sabor vem do peixe fresco, do tomate, da cebola, do coentro e do urucum, que dá a cor.", "imagem": "moqueca", "dado": { "tipo": "lista", "itens": ["Peixe fresco", "Tomate e cebola", "Coentro", "Urucum"] } },
+   { "fala": "E ela é feita na panela de barro das paneleiras de Goiabeiras, em Vitória, com uma técnica de origem indígena.", "imagem": "paneleiras-2" },
+   { "fala": "Em 2002, o ofício das paneleiras virou o primeiro saber registrado como patrimônio imaterial do Brasil pelo Iphan.", "imagem": "paneleiras-2", "dado": { "tipo": "numero", "valor": "2002", "rotulo": "1º saber registrado pelo Iphan" } },
+   { "fala": "Manda pra aquele amigo que acha que moqueca é tudo igual.", "imagem": "moqueca" }
+  ]
+ },
+ {
+  "id": "por-que-vila-velha",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "Por que Vila Velha se chama Vila Velha",
+  "lugar": "Vila Velha",
+  "fontes": "Prefeitura de Vila Velha e IBGE",
+  "pergunta": "Você sabia por que tem esse nome?",
+  "hashtags": ["vilavelha", "vilavelhaes", "espiritosanto", "capixaba", "historia", "curiosidades"],
+  "blocos": [
+   { "fala": "Vila Velha já foi a capital do Espírito Santo.", "imagem": "penha" },
+   { "fala": "Foi ali que Vasco Fernandes Coutinho desembarcou, em 23 de maio de 1535, e fundou a Vila do Espírito Santo.", "imagem": "vila-velha-praia", "dado": { "tipo": "numero", "valor": "1535", "rotulo": "chegada dos portugueses" } },
+   { "fala": "Em 1551, a sede foi transferida para a ilha, na Vila Nova, que virou Vitória.", "imagem": "vitoria-panorama", "dado": { "tipo": "troca", "de": "Vila do Espírito Santo", "para": "Vila Velha" } },
+   { "fala": "A primeira vila passou a ser chamada de Vila Velha. É a cidade mais antiga do estado.", "imagem": "vila-velha-itapoa" },
+   { "fala": "Manda pra quem é de Vila Velha e não sabia disso.", "imagem": "penha" }
+  ]
+ },
+ {
+  "id": "trindade-ilha-capixaba",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A ilha capixaba no meio do oceano",
+  "lugar": "Ilha da Trindade",
+  "fontes": "Marinha do Brasil e IBGE",
+  "pergunta": "Você sabia que essa ilha é capixaba?",
+  "hashtags": ["ilhadatrindade", "trindade", "vitoriaes", "espiritosanto", "capixaba", "curiosidades"],
+  "blocos": [
+   { "fala": "Existe uma ilha capixaba a mais de mil quilômetros da costa.", "imagem": "trindade" },
+   { "fala": "É a Ilha da Trindade, no meio do Atlântico. Junto com Martim Vaz, ela faz parte do município de Vitória.", "imagem": "trindade-2" },
+   { "fala": "Lá não mora ninguém de forma permanente. Quem fica na ilha são militares da Marinha e pesquisadores, em revezamento.", "imagem": "trindade" },
+   { "fala": "A ilha também é um dos lugares onde a tartaruga-verde desova no Brasil.", "imagem": "trindade-2" },
+   { "fala": "Manda pra quem acha que conhece tudo do Espírito Santo.", "imagem": "trindade" }
+  ]
+ },
+ {
+  "id": "convento-da-penha",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "O convento sobre uma pedra de 154 metros",
+  "lugar": "Vila Velha",
+  "fontes": "Convento da Penha e Iphan",
+  "pergunta": "Você já subiu até o Convento?",
+  "hashtags": ["conventodapenha", "vilavelha", "festadapenha", "espiritosanto", "capixaba", "historia"],
+  "blocos": [
+   { "fala": "O cartão-postal do Espírito Santo tem mais de 450 anos.", "imagem": "penha" },
+   { "fala": "O Convento da Penha começou com o frei Pedro Palácios, que chegou a Vila Velha em 1558.", "imagem": "penha", "dado": { "tipo": "numero", "valor": "1558", "rotulo": "chegada de frei Pedro Palácios" } },
+   { "fala": "Ele fica no alto de um penhasco de 154 metros, de onde se vê Vitória e Vila Velha.", "imagem": "vitoria-panorama", "dado": { "tipo": "numero", "valor": "154 m", "rotulo": "altura do penhasco" } },
+   { "fala": "É um dos santuários mais antigos do Brasil, e a Festa da Penha reúne multidões todo ano, depois da Páscoa.", "imagem": "penha" },
+   { "fala": "Manda pra quem ainda não subiu até lá.", "imagem": "penha" }
+  ]
+ },
+ {
+  "id": "tartaruga-de-couro",
+  "editoria": "Natureza capixaba",
+  "titulo": "A maior tartaruga do mundo escolheu o ES",
+  "lugar": "Linhares",
+  "fontes": "Projeto Tamar e ICMBio",
+  "pergunta": "Você já viu uma desova?",
+  "hashtags": ["tartarugadecouro", "projetotamar", "regencia", "linhares", "espiritosanto", "natureza"],
+  "blocos": [
+   { "fala": "A maior tartaruga marinha do mundo só desova com frequência num lugar do Brasil: o litoral norte do Espírito Santo.", "imagem": "tartaruga-couro" },
+   { "fala": "É a tartaruga-de-couro, que pode passar de 500 quilos.", "imagem": "tartaruga-couro", "dado": { "tipo": "numero", "valor": "500 kg", "rotulo": "pode passar disso" } },
+   { "fala": "A região de Regência, em Linhares, perto da foz do Rio Doce, é a principal área de desova da espécie no país.", "imagem": "regencia" },
+   { "fala": "O Projeto Tamar acompanha os ninhos. A espécie é ameaçada de extinção.", "imagem": "regencia" },
+   { "fala": "Manda pra quem ama o mar capixaba.", "imagem": "tartaruga-couro" }
+  ]
+ },
+ {
+  "id": "pico-da-bandeira",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "O teto do Espírito Santo",
+  "lugar": "Caparaó",
+  "fontes": "ICMBio e IBGE",
+  "pergunta": "Você encararia essa subida de madrugada?",
+  "hashtags": ["picodabandeira", "caparao", "parquenacionaldocaparao", "espiritosanto", "capixaba", "trilha"],
+  "blocos": [
+   { "fala": "O ponto mais alto do Espírito Santo tem 2.892 metros.", "imagem": "pico-bandeira", "dado": { "tipo": "numero", "valor": "2.892 m", "rotulo": "Pico da Bandeira" } },
+   { "fala": "É o Pico da Bandeira, na divisa com Minas Gerais, dentro do Parque Nacional do Caparaó.", "imagem": "pico-bandeira" },
+   { "fala": "Ele é o terceiro ponto mais alto do Brasil, e por muito tempo foi considerado o mais alto do país.", "imagem": "pico-bandeira", "dado": { "tipo": "numero", "valor": "3º", "rotulo": "mais alto do Brasil" } },
+   { "fala": "Muita gente sobe de madrugada para ver o sol nascer acima das nuvens.", "imagem": "pico-bandeira" },
+   { "fala": "Manda pra quem vai subir com você.", "imagem": "pico-bandeira" }
+  ]
+ },
+ {
+  "id": "areia-preta-guarapari",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A areia que fez Guarapari virar Cidade Saúde",
+  "lugar": "Guarapari",
+  "fontes": "Prefeitura de Guarapari",
+  "pergunta": "Você já se enterrou na areia preta?",
+  "hashtags": ["guarapari", "areiapreta", "cidadesaude", "espiritosanto", "capixaba", "praia"],
+  "blocos": [
+   { "fala": "Tem praia em Guarapari com areia levemente radioativa.", "imagem": "guarapari" },
+   { "fala": "É a areia monazítica, escura, que aparece em praias como a da Areia Preta.", "imagem": "guarapari-2" },
+   { "fala": "A fama dessa areia atraiu turistas atrás de supostos efeitos medicinais, e Guarapari ganhou o apelido de Cidade Saúde.", "imagem": "guarapari", "dado": { "tipo": "troca", "de": "Guarapari", "para": "Cidade Saúde" } },
+   { "fala": "Até hoje tem gente que se enterra na areia preta para experimentar.", "imagem": "guarapari-2" },
+   { "fala": "Manda pra quem vai pra Guarapari no verão.", "imagem": "guarapari" }
+  ]
+ },
+ {
+  "id": "pomeranos-jetiba",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A língua de um país que sumiu do mapa",
+  "lugar": "Santa Maria de Jetibá",
+  "fontes": "Prefeitura de Santa Maria de Jetibá e IBGE",
+  "pergunta": "Você conhece alguém que fala pomerano?",
+  "hashtags": ["santamariadejetiba", "pomeranos", "pomerano", "espiritosanto", "capixaba", "cultura"],
+  "blocos": [
+   { "fala": "No Espírito Santo se fala a língua de uma terra que não existe mais.", "imagem": "jetiba" },
+   { "fala": "É o pomerano, trazido por imigrantes da Pomerânia, uma região à beira do mar Báltico, entre a Alemanha e a Polônia.", "imagem": "jetiba" },
+   { "fala": "Depois da Segunda Guerra, a Pomerânia deixou de existir como região própria. Mas a língua continuou viva nas montanhas capixabas.", "imagem": "jetiba" },
+   { "fala": "Em Santa Maria de Jetibá, o pomerano é língua cooficial, ao lado do português.", "imagem": "jetiba", "dado": { "tipo": "lista", "itens": ["Português", "Pomerano"] } },
+   { "fala": "Manda pra quem tem sobrenome pomerano na família.", "imagem": "jetiba" }
+  ]
+ },
+ {
+  "id": "pedra-azul",
+  "editoria": "Natureza capixaba",
+  "titulo": "A pedra que muda de cor",
+  "lugar": "Domingos Martins",
+  "fontes": "Iema",
+  "pergunta": "Você já viu a Pedra Azul de perto?",
+  "hashtags": ["pedraazul", "domingosmartins", "montanhascapixabas", "espiritosanto", "capixaba", "natureza"],
+  "blocos": [
+   { "fala": "Tem uma pedra nas montanhas capixabas que parece mudar de cor durante o dia.", "imagem": "pedra-azul" },
+   { "fala": "É a Pedra Azul, em Domingos Martins. Dependendo da luz, ela aparece azulada, esverdeada ou dourada.", "imagem": "pedra-azul-2" },
+   { "fala": "O topo fica a cerca de 1.822 metros de altitude, dentro do Parque Estadual da Pedra Azul.", "imagem": "pedra-azul", "dado": { "tipo": "numero", "valor": "1.822 m", "rotulo": "altitude da Pedra Azul" } },
+   { "fala": "E num dos lados dela dá pra ver uma formação que lembra um lagarto subindo a rocha.", "imagem": "pedra-azul-noite" },
+   { "fala": "Manda pra quem topa uma viagem pras montanhas.", "imagem": "pedra-azul-2" }
+  ]
+ },
+ {
+  "id": "anchieta-no-es",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "O santo que ajudou a fundar São Paulo morreu no ES",
+  "lugar": "Anchieta",
+  "fontes": "Governo do ES e Vaticano",
+  "pergunta": "Você já fez os Passos de Anchieta?",
+  "hashtags": ["anchieta", "joseanchieta", "palacioanchieta", "espiritosanto", "capixaba", "historia"],
+  "blocos": [
+   { "fala": "O padre que ajudou a fundar São Paulo morreu no Espírito Santo.", "imagem": "palacio-anchieta" },
+   { "fala": "José de Anchieta morreu em 1597, em Reritiba, a cidade que hoje leva o nome dele: Anchieta.", "imagem": "igreja-anchieta", "dado": { "tipo": "troca", "de": "Reritiba", "para": "Anchieta" } },
+   { "fala": "Ele foi sepultado em Vitória, onde hoje fica o Palácio Anchieta, sede do governo do estado.", "imagem": "lapide-anchieta" },
+   { "fala": "Em 2014, o papa Francisco declarou Anchieta santo.", "imagem": "palacio-anchieta", "dado": { "tipo": "numero", "valor": "2014", "rotulo": "canonização" } },
+   { "fala": "Manda pra quem não sabia dessa história.", "imagem": "igreja-anchieta" }
+  ]
+ },
+ {
+  "id": "cafe-conilon",
+  "editoria": "Orgulho capixaba",
+  "titulo": "O ES é o maior produtor de conilon do Brasil",
+  "lugar": "Espírito Santo",
+  "fontes": "Conab e Incaper",
+  "pergunta": "Seu café de hoje veio do ES?",
+  "hashtags": ["cafeconilon", "conilon", "cafecapixaba", "espiritosanto", "capixaba", "agro"],
+  "blocos": [
+   { "fala": "Tem uma boa chance de o seu café ter vindo do Espírito Santo.", "imagem": "cafe-conilon" },
+   { "fala": "O estado é o maior produtor de café conilon do Brasil, e o segundo maior produtor de café do país.", "imagem": "cafe-conilon", "dado": { "tipo": "lista", "itens": ["1º em conilon", "2º em café"] } },
+   { "fala": "O conilon é mais encorpado e muito usado no café solúvel e nas misturas que vão para o supermercado.", "imagem": "cafe-conilon" },
+   { "fala": "No norte do estado, o café movimenta a economia de dezenas de cidades.", "imagem": "cafe-conilon" },
+   { "fala": "Manda pra quem não vive sem café.", "imagem": "cafe-conilon" }
+  ]
+ },
+ {
+  "id": "itaunas-dunas",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A vila que foi engolida pela areia",
+  "lugar": "Conceição da Barra",
+  "fontes": "Iema e Prefeitura de Conceição da Barra",
+  "pergunta": "Você já foi a Itaúnas?",
+  "hashtags": ["itaunas", "conceicaodabarra", "dunasdeitaunas", "espiritosanto", "capixaba", "forro"],
+  "blocos": [
+   { "fala": "No norte do Espírito Santo, uma vila inteira ficou embaixo da areia.", "imagem": "itaunas" },
+   { "fala": "Foi a antiga vila de Itaúnas, em Conceição da Barra. Com o tempo, as dunas avançaram e cobriram as casas.", "imagem": "itaunas-2" },
+   { "fala": "Os moradores tiveram que se mudar para o outro lado do Rio Itaúnas, onde fica a vila de hoje.", "imagem": "itaunas" },
+   { "fala": "As dunas agora fazem parte do Parque Estadual de Itaúnas, e a vila virou ponto de encontro do forró, com festival nacional todo ano.", "imagem": "itaunas-2" },
+   { "fala": "Manda pra quem vai com você pra Itaúnas.", "imagem": "itaunas" }
+  ]
+ },
+ {
+  "id": "casaca-do-congo",
+  "editoria": "Orgulho capixaba",
+  "titulo": "O instrumento que é a cara do ES",
+  "lugar": "Espírito Santo",
+  "fontes": "Secretaria de Cultura do ES",
+  "pergunta": "Você já viu uma banda de congo ao vivo?",
+  "hashtags": ["congocapixaba", "casaca", "bandadecongo", "espiritosanto", "capixaba", "cultura"],
+  "blocos": [
+   { "fala": "O congo capixaba tem um instrumento que você dificilmente vê em outro lugar.", "imagem": "congo" },
+   { "fala": "É a casaca: um reco-reco de madeira com uma cabeça esculpida no topo.", "imagem": "casaca" },
+   { "fala": "O som sai quando se raspa uma vareta nas ranhuras da madeira, junto com os tambores das bandas de congo.", "imagem": "congo", "dado": { "tipo": "lista", "itens": ["Casaca", "Tambores", "Cantos"] } },
+   { "fala": "O congo é uma das tradições mais fortes do estado, de origem afro-brasileira e indígena.", "imagem": "congo" },
+   { "fala": "Manda pra quem tem orgulho de ser capixaba.", "imagem": "casaca" }
+  ]
+ },
+ {
+  "id": "santa-teresa-ruschi",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A cidade dos beija-flores",
+  "lugar": "Santa Teresa",
+  "fontes": "Prefeitura de Santa Teresa e INMA",
+  "pergunta": "Você já foi a Santa Teresa?",
+  "hashtags": ["santateresa", "santateresaes", "augustoruschi", "espiritosanto", "capixaba", "natureza"],
+  "blocos": [
+   { "fala": "Um dos maiores naturalistas do Brasil nasceu nas montanhas do Espírito Santo.", "imagem": "santa-teresa" },
+   { "fala": "Augusto Ruschi nasceu em Santa Teresa, em 1915, e dedicou a vida a estudar beija-flores e orquídeas.", "imagem": "santa-teresa", "dado": { "tipo": "numero", "valor": "1915", "rotulo": "nascimento de Ruschi" } },
+   { "fala": "Ele é o patrono da ecologia no Brasil, por lei federal.", "imagem": "santa-teresa" },
+   { "fala": "Santa Teresa foi colonizada por imigrantes italianos no fim do século dezenove, e até hoje é famosa pelos beija-flores.", "imagem": "santa-teresa" },
+   { "fala": "Manda pra quem ama natureza.", "imagem": "santa-teresa" }
+  ]
+ },
+ {
+  "id": "terceira-ponte",
+  "editoria": "O ES que você não conhecia",
+  "titulo": "A ponte que levou 11 anos para ficar pronta",
+  "lugar": "Vitória e Vila Velha",
+  "fontes": "Governo do ES",
+  "pergunta": "Quanto tempo você passa por dia na Terceira Ponte?",
+  "hashtags": ["terceiraponte", "vitoriaes", "vilavelha", "espiritosanto", "capixaba", "historia"],
+  "blocos": [
+   { "fala": "A Terceira Ponte começou a ser construída em 1978 e só foi inaugurada em 1989.", "imagem": "terceira-ponte", "dado": { "tipo": "comparacao", "a": { "valor": "1978", "rotulo": "início das obras" }, "b": { "valor": "1989", "rotulo": "inauguração" } } },
+   { "fala": "Ela liga Vitória a Vila Velha e tem cerca de 3,3 quilômetros de extensão.", "imagem": "terceira-ponte-2", "dado": { "tipo": "numero", "valor": "3,3 km", "rotulo": "de extensão" } },
+   { "fala": "O vão central é bem alto para os navios passarem rumo ao porto de Vitória.", "imagem": "vitoria-panorama" },
+   { "fala": "Hoje, é o caminho de milhares de capixabas todos os dias e um dos cartões-postais do estado.", "imagem": "terceira-ponte" },
+   { "fala": "Manda pra quem encara a Terceira Ponte todo dia.", "imagem": "terceira-ponte-2" }
+  ]
+ }
+]

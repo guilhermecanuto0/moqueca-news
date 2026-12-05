@@ -222,8 +222,8 @@ ${statHtml}${pointsHtml}
     <div id="cta-in">
       <div id="cta-logo">${monogram(220)}</div>
       <div id="cta-q">${esc(script.cta)}</div>
-      <div id="cta-pill">Leia completo em moqueca.news</div>
-      <div id="cta-sub">Link na bio ↑</div>
+      <div id="cta-pill">Siga @moqueca.es</div>
+      <div id="cta-sub">O que acontece no ES, antes de todo mundo</div>
     </div>
   </div>
 
