@@ -1,0 +1,239 @@
+// Banca de revisão do Correio do Itabira: nenhum reel de notícia vai ao ar sem o OK de todos.
+//
+//   1. Revisora de português   ortografia, concordância, crase, pronome ambíguo, frase boa de falar
+//   2. Checador de fatos       tudo o que o reel diz está no texto de origem (nomes, cargos, órgãos, números, datas)
+//   3. Ética e jurídico        presunção de inocência, ECA, vítimas, sensacionalismo, crédito, nada de mandar ao concorrente
+//   4. Editor de redes         1ª frase de efeito e verdadeira, manchete inteira, pedido de compartilhar
+//   5. Editor de legenda       a legenda do post (fatos, fonte, chamada, hashtags de Cachoeiro)
+//   6. Inspetor técnico        o vídeo pronto: tamanho, duração, som, tela preta, silêncio (sem IA)
+//   7. Editor-chefe            corrige o que os juízes apontam e manda de volta à banca (até 2 rodadas)
+//
+// Problema "grave" que sobra depois das correções: o reel não sai (a máquina tenta a próxima notícia).
+// Sem IA disponível, a banca não tem como julgar: o reel também não sai.
+import "./env.mjs";
+import { spawnSync } from "child_process";
+import { GoogleGenAI } from "@google/genai";
+import { MODELOS } from "./modelos.mjs";
+
+// para julgar, o modelo mais cuidadoso primeiro
+const MODELOS_BANCA = [...new Set(["gemini-2.5-flash", ...MODELOS])];
+
+const PARECER = {
+  type: "object",
+  properties: {
+    aprovado: { type: "boolean" },
+    problemas: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          gravidade: { type: "string", enum: ["grave", "leve"] },
+          trecho: { type: "string", description: "o trecho exato com problema" },
+          motivo: { type: "string" },
+          correcao: { type: "string", description: "como o trecho deve ficar" },
+        },
+        required: ["gravidade", "trecho", "motivo", "correcao"],
+      },
+    },
+  },
+  required: ["aprovado", "problemas"],
+};
+
+const COMUM = `Você faz parte da banca de revisão do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do
+Espírito Santo no Instagram. O projeto é sério: um erro publicado mancha o nome do jornal. Seja rigoroso e objetivo.
+"grave" = não pode ir ao ar assim (erro de fato, erro de português visível, risco jurídico, frase ambígua que muda o sentido).
+"leve" = dá para melhorar, mas não impede. Aponte só problemas reais; se estiver tudo certo, aprovado = true e lista vazia.
+A "correcao" é o trecho já reescrito, pronto para substituir o original. Responda em JSON.`;
+
+export const JUIZES = {
+  portugues: {
+    nome: "Revisora de português",
+    papel: `Você é a revisora de português (norma culta do Brasil, mas texto de rádio, falado).
+Confira: ortografia e acentos; concordância verbal e nominal; regência e crase; pontuação que muda a leitura; repetição
+de palavras; e principalmente PRONOMES AMBÍGUOS: "ele/ela/dele/dela/seu/sua" que possam apontar para mais de um
+substantivo. Ex.: "Esta cachoeira tem nome de mulher. E, por trás dele, um engenheiro" é ambíguo (dele = nome? = a
+cachoeira?): o certo é repetir o substantivo ("por trás do nome"). Frases que soam estranhas em voz alta também contam.
+Manchete cortada no meio, palavra truncada ou frase sem fim é grave.`,
+  },
+  fatos: {
+    nome: "Checador de fatos",
+    papel: `Você é o checador de fatos. Compare CADA afirmação do reel com o texto de origem.
+Grave: qualquer nome, cargo, órgão (ex.: trocar Guarda Civil por Polícia Rodoviária Federal), número, data, lugar ou
+relação de causa que não esteja no texto ou que esteja diferente; exagero que o texto não sustenta; dado na tela que
+não bate com a fala. "Ontem", "hoje" e dias da semana só se o texto disser. Leve: imprecisão pequena que não muda o sentido.`,
+  },
+  etica: {
+    nome: "Ética e jurídico",
+    papel: `Você é o editor de ética e o advogado do jornal.
+Grave: tratar suspeito como culpado (o certo é "suspeito", "investigado", "preso suspeito de"); identificar criança ou
+adolescente envolvido em ato infracional ou vítima (nome, apelido, escola, rua, parente que permita identificar: ECA);
+expor vítima de violência sexual; detalhar método de suicídio; sensacionalismo com morte ou tragédia; afirmação que pode
+ser difamação; mandar ler em outro site ou citar link de concorrente. A fonte precisa ser citada ao menos uma vez.`,
+  },
+  redes: {
+    nome: "Editor de redes",
+    papel: `Você é o editor de redes sociais. O reel abre com a 1ª frase em letra grande, sozinha na tela.
+Confira: a 1ª frase é de efeito, curta (até ~12 palavras), termina em ponto e é VERDADEIRA (nada de caça-clique que o
+texto não sustente); a manchete está inteira e faz sentido sozinha; o fim pede para mandar o vídeo a quem precisa saber,
+de forma natural. Gancho fraco é leve; gancho mentiroso ou manchete truncada é grave.`,
+  },
+  legenda: {
+    nome: "Editor de legenda",
+    papel: `Você é o editor da legenda do post. Confira: manchete em caixa-alta na 1ª linha; 1 ou 2 frases só com fatos do
+texto de origem; linha pedindo para mandar o vídeo a quem precisa saber; "Fonte: <veículo>."; hashtags com
+#cachoeirodeitapemirim #cachoeiro #sulcapixaba; nenhum link nem pedido para ler em outro site. Erro de fato ou de
+português é grave.`,
+  },
+};
+
+function ia() {
+  if (!process.env.GEMINI_API_KEY) throw new Error("Banca sem IA (GEMINI_API_KEY ausente): o reel não sai sem revisão");
+  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+}
+
+async function perguntar(system, contents, schema) {
+  const cliente = ia();
+  let ultimo;
+  for (const model of MODELOS_BANCA) {
+    try {
+      const r = await cliente.models.generateContent({
+        model,
+        contents,
+        config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0 },
+      });
+      return JSON.parse(r.text);
+    } catch (e) {
+      ultimo = e;
+    }
+  }
+  throw new Error(`Banca sem IA disponível (${String(ultimo?.message ?? ultimo).slice(0, 80)}): o reel não sai sem revisão`);
+}
+
+const fonteDe = (a) =>
+  `TEXTO DE ORIGEM (${a.source_name ?? "veículo"}${a.city ? `, ${a.city}` : ""}):\n${a.title}\n${a.subtitle ?? ""}\n\n${String(a.body ?? "").slice(0, 6000)}`;
+
+/** Checagens que não precisam de IA (valem antes de qualquer juiz) */
+export function checagensFixas(tipo, peca) {
+  const p = [];
+  const textos = JSON.stringify(peca);
+  if (/https?:\/\/|www\.|\.com\.br/i.test(textos)) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: "link", motivo: "link no reel ou na legenda", correcao: "tirar o link" });
+  if (/leia (a )?mat[ée]ria|acesse o site|no site d[oa]/i.test(textos)) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: "leia/site", motivo: "manda o público a outro site", correcao: "tirar" });
+  const titulo = peca.titulo ?? peca.hook;
+  if (titulo && /\s(de|da|do|das|dos|em|no|na|e|a|o|com|para|por|após)$/i.test(titulo.trim()))
+    p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: titulo, motivo: "manchete termina em preposição/artigo (cortada)", correcao: "manchete completa" });
+  if (tipo === "narrado") {
+    const primeira = String(peca.blocos?.[0]?.fala ?? "").split(/(?<=[.!?])\s/)[0];
+    const n = primeira.split(/\s+/).filter(Boolean).length;
+    if (n < 3 || n > 16) p.push({ juiz: "Regras fixas", gravidade: "leve", trecho: primeira, motivo: `1ª frase com ${n} palavras (o ideal são 4 a 12)`, correcao: "frase de efeito curta" });
+  }
+  if (tipo === "legenda") {
+    for (const h of ["#cachoeirodeitapemirim", "#cachoeiro", "#sulcapixaba"])
+      if (!String(peca.texto).toLowerCase().includes(h)) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: h, motivo: "hashtag fixa ausente", correcao: h });
+  }
+  return p;
+}
+
+const JUIZES_DE = { narrado: ["portugues", "fatos", "etica", "redes"], cartao: ["portugues", "fatos", "etica", "redes"], legenda: ["portugues", "fatos", "etica", "legenda"] };
+
+async function julgar(tipo, peca, a) {
+  const contents = `${fonteDe(a)}\n\nPEÇA PARA REVISAR (${tipo === "legenda" ? "legenda do post" : tipo === "cartao" ? "reel em cartões, sem narração" : "narração do reel, em blocos"}):\n${JSON.stringify(peca, null, 1)}`;
+  const pareceres = await Promise.all(
+    JUIZES_DE[tipo].map(async (k) => {
+      const r = await perguntar(`${COMUM}\n\n${JUIZES[k].papel}`, contents, PARECER);
+      return (r.problemas ?? []).map((x) => ({ ...x, juiz: JUIZES[k].nome }));
+    }),
+  );
+  return [...checagensFixas(tipo, peca), ...pareceres.flat()];
+}
+
+const FORMATO = {
+  narrado: "{ titulo, blocos: [{ fala }], pergunta } — mesmo número de blocos, na mesma ordem",
+  cartao: "{ hook, stat, points: [{ kicker, text }], cta } — mesmo número de points; stat pode ficar igual",
+  legenda: "{ texto }",
+};
+
+/** Editor-chefe: aplica as correções sem inventar nada */
+async function corrigir(tipo, peca, problemas, a) {
+  const system = `${COMUM}\n\nVocê é o editor-chefe. Reescreva a peça aplicando TODAS as correções apontadas pela banca, sem mudar o
+que está certo e sem acrescentar nenhum fato que não esteja no texto de origem. Mantenha o formato ${FORMATO[tipo]}.
+Responda só com a peça corrigida, em JSON.`;
+  const contents = `${fonteDe(a)}\n\nPEÇA:\n${JSON.stringify(peca, null, 1)}\n\nAPONTAMENTOS DA BANCA:\n${problemas
+    .map((x) => `- [${x.gravidade}] ${x.juiz}: "${x.trecho}" — ${x.motivo} → ${x.correcao}`)
+    .join("\n")}`;
+  const schemas = {
+    narrado: { type: "object", properties: { titulo: { type: "string" }, blocos: { type: "array", items: { type: "object", properties: { fala: { type: "string" } }, required: ["fala"] } }, pergunta: { type: "string" } }, required: ["titulo", "blocos", "pergunta"] },
+    cartao: {
+      type: "object",
+      properties: {
+        hook: { type: "string" },
+        stat: { type: "object", nullable: true, properties: { value: { type: "string" }, label: { type: "string" } } },
+        points: { type: "array", items: { type: "object", properties: { kicker: { type: "string" }, text: { type: "string" } }, required: ["kicker", "text"] } },
+        cta: { type: "string" },
+      },
+      required: ["hook", "points", "cta"],
+    },
+    legenda: { type: "object", properties: { texto: { type: "string" } }, required: ["texto"] },
+  };
+  const novo = await perguntar(system, contents, schemas[tipo]);
+  if (tipo === "narrado") {
+    if (novo.blocos?.length !== peca.blocos.length) throw new Error("Editor-chefe mudou o número de blocos");
+    // os quadros de dados já foram checados contra o texto: ficam como estavam
+    return { ...peca, titulo: novo.titulo, pergunta: novo.pergunta, blocos: peca.blocos.map((b, i) => ({ ...b, fala: novo.blocos[i].fala })) };
+  }
+  if (tipo === "cartao") {
+    if (novo.points?.length !== peca.points.length) throw new Error("Editor-chefe mudou o número de cartões");
+    return { ...peca, hook: novo.hook, cta: novo.cta, stat: peca.stat ? { ...peca.stat, label: novo.stat?.label ?? peca.stat.label } : null, points: novo.points };
+  }
+  return novo;
+}
+
+const linha = (x) => `    [${x.gravidade}] ${x.juiz}: "${String(x.trecho).slice(0, 90)}" — ${x.motivo}`;
+
+/**
+ * Passa a peça pela banca. Devolve a peça aprovada (talvez corrigida) ou lança erro com os problemas graves.
+ * tipo: "narrado" (roteiro com blocos), "cartao" (roteiro de cartões) ou "legenda" ({ texto }).
+ */
+export async function revisar(tipo, peca, a, { rodadas = 2 } = {}) {
+  console.log(`  banca (${tipo})…`);
+  let atual = peca;
+  for (let r = 0; ; r++) {
+    const problemas = await julgar(tipo, atual, a);
+    const graves = problemas.filter((x) => x.gravidade === "grave");
+    if (!problemas.length || (!graves.length && r > 0)) {
+      console.log(`  ✔ banca aprovou (${tipo}${r ? `, depois de ${r} correção${r > 1 ? "ões" : ""}` : ""})`);
+      return atual;
+    }
+    console.log(`  banca, rodada ${r + 1}: ${graves.length} grave(s), ${problemas.length - graves.length} leve(s)`);
+    problemas.forEach((x) => console.log(linha(x)));
+    if (r >= rodadas) {
+      if (!graves.length) return atual;
+      throw new Error(`Reprovado pela banca (${tipo}): ${graves.map((x) => `${x.juiz}: ${x.motivo}`).join(" | ").slice(0, 400)}`);
+    }
+    atual = await corrigir(tipo, atual, problemas, a);
+  }
+}
+
+/** Inspetor técnico: o vídeo pronto, sem IA. Lança erro se algo estiver fora do padrão. */
+export function inspecionarVideo(arquivo, { comVoz = true } = {}) {
+  const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height:format=duration,size", "-of", "json", arquivo], { encoding: "utf8" });
+  const info = JSON.parse(probe.stdout || "{}");
+  const v = info.streams?.find((s) => s.codec_type === "video");
+  const temSom = info.streams?.some((s) => s.codec_type === "audio");
+  const dur = Number(info.format?.duration ?? 0);
+  const erros = [];
+  if (!v || v.width !== 1080 || v.height !== 1920) erros.push(`tamanho ${v?.width}x${v?.height} (esperado 1080x1920)`);
+  if (dur < 12 || dur > 90) erros.push(`duração ${dur.toFixed(1)} s`);
+  if (comVoz && !temSom) erros.push("sem áudio");
+  if (Number(info.format?.size ?? 0) < 400e3) erros.push("arquivo pequeno demais");
+  const preto = spawnSync("ffmpeg", ["-v", "info", "-i", arquivo, "-vf", "blackdetect=d=0.4:pix_th=0.08", "-an", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+  const trechos = [...preto.matchAll(/black_start:([\d.]+)/g)].map((m) => Number(m[1]));
+  if (trechos.length) erros.push(`tela preta em ${trechos.map((t) => t.toFixed(1)).join(", ")} s`);
+  if (comVoz && temSom) {
+    const sil = spawnSync("ffmpeg", ["-v", "info", "-i", arquivo, "-af", "silencedetect=n=-50dB:d=2.5", "-vn", "-f", "null", "-"], { encoding: "utf8" }).stderr;
+    // o fim (tela de encerramento) pode ser só música baixa: conta silêncio antes dos últimos 5 s
+    const ini = [...sil.matchAll(/silence_start: ([\d.]+)/g)].map((m) => Number(m[1])).filter((t) => t < dur - 5);
+    if (ini.length) erros.push(`silêncio longo em ${ini.map((t) => t.toFixed(1)).join(", ")} s`);
+  }
+  if (erros.length) throw new Error(`Reprovado pelo inspetor técnico: ${erros.join("; ")}`);
+  console.log(`  ✔ inspetor técnico: ${dur.toFixed(1)} s, 1080x1920${temSom ? ", com som" : ""}, sem tela preta`);
+}
