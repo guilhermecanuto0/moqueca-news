@@ -3,13 +3,14 @@
 import { GoogleGenAI } from "@google/genai";
 import { MODELOS } from "./modelos.mjs";
 
-const SCHEMA = {
+const BLOCOS_PADRAO = "4 a 6 blocos de narração, na ordem. Total de 90 a 140 palavras.";
+const esquema = (blocosDesc = BLOCOS_PADRAO) => ({
   type: "object",
   properties: {
     titulo: { type: "string", description: "Manchete da capa, até 55 caracteres (frase completa, nunca cortada), sentence case, sem ponto final" },
     blocos: {
       type: "array",
-      description: "4 a 6 blocos de narração, na ordem. Total de 90 a 140 palavras.",
+      description: blocosDesc,
       items: {
         type: "object",
         properties: {
@@ -35,7 +36,7 @@ const SCHEMA = {
     pergunta: { type: "string", description: "Pergunta curta sobre o assunto, até 60 caracteres (vai na tela no fim)" },
   },
   required: ["titulo", "blocos", "pergunta"],
-};
+});
 
 const SYSTEM = `Você é o locutor do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo no Instagram.
 Escreva a narração de um reel de 40 a 55 segundos sobre a notícia abaixo, em blocos curtos.
@@ -101,21 +102,27 @@ const frases = (t, max) =>
     .filter((s) => s.length >= 30 && s.length <= max);
 
 /** Sem IA: título + frases inteiras do texto */
-export function roteiroReserva(a) {
+export function roteiroReserva(a, { compartilhar = "Manda esse vídeo pra quem precisa saber disso." } = {}) {
   const pool = [...new Set([...frases(a.subtitle, 170), ...frases(a.body, 170)])].slice(0, 3);
   return {
     titulo: manchete(a.title),
-    blocos: [{ fala: a.title.replace(/[.!]$/, "") + "." }, ...pool.map((f) => ({ fala: f })), { fala: "Manda esse vídeo pra quem precisa saber disso." }],
+    blocos: [{ fala: a.title.replace(/[.!]$/, "") + "." }, ...pool.map((f) => ({ fala: f })), { fala: compartilhar }],
     pergunta: "O que você acha disso?",
   };
 }
 
-export async function roteiroNarrado(a) {
+/**
+ * opts (outras marcas): system (instruções do locutor), blocos (descrição do tamanho), maxBlocos, compartilhar (frase da reserva).
+ * Sem opts, o roteiro é o do Correio do Itabira.
+ */
+export async function roteiroNarrado(a, { system = SYSTEM, blocos: blocosDesc, maxBlocos = 6, compartilhar } = {}) {
   const texto = `${a.title}\n${a.subtitle}\n${a.body}`;
-  if (!process.env.GEMINI_API_KEY) return roteiroReserva(a);
+  const reserva = () => roteiroReserva(a, compartilhar ? { compartilhar } : undefined);
+  if (!process.env.GEMINI_API_KEY) return reserva();
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
   const models = MODELOS;
-  const contents = `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
+  const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long" });
+  const contents = `O reel vai ao ar hoje, ${agora}. Use "hoje", "amanhã" ou o dia da semana só se estiver certo nessa data; na dúvida, diga a data.\n\nTítulo: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
   // 2ª volta só se a 1ª esbarrou no limite por minuto da cota grátis (429)
   let limite = false;
   for (const [model, volta] of [...models.map((m) => [m, 1]), ...models.map((m) => [m, 2])]) {
@@ -125,10 +132,10 @@ export async function roteiroNarrado(a) {
       const r = await ai.models.generateContent({
         model,
         contents,
-        config: { systemInstruction: SYSTEM, responseMimeType: "application/json", responseSchema: SCHEMA },
+        config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: esquema(blocosDesc) },
       });
       const s = JSON.parse(r.text);
-      const blocos = (s.blocos ?? []).filter((b) => b?.fala?.trim()).slice(0, 6);
+      const blocos = (s.blocos ?? []).filter((b) => b?.fala?.trim()).slice(0, maxBlocos);
       if (blocos.length < 3) continue;
       return {
         titulo: manchete(s.titulo || a.title),
@@ -141,5 +148,5 @@ export async function roteiroNarrado(a) {
       console.warn(`  (${model} falhou: ${String(e.message ?? e).slice(0, 120)})`);
     }
   }
-  return roteiroReserva(a);
+  return reserva();
 }

@@ -122,8 +122,12 @@ async function perguntar(system, contents, schema) {
   throw new Error(`Banca sem IA disponível (${String(ultimo?.message ?? ultimo).slice(0, 80)}): o reel não sai sem revisão`);
 }
 
+const quando = (d) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+// "hoje", "amanhã", "nesta sexta": a banca precisa saber quando o reel vai ao ar e quando a notícia saiu
 const fonteDe = (a) =>
-  `TEXTO DE ORIGEM (${a.source_name ?? "veículo"}${a.city ? `, ${a.city}` : ""}):\n${a.title}\n${a.subtitle ?? ""}\n\n${String(a.body ?? "").slice(0, 6000)}`;
+  `O REEL VAI AO AR: ${quando(Date.now())}.${a.published_at ? ` A notícia de origem foi publicada em ${quando(a.published_at)}.` : ""}
+Palavras de tempo ("hoje", "amanhã", "nesta sexta", "neste sábado") precisam estar certas na data em que o reel vai ao ar;
+se não estiverem, é grave: troque pela data ("na sexta, dia 4") ou pelo tempo certo.\n\nTEXTO DE ORIGEM (${a.source_name ?? "veículo"}${a.city ? `, ${a.city}` : ""}):\n${a.title}\n${a.subtitle ?? ""}\n\n${String(a.body ?? "").slice(0, 6000)}`;
 
 /** Checagens que não precisam de IA (valem antes de qualquer juiz) */
 export function checagensFixas(tipo, peca) {
