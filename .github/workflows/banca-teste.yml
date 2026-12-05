@@ -23,7 +23,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: reels/package-lock.json
-      - run: npm ci --prefix reels --no-audit --no-fund
+          cache-dependency-path: |
+            package-lock.json
+            reels/package-lock.json
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
+          npm ci --prefix reels --no-audit --no-fund
       - working-directory: reels
         run: node scripts/testar-banca.mjs "${{ inputs.quantas }}"
