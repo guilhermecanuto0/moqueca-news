@@ -6,7 +6,7 @@ import { MODELOS } from "./modelos.mjs";
 const SCHEMA = {
   type: "object",
   properties: {
-    titulo: { type: "string", description: "Manchete da capa, até 55 caracteres, sentence case, sem ponto final" },
+    titulo: { type: "string", description: "Manchete da capa, até 55 caracteres (frase completa, nunca cortada), sentence case, sem ponto final" },
     blocos: {
       type: "array",
       description: "4 a 6 blocos de narração, na ordem. Total de 90 a 140 palavras.",
@@ -41,7 +41,10 @@ const SYSTEM = `Você é o locutor do Correio do Itabira, perfil de notícias de
 Escreva a narração de um reel de 40 a 55 segundos sobre a notícia abaixo, em blocos curtos.
 Regras:
 - Use APENAS fatos do texto. Não invente números, nomes, datas nem declarações.
-- O 1º bloco é o gancho: o fato mais forte, dito de forma que a pessoa pare de rolar. Sem "Você sabia".
+- O 1º bloco COMEÇA com uma frase de efeito curta, de 4 a 10 palavras, terminada em ponto: o fato mais forte, dito de forma
+  que a pessoa pare de rolar (ex.: "Uma mãe denunciou o próprio filho à polícia."). Ela aparece sozinha, em letra grande, na abertura.
+  Depois dela, no mesmo bloco, vem uma segunda frase com o essencial. Sem "Você sabia", sem pergunta, sem exagero que o texto não sustente.
+- Pronomes sem ambiguidade: se "ele/ela/dele/dela" puder se referir a mais de uma coisa, repita o substantivo.
 - Os blocos seguintes trazem contexto, consequência e o que acontece agora. Não repita informação.
 - Frases faladas, curtas, em português do Brasil, tom de rádio de cidade: direto, sóbrio, próximo.
 - Cite a fonte uma vez ("segundo a Prefeitura", "segundo A Gazeta").
@@ -49,20 +52,46 @@ Regras:
 - O último bloco pede para mandar o vídeo a quem precisa saber, ligado ao assunto, numa frase curta (ex.: "Manda esse vídeo pra quem passa pela BR-101 todo dia.", "Manda pra quem mora em Alegre."). Pode vir depois de uma pergunta curta.
 - Quadro de dados ("dado"): preencha em 2 ou 3 blocos sempre que o texto tiver números (valores em R$, porcentagens, datas, prazos, quantidades) ou uma lista curta. Copie o número exatamente como está no texto. Nunca invente.`;
 
+/** Manchete de até 60 caracteres, cortada só entre palavras (nunca "…em mochil") */
+export function manchete(t, max = 60) {
+  const s = String(t).replace(/\s+/g, " ").trim().replace(/[.]$/, "");
+  if (s.length <= max) return s;
+  const corte = s.slice(0, max + 1).replace(/\s+\S*$/, "");
+  return corte.replace(/[\s,;:–-]+(de|da|do|das|dos|em|no|na|e|a|o|com|para|por|após)$/i, "").trim();
+}
+
 const digitos = (s) => (String(s).match(/\d+/g) ?? []).join(" ");
 const normal = (s) => String(s).replace(/\s+/g, " ").toLowerCase();
 
-/** Remove quadros com números que não estão no texto de origem */
+/** Texto curto do quadro: inteiro ou nada (nunca "Grande Vitór") */
+const cabe = (v, max) => {
+  const t = String(v ?? "").replace(/\s+/g, " ").trim();
+  return t && t.length <= max ? t : null;
+};
+
+/** Remove quadros com números que não estão no texto de origem, ou que não cabem inteiros na tela */
 function checar(dado, texto) {
   if (!dado?.tipo) return null;
   const fonte = normal(texto).replace(/\./g, "");
   const ok = (v) => (digitos(v) ? digitos(v).split(" ").every((n) => fonte.includes(n.replace(/^0+/, "") || "0")) : true);
-  if (dado.tipo === "numero" && dado.valor && dado.rotulo && /\d/.test(dado.valor) && ok(dado.valor)) return { tipo: "numero", valor: dado.valor.slice(0, 12), rotulo: dado.rotulo.slice(0, 44) };
-  if (dado.tipo === "lista" && dado.itens?.length >= 2 && dado.itens.every(ok)) return { tipo: "lista", itens: dado.itens.slice(0, 4).map((x) => x.slice(0, 26)) };
-  if (dado.tipo === "comparacao" && dado.a?.valor && dado.b?.valor && ok(dado.a.valor) && ok(dado.b.valor))
-    return { tipo: "comparacao", a: { valor: dado.a.valor.slice(0, 10), rotulo: (dado.a.rotulo ?? "").slice(0, 24) }, b: { valor: dado.b.valor.slice(0, 10), rotulo: (dado.b.rotulo ?? "").slice(0, 24) } };
+  if (dado.tipo === "numero" && /\d/.test(dado.valor ?? "") && ok(dado.valor)) {
+    const valor = cabe(dado.valor, 12), rotulo = cabe(dado.rotulo, 44);
+    return valor && rotulo ? { tipo: "numero", valor, rotulo } : null;
+  }
+  if (dado.tipo === "lista" && dado.itens?.length >= 2 && dado.itens.every(ok)) {
+    const itens = dado.itens.slice(0, 4).map((x) => cabe(x, 26));
+    return itens.every(Boolean) ? { tipo: "lista", itens } : null;
+  }
+  if (dado.tipo === "comparacao" && ok(dado.a?.valor) && ok(dado.b?.valor)) {
+    const a = { valor: cabe(dado.a?.valor, 10), rotulo: cabe(dado.a?.rotulo, 24) };
+    const b = { valor: cabe(dado.b?.valor, 10), rotulo: cabe(dado.b?.rotulo, 24) };
+    return a.valor && a.rotulo && b.valor && b.rotulo ? { tipo: "comparacao", a, b } : null;
+  }
   return null;
 }
+
+/** Pergunta final inteira; se passar do tamanho, a padrão (nunca cortada no meio) */
+const perguntaFinal = (p) => cabe(p, 80) ?? "O que você acha disso?";
 
 const frases = (t, max) =>
   String(t ?? "")
@@ -75,7 +104,7 @@ const frases = (t, max) =>
 export function roteiroReserva(a) {
   const pool = [...new Set([...frases(a.subtitle, 170), ...frases(a.body, 170)])].slice(0, 3);
   return {
-    titulo: a.title.slice(0, 60),
+    titulo: manchete(a.title),
     blocos: [{ fala: a.title.replace(/[.!]$/, "") + "." }, ...pool.map((f) => ({ fala: f })), { fala: "Manda esse vídeo pra quem precisa saber disso." }],
     pergunta: "O que você acha disso?",
   };
@@ -98,10 +127,10 @@ export async function roteiroNarrado(a) {
       const blocos = (s.blocos ?? []).filter((b) => b?.fala?.trim()).slice(0, 6);
       if (blocos.length < 3) continue;
       return {
-        titulo: String(s.titulo || a.title).slice(0, 60),
+        titulo: manchete(s.titulo || a.title),
         // o 1º bloco divide a tela com a capa: sem quadro de dados
         blocos: blocos.map((b, i) => ({ fala: b.fala.trim(), dado: i === 0 ? null : checar(b.dado, texto) })),
-        pergunta: String(s.pergunta || "O que você acha disso?").slice(0, 70),
+        pergunta: perguntaFinal(s.pergunta),
       };
     } catch (e) {
       console.warn(`  (${model} falhou: ${String(e.message ?? e).slice(0, 120)})`);

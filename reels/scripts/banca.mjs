@@ -135,19 +135,46 @@ export function checagensFixas(tipo, peca) {
 
 const JUIZES_DE = { narrado: ["portugues", "fatos", "etica", "redes"], cartao: ["portugues", "fatos", "etica", "redes"], legenda: ["portugues", "fatos", "etica", "legenda"] };
 
+// Para caber na cota grátis da IA: o checador de fatos julga sozinho; os outros sentam juntos, cada um com seu parecer.
+const PARECER_MESA = {
+  type: "object",
+  properties: {
+    pareceres: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { juiz: { type: "string" }, aprovado: { type: "boolean" }, problemas: PARECER.properties.problemas },
+        required: ["juiz", "aprovado", "problemas"],
+      },
+    },
+  },
+  required: ["pareceres"],
+};
+
 async function julgar(tipo, peca, a) {
-  const contents = `${fonteDe(a)}\n\nPEÇA PARA REVISAR (${tipo === "legenda" ? "legenda do post" : tipo === "cartao" ? "reel em cartões, sem narração" : "narração do reel, em blocos"}):\n${JSON.stringify(peca, null, 1)}`;
-  const pareceres = await Promise.all(
-    JUIZES_DE[tipo].map(async (k) => {
-      const r = await perguntar(`${COMUM}\n\n${JUIZES[k].papel}`, contents, PARECER);
-      return (r.problemas ?? []).map((x) => ({ ...x, juiz: JUIZES[k].nome }));
+  const contents = `${fonteDe(a)}\n\nPEÇA PARA REVISAR (${tipo === "legenda" ? "legenda do post" : tipo === "cartao" ? "reel em cartões, sem narração" : "narração do reel, em blocos; \"dado\" é o quadro que aparece na tela"}):\n${JSON.stringify(peca, null, 1)}`;
+  const mesa = JUIZES_DE[tipo].filter((k) => k !== "fatos");
+  const [fatos, outros] = await Promise.all([
+    perguntar(`${COMUM}\n\n${JUIZES.fatos.papel}`, contents, PARECER).then((r) => (r.problemas ?? []).map((x) => ({ ...x, juiz: JUIZES.fatos.nome }))),
+    perguntar(
+      `${COMUM}\n\nA banca está reunida: responda com um parecer SEPARADO de cada um destes juízes, cada um olhando só a sua parte.\n\n${mesa
+        .map((k) => `### ${JUIZES[k].nome}\n${JUIZES[k].papel}`)
+        .join("\n\n")}`,
+      contents,
+      PARECER_MESA,
+    ).then((r) => {
+      const ps = r.pareceres ?? [];
+      // um juiz que não deu parecer não pode contar como aprovação
+      const faltam = mesa.map((k) => JUIZES[k].nome).filter((n) => !ps.some((x) => x.juiz?.toLowerCase().includes(n.split(" ")[0].toLowerCase())));
+      if (faltam.length) throw new Error(`Banca incompleta (sem parecer de ${faltam.join(", ")}): o reel não sai sem revisão`);
+      return ps.flatMap((x) => (x.problemas ?? []).map((y) => ({ ...y, juiz: x.juiz })));
     }),
-  );
-  return [...checagensFixas(tipo, peca), ...pareceres.flat()];
+  ]);
+  return [...checagensFixas(tipo, peca), ...fatos, ...outros];
 }
 
 const FORMATO = {
-  narrado: "{ titulo, blocos: [{ fala }], pergunta } — mesmo número de blocos, na mesma ordem",
+  narrado: "{ titulo, blocos: [{ fala, tirarQuadro }], pergunta } — mesmo número de blocos, na mesma ordem; tirarQuadro = true quando a banca apontou problema no quadro (\"dado\") daquele bloco (o quadro não pode ser reescrito, só tirado)",
   cartao: "{ hook, stat, points: [{ kicker, text }], cta } — mesmo número de points; stat pode ficar igual",
   legenda: "{ texto }",
 };
@@ -161,7 +188,7 @@ Responda só com a peça corrigida, em JSON.`;
     .map((x) => `- [${x.gravidade}] ${x.juiz}: "${x.trecho}" — ${x.motivo} → ${x.correcao}`)
     .join("\n")}`;
   const schemas = {
-    narrado: { type: "object", properties: { titulo: { type: "string" }, blocos: { type: "array", items: { type: "object", properties: { fala: { type: "string" } }, required: ["fala"] } }, pergunta: { type: "string" } }, required: ["titulo", "blocos", "pergunta"] },
+    narrado: { type: "object", properties: { titulo: { type: "string" }, blocos: { type: "array", items: { type: "object", properties: { fala: { type: "string" }, tirarQuadro: { type: "boolean" } }, required: ["fala"] } }, pergunta: { type: "string" } }, required: ["titulo", "blocos", "pergunta"] },
     cartao: {
       type: "object",
       properties: {
@@ -177,8 +204,13 @@ Responda só com a peça corrigida, em JSON.`;
   const novo = await perguntar(system, contents, schemas[tipo]);
   if (tipo === "narrado") {
     if (novo.blocos?.length !== peca.blocos.length) throw new Error("Editor-chefe mudou o número de blocos");
-    // os quadros de dados já foram checados contra o texto: ficam como estavam
-    return { ...peca, titulo: novo.titulo, pergunta: novo.pergunta, blocos: peca.blocos.map((b, i) => ({ ...b, fala: novo.blocos[i].fala })) };
+    // os quadros de dados já foram checados contra o texto: ficam como estavam, ou saem (nunca são reescritos)
+    return {
+      ...peca,
+      titulo: novo.titulo,
+      pergunta: novo.pergunta,
+      blocos: peca.blocos.map((b, i) => ({ ...b, fala: novo.blocos[i].fala, ...(novo.blocos[i].tirarQuadro && { dado: null }) })),
+    };
   }
   if (tipo === "cartao") {
     if (novo.points?.length !== peca.points.length) throw new Error("Editor-chefe mudou o número de cartões");
