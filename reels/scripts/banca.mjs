@@ -42,6 +42,7 @@ const PARECER = {
 const COMUM = `Você faz parte da banca de revisão do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do
 Espírito Santo no Instagram. O projeto é sério: um erro publicado mancha o nome do jornal. Seja rigoroso e objetivo.
 "grave" = não pode ir ao ar assim (erro de fato, erro de português visível, risco jurídico, frase ambígua que muda o sentido).
+Gosto, estilo, concisão, repetição, gancho genérico ou "faltou dar mais informação" NUNCA são graves: são leves.
 "leve" = dá para melhorar, mas não impede. Aponte só problemas reais; se estiver tudo certo, aprovado = true e lista vazia.
 A "correcao" é o trecho já reescrito, pronto para substituir o original. Responda em JSON.`;
 
@@ -75,7 +76,7 @@ ser difamação; mandar ler em outro site ou citar link de concorrente. A fonte 
     papel: `Você é o editor de redes sociais. O reel abre com a 1ª frase em letra grande, sozinha na tela.
 Confira: a 1ª frase é de efeito, curta (até ~12 palavras), termina em ponto e é VERDADEIRA (nada de caça-clique que o
 texto não sustente); a manchete está inteira e faz sentido sozinha; o fim pede para mandar o vídeo a quem precisa saber,
-de forma natural. Gancho fraco é leve; gancho mentiroso ou manchete truncada é grave.`,
+de forma natural. Gancho fraco, genérico ou sem urgência é SEMPRE leve; só é grave gancho mentiroso, manchete truncada ou 1ª frase com mais de 16 palavras.`,
   },
   legenda: {
     nome: "Editor de legenda",
@@ -94,7 +95,10 @@ function ia() {
 async function perguntar(system, contents, schema) {
   const cliente = ia();
   let ultimo;
-  for (const model of MODELOS_BANCA) {
+  // limite por minuto da cota grátis (429): espera e tenta de novo antes de desistir
+  for (const [model, espera] of MODELOS_BANCA.flatMap((m) => [[m, 0], [m, 20e3], [m, 45e3]])) {
+    if (espera && !/429|RESOURCE_EXHAUSTED/.test(String(ultimo?.message ?? ""))) continue;
+    if (espera) await new Promise((ok) => setTimeout(ok, espera));
     try {
       const r = await cliente.models.generateContent({
         model,
@@ -182,7 +186,9 @@ const FORMATO = {
 /** Editor-chefe: aplica as correções sem inventar nada */
 async function corrigir(tipo, peca, problemas, a) {
   const system = `${COMUM}\n\nVocê é o editor-chefe. Reescreva a peça aplicando TODAS as correções apontadas pela banca, sem mudar o
-que está certo e sem acrescentar nenhum fato que não esteja no texto de origem. Mantenha o formato ${FORMATO[tipo]}.
+que está certo e sem acrescentar nenhum fato que não esteja no texto de origem. Quando a banca diz que uma informação
+não está no texto de origem (ou está diferente), APAGUE essa informação (ou copie-a exatamente como está no texto);
+não tente reescrevê-la de outro jeito. Na dúvida, corte. Mantenha o formato ${FORMATO[tipo]}.
 Responda só com a peça corrigida, em JSON.`;
   const contents = `${fonteDe(a)}\n\nPEÇA:\n${JSON.stringify(peca, null, 1)}\n\nAPONTAMENTOS DA BANCA:\n${problemas
     .map((x) => `- [${x.gravidade}] ${x.juiz}: "${x.trecho}" — ${x.motivo} → ${x.correcao}`)

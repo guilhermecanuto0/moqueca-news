@@ -116,7 +116,11 @@ export async function roteiroNarrado(a) {
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
   const models = MODELOS;
   const contents = `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
-  for (const model of models) {
+  // 2ª volta só se a 1ª esbarrou no limite por minuto da cota grátis (429)
+  let limite = false;
+  for (const [model, volta] of [...models.map((m) => [m, 1]), ...models.map((m) => [m, 2])]) {
+    if (volta === 2 && !limite) break;
+    if (volta === 2 && model === models[0]) await new Promise((ok) => setTimeout(ok, 30e3));
     try {
       const r = await ai.models.generateContent({
         model,
@@ -133,6 +137,7 @@ export async function roteiroNarrado(a) {
         pergunta: perguntaFinal(s.pergunta),
       };
     } catch (e) {
+      if (/429|RESOURCE_EXHAUSTED/.test(String(e.message ?? e))) limite = true;
       console.warn(`  (${model} falhou: ${String(e.message ?? e).slice(0, 120)})`);
     }
   }
