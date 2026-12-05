@@ -510,7 +510,7 @@
     ],
     "blocos": [
       {
-        "fala": "Essa queda d'água é mais alta que um prédio de 40 andares. E fica no Sul do Espírito Santo.",
+        "fala": "Esta cachoeira supera um prédio de 40 andares. E fica no Sul do Espírito Santo.",
         "imagem": {
           "clipe": "clipes/cachoeira-da-fumaca/1.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -543,14 +543,14 @@
         }
       },
       {
-        "fala": "A área virou reserva em 1984 e parque estadual em 1990.",
+        "fala": "A proteção começou em 1984. Mas o parque estadual, com a cachoeira dentro, só saiu de verdade em 2009.",
         "imagem": {
           "clipe": "clipes/cachoeira-da-fumaca/5.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "1990",
+          "valor": "2009",
           "rotulo": "vira parque estadual"
         }
       },
@@ -561,7 +561,11 @@
           "credito": "Vídeo: WN Films / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/cachoeira-da-fumaca/abertura.mp4",
+      "credito": "Vídeo: Takesdrone / YouTube"
+    }
   },
   {
     "id": "viacao-itapemirim",
@@ -569,7 +573,7 @@
     "editoria": "Economia",
     "titulo": "O caminhão que deu origem à Viação Itapemirim",
     "fontes": "Diário do Transporte e Jovem Pan",
-    "pergunta": "Qual viagem de Itapemirim você não esquece?",
+    "pergunta": "Qual viagem de ônibus da Itapemirim você não esquece?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -581,14 +585,14 @@
     ],
     "blocos": [
       {
-        "fala": "Uma das empresas de ônibus mais famosas do Brasil nasceu em Cachoeiro. E começou com um caminhão.",
+        "fala": "Uma famosa empresa de ônibus do Brasil nasceu aqui. Foi em Cachoeiro, e tudo começou com um caminhão.",
         "imagem": {
           "clipe": "clipes/viacao-itapemirim/1.mp4",
           "credito": "Vídeo: Mapasos / YouTube"
         }
       },
       {
-        "fala": "Camilo Cola voltou da Segunda Guerra e, em 1946, comprou um caminhão Ford.",
+        "fala": "Camilo Cola voltou da Segunda Guerra e, em 1946, comprou um caminhão.",
         "imagem": {
           "clipe": "clipes/viacao-itapemirim/2.mp4",
           "credito": "Vídeo: Mapasos / YouTube"
@@ -624,7 +628,7 @@
         }
       },
       {
-        "fala": "Camilo Cola morreu em 2021, aos 97 anos. No ano seguinte, a Justiça decretou a falência da empresa.",
+        "fala": "Camilo Cola morreu em 2021, aos 97 anos. Em 2022, a Justiça decretou a falência da Viação Itapemirim.",
         "imagem": {
           "clipe": "clipes/viacao-itapemirim/5.mp4",
           "credito": "Vídeo: Ônibus Antigos / YouTube"
@@ -636,13 +640,17 @@
         }
       },
       {
-        "fala": "Qual viagem de Itapemirim você não esquece? Comenta aqui.",
+        "fala": "Qual viagem de ônibus da Itapemirim você não esquece? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/viacao-itapemirim/6.mp4",
           "credito": "Vídeo: Ônibus Antigos / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/viacao-itapemirim/abertura.mp4",
+      "credito": "Vídeo: Mapasos / YouTube"
+    }
   },
   {
     "id": "pedra-da-ema",
@@ -662,7 +670,7 @@
     ],
     "blocos": [
       {
-        "fala": "Em Cachoeiro, uma ema gigante aparece na pedra em dia de sol. Horas depois, ela some.",
+        "fala": "Uma ema gigante aparece nesta pedra em dia de sol. É em Cachoeiro, e horas depois ela some.",
         "imagem": {
           "clipe": "clipes/pedra-da-ema/1.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -688,12 +696,12 @@
         },
         "dado": {
           "tipo": "numero",
-          "valor": "12h às 15h",
+          "valor": "12h–15h",
           "rotulo": "a hora da ema"
         }
       },
       {
-        "fala": "De junho a setembro, ela fica mais comprida. Em dia nublado, nem adianta ir.",
+        "fala": "De junho a setembro, ela fica mais tempo na pedra. Em dia nublado, nem adianta ir.",
         "imagem": {
           "clipe": "clipes/pedra-da-ema/4.mp4",
           "credito": "Vídeo: Eduardo Ribeiro Gomes / YouTube"
@@ -713,7 +721,11 @@
           "credito": "Vídeo: Takesdrone / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/pedra-da-ema/abertura.mp4",
+      "credito": "Vídeo: Takesdrone / YouTube"
+    }
   },
   {
     "id": "cachoeiro-encolheu",
@@ -732,7 +744,7 @@
     ],
     "blocos": [
       {
-        "fala": "Cachoeiro encolheu. Foi a maior queda de população do Espírito Santo no último Censo, segundo A Gazeta.",
+        "fala": "Cachoeiro encolheu no último Censo. Foi a maior queda de população do Espírito Santo, segundo A Gazeta.",
         "imagem": "cidade-panorama"
       },
       {
@@ -745,7 +757,7 @@
         }
       },
       {
-        "fala": "No de 2022, 185.786. Cerca de quatro mil a menos.",
+        "fala": "No de 2022, 185.786. Quase quatro mil a menos.",
         "imagem": "rio-por-do-sol",
         "dado": {
           "tipo": "comparacao",
@@ -760,7 +772,7 @@
         }
       },
       {
-        "fala": "O Censo não diz para onde cada um foi. Mas quase toda família daqui tem alguém em Vitória, no Rio ou fora do país.",
+        "fala": "O Censo não diz para onde cada um foi. Mas muita família daqui tem alguém morando em Vitória, no Rio ou fora do país.",
         "imagem": "cidade-noite"
       },
       {
@@ -780,7 +792,7 @@
     "lugar": "Castelo · Sul do ES",
     "titulo": "Um tigre-dentes-de-sabre viveu em Castelo",
     "fontes": "A Gazeta e Tribuna Online",
-    "pergunta": "Você já entrou na Gruta do Limoeiro?",
+    "pergunta": "Você conhecia a Gruta do Limoeiro?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -827,7 +839,7 @@
         }
       },
       {
-        "fala": "E teve gente: a gruta guarda sepultamentos de mais de 4.500 anos antes de Cristo.",
+        "fala": "E teve gente: a gruta guarda sepultamentos humanos de 4.500 anos antes de Cristo, ou ainda mais antigos.",
         "imagem": {
           "clipe": "clipes/gruta-do-limoeiro/4.mp4",
           "credito": "Vídeo: Castelo Turismo Digital / YouTube"
@@ -851,13 +863,17 @@
         }
       },
       {
-        "fala": "E você, já entrou na Gruta do Limoeiro? Comenta aqui.",
+        "fala": "E você, conhecia a Gruta do Limoeiro? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/gruta-do-limoeiro/6.mp4",
           "credito": "Vídeo: Vagner Caliman / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/gruta-do-limoeiro/abertura.mp4",
+      "credito": "Vídeo: Castelo Turismo Digital / YouTube"
+    }
   },
   {
     "id": "luz-del-fuego",
@@ -877,7 +893,7 @@
     ],
     "blocos": [
       {
-        "fala": "Ela dançava com cobras, escandalizou o Brasil inteiro e nasceu em Cachoeiro.",
+        "fala": "Ela dançava com cobras e escandalizou o Brasil. E era de Cachoeiro.",
         "imagem": {
           "clipe": "clipes/luz-del-fuego/1.mp4",
           "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
@@ -923,7 +939,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "1967",
-          "rotulo": "o fim da história"
+          "rotulo": "assassinada aos 50 anos"
         }
       },
       {
@@ -933,13 +949,17 @@
           "credito": "Vídeo: Pedro Henrique PHS / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/luz-del-fuego/abertura.mp4",
+      "credito": "Vídeo: Nivaldo Pacchiella / YouTube"
+    }
   },
   {
     "id": "recorde-de-calor",
     "data": "2026-12-09",
     "editoria": "Clima",
-    "titulo": "O dia mais quente da história do ES foi aqui",
+    "titulo": "O maior calor do estado foi registrado aqui",
     "fontes": "A Gazeta e Inmet",
     "pergunta": "Qual foi o dia mais quente que você já passou aqui?",
     "hashtags": [
@@ -952,11 +972,11 @@
     ],
     "blocos": [
       {
-        "fala": "O dia mais quente já registrado no Espírito Santo foi em Cachoeiro.",
+        "fala": "O calor recorde do Espírito Santo foi em Cachoeiro. E não foi só uma vez.",
         "imagem": "cidade-panorama"
       },
       {
-        "fala": "Foi em 9 de janeiro de 1969. Os termômetros oficiais marcaram 42,5 graus.",
+        "fala": "Em 9 de janeiro de 1969, os termômetros oficiais marcaram 42,5 graus aqui.",
         "imagem": "rio-por-do-sol",
         "dado": {
           "tipo": "numero",
@@ -965,11 +985,16 @@
         }
       },
       {
-        "fala": "É o maior calor documentado na história do estado, segundo levantamento d'A Gazeta com dados do Inmet.",
-        "imagem": "praca-jeronimo-monteiro"
+        "fala": "É o recorde oficial do Inmet para o estado. E, segundo A Gazeta, uma estação daqui marcou 43 graus em 31 de outubro de 2012.",
+        "imagem": "praca-jeronimo-monteiro",
+        "dado": {
+          "tipo": "numero",
+          "valor": "43,0 °C",
+          "rotulo": "31/10/2012, segundo A Gazeta"
+        }
       },
       {
-        "fala": "E aqueles 59 graus de termômetro de rua? O Inmet explica que termômetro de rua não é medição oficial.",
+        "fala": "E aqueles 59 graus de termômetro de rua? O Inmet explica que esse tipo de aparelho não faz medição oficial.",
         "imagem": "praca-de-fatima",
         "dado": {
           "tipo": "troca",
@@ -978,7 +1003,7 @@
         }
       },
       {
-        "fala": "Ou seja: o calor de Cachoeiro é real, mas o recorde de verdade é 42,5.",
+        "fala": "Ou seja: o calor de Cachoeiro é real, mas o recorde vem de estação meteorológica, não de termômetro de rua.",
         "imagem": "cidade-noite"
       },
       {
@@ -993,7 +1018,7 @@
     "editoria": "Cultura",
     "titulo": "Tom Jobim gravou com um som feito em Cachoeiro",
     "fontes": "Tribuna Online e Folha Vitória",
-    "pergunta": "Você já soprou um pio da Maurílio Coelho?",
+    "pergunta": "Você já soprou um pio feito em Cachoeiro?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -1012,7 +1037,7 @@
         }
       },
       {
-        "fala": "Ele se chama pio e sai da Fábrica Maurílio Coelho, na Ilha da Luz, inaugurada em 1903.",
+        "fala": "Ele se chama pio e sai da Fábrica Maurílio Coelho, inaugurada em 1903 na Ilha da Luz.",
         "imagem": {
           "clipe": "clipes/fabrica-de-pios/2.mp4",
           "credito": "Vídeo: Revista Gente! / YouTube"
@@ -1048,25 +1073,29 @@
         }
       },
       {
-        "fala": "São 34 tipos de pio. E a fábrica é a única do gênero na América Latina.",
+        "fala": "Ou seja: um apito feito em Cachoeiro foi parar num disco de Tom Jobim.",
         "imagem": {
           "clipe": "clipes/fabrica-de-pios/5.mp4",
           "credito": "Vídeo: Nossa História_ES / YouTube"
         },
         "dado": {
-          "tipo": "numero",
-          "valor": "34",
-          "rotulo": "tipos de pio"
+          "tipo": "troca",
+          "de": "Ilha da Luz",
+          "para": "Disco de Tom Jobim"
         }
       },
       {
-        "fala": "E você, já soprou um pio da Maurílio Coelho? Comenta aqui.",
+        "fala": "E você, já soprou um pio feito em Cachoeiro? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/fabrica-de-pios/6.mp4",
           "credito": "Vídeo: Revista Gente! / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/fabrica-de-pios/abertura.mp4",
+      "credito": "Vídeo: Pio Coelho / YouTube"
+    }
   },
   {
     "id": "monte-agha",
@@ -1088,7 +1117,7 @@
     ],
     "blocos": [
       {
-        "fala": "Parece uma pirâmide na beira da praia. Mas é pedra, e fica no litoral sul do Espírito Santo.",
+        "fala": "Parece uma pirâmide na beira da praia. Mas é uma montanha de pedra, no litoral sul do Espírito Santo.",
         "imagem": {
           "clipe": "clipes/monte-agha/1.mp4",
           "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
@@ -1121,14 +1150,14 @@
         }
       },
       {
-        "fala": "Contam que o nome quer dizer lugar de ver Deus.",
+        "fala": "Lá em cima, é montanha de um lado e mar do outro.",
         "imagem": {
           "clipe": "clipes/monte-agha/4.mp4",
           "credito": "Vídeo: Jorge Calazans / YouTube"
         }
       },
       {
-        "fala": "A subida leva cerca de uma hora. Lá em cima, é montanha de um lado e mar do outro.",
+        "fala": "A subida leva cerca de uma hora. Quem for, vá acompanhado, leve água e se informe sobre o acesso antes.",
         "imagem": {
           "clipe": "clipes/monte-agha/5.mp4",
           "credito": "Vídeo: Jorge Calazans / YouTube"
@@ -1146,7 +1175,11 @@
           "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/monte-agha/abertura.mp4",
+      "credito": "Vídeo: Turismo Rural e Ecológico / YouTube"
+    }
   },
   {
     "id": "primeiro-jogo-noturno",
@@ -1166,7 +1199,7 @@
     ],
     "blocos": [
       {
-        "fala": "O primeiro jogo de futebol à noite no Espírito Santo não foi em Vitória. Foi em Cachoeiro.",
+        "fala": "O primeiro jogo noturno do Espírito Santo foi em Cachoeiro. Não foi em Vitória: foi aqui.",
         "imagem": {
           "clipe": "clipes/primeiro-jogo-noturno/1.mp4",
           "credito": "Vídeo: Canal Estádios / YouTube"
@@ -1197,7 +1230,7 @@
         }
       },
       {
-        "fala": "E o jornal Diário da Manhã provocou: Cachoeiro mais uma vez mete Vitória no chinelo.",
+        "fala": "E o jornal Diário da Manhã provocou: “Cachoeiro mais uma vez mete Vitória no chinelo.”",
         "imagem": {
           "clipe": "clipes/primeiro-jogo-noturno/4.mp4",
           "credito": "Vídeo: Canal Estádios / YouTube"
@@ -1222,7 +1255,11 @@
           "credito": "Vídeo: CapixabaSporTV / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/primeiro-jogo-noturno/abertura.mp4",
+      "credito": "Vídeo: Canal Estádios / YouTube"
+    }
   },
   {
     "id": "sergio-sampaio",
@@ -1242,7 +1279,7 @@
     ],
     "blocos": [
       {
-        "fala": "Eu quero é botar meu bloco na rua. Essa frase que todo carnaval repete foi escrita por um cachoeirense.",
+        "fala": "“Eu quero é botar meu bloco na rua.” Essa frase, que todo carnaval repete, foi escrita por um cachoeirense.",
         "imagem": "praca-jeronimo-monteiro"
       },
       {
@@ -1264,7 +1301,7 @@
         }
       },
       {
-        "fala": "O primeiro disco dele saiu em 1973, produzido por Raul Seixas.",
+        "fala": "O primeiro disco solo dele saiu em 1973, produzido por Raul Seixas.",
         "imagem": "cidade-noite"
       },
       {
@@ -1283,7 +1320,7 @@
     "editoria": "Natureza",
     "titulo": "O ponto mais alto de Cachoeiro não é o Itabira",
     "fontes": "A Gazeta",
-    "pergunta": "Você encara a trilha da Pedra da Penha?",
+    "pergunta": "Você já foi à Pedra da Penha?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -1295,7 +1332,7 @@
     ],
     "blocos": [
       {
-        "fala": "O ponto mais alto de Cachoeiro não é o Pico do Itabira.",
+        "fala": "O ponto mais alto de Cachoeiro não é o Itabira. É outra pedra, no interior do município.",
         "imagem": {
           "clipe": "clipes/pedra-da-penha/1.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
@@ -1326,7 +1363,7 @@
         }
       },
       {
-        "fala": "Lá de cima, dá para ver a divisa com o Rio, parte do litoral e a região da Pedra Azul.",
+        "fala": "Lá de cima, dá para ver a divisa com o Rio de Janeiro, parte do litoral e a região da Pedra Azul.",
         "imagem": {
           "clipe": "clipes/pedra-da-penha/4.mp4",
           "credito": "Vídeo: Gabriel de Assis Soares / YouTube"
@@ -1334,14 +1371,14 @@
         "dado": {
           "tipo": "lista",
           "itens": [
-            "Divisa com o Rio",
+            "Divisa com o RJ",
             "Litoral",
             "Região da Pedra Azul"
           ]
         }
       },
       {
-        "fala": "No alto, tem um altar de Nossa Senhora da Penha, feito por volta de 1930.",
+        "fala": "E no pé da pedra tem um altar de Nossa Senhora da Penha, feito por volta de 1930.",
         "imagem": {
           "clipe": "clipes/pedra-da-penha/5.mp4",
           "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
@@ -1353,13 +1390,17 @@
         }
       },
       {
-        "fala": "E você, encara a trilha da Pedra da Penha? Comenta aqui.",
+        "fala": "E você, já foi à Pedra da Penha? Se for, vá acompanhado, leve água e se informe sobre o acesso. Comenta aqui.",
         "imagem": {
           "clipe": "clipes/pedra-da-penha/6.mp4",
           "credito": "Vídeo: Marcelo Ribeiro - Guia de Turismo / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/pedra-da-penha/abertura.mp4",
+      "credito": "Vídeo: Phantasma Drone / YouTube"
+    }
   },
   {
     "id": "sitio-historico-de-muqui",
@@ -1368,7 +1409,7 @@
     "lugar": "Muqui · Sul do ES",
     "titulo": "A cidade com 186 imóveis tombados no Sul do estado",
     "fontes": "Governo do ES",
-    "pergunta": "Qual canto de Muqui você mais gosta?",
+    "pergunta": "De qual canto de Muqui você mais gosta?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -1381,7 +1422,7 @@
     ],
     "blocos": [
       {
-        "fala": "Uma cidade pequena aqui do lado tem o maior sítio histórico do Espírito Santo.",
+        "fala": "O maior sítio histórico do estado fica aqui do lado. E está numa cidade pequena.",
         "imagem": {
           "clipe": "clipes/sitio-historico-de-muqui/1.mp4",
           "credito": "Vídeo: DRONE MIMOSO / YouTube"
@@ -1421,13 +1462,17 @@
         }
       },
       {
-        "fala": "Qual canto de Muqui você mais gosta? Comenta aqui.",
+        "fala": "De qual canto de Muqui você mais gosta? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/sitio-historico-de-muqui/6.mp4",
           "credito": "Vídeo: DRONE MIMOSO / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/sitio-historico-de-muqui/abertura.mp4",
+      "credito": "Vídeo: DRONE MIMOSO / YouTube"
+    }
   },
   {
     "id": "marmore-em-brasilia",
@@ -1454,7 +1499,7 @@
         }
       },
       {
-        "fala": "A primeira marmoraria daqui é de 1930. O primeiro bloco de mármore foi tirado em 1957.",
+        "fala": "A história do mármore aqui tem um marco: o primeiro bloco foi tirado em 1957.",
         "imagem": {
           "clipe": "clipes/marmore-em-brasilia/2.mp4",
           "credito": "Vídeo: Agro Engenharia Social / YouTube"
@@ -1473,7 +1518,7 @@
         }
       },
       {
-        "fala": "Hoje, a cidade abastece 80% do mercado brasileiro de mármore.",
+        "fala": "Segundo a Folha Vitória, Cachoeiro abastece hoje 80% do mercado brasileiro de mármore.",
         "imagem": {
           "clipe": "clipes/marmore-em-brasilia/4.mp4",
           "credito": "Vídeo: Studio Magia / YouTube"
@@ -1481,7 +1526,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "80%",
-          "rotulo": "do mercado brasileiro"
+          "rotulo": "do mercado, segundo a Folha Vitória"
         }
       },
       {
@@ -1503,7 +1548,11 @@
           "credito": "Vídeo: Studio Magia / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/marmore-em-brasilia/abertura.mp4",
+      "credito": "Vídeo: York Sh / YouTube"
+    }
   },
   {
     "id": "pico-do-itabira",
@@ -1511,7 +1560,7 @@
     "editoria": "Memória",
     "titulo": "O Pico do Itabira é protegido por lei",
     "fontes": "Lei 5.774/2005 e Ministério do Meio Ambiente",
-    "pergunta": "Você já subiu até o pé do Itabira?",
+    "pergunta": "Você já foi até o pé do Itabira?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -1523,7 +1572,7 @@
     ],
     "blocos": [
       {
-        "fala": "Esse paredão de pedra dá nome a este jornal. E é protegido por lei.",
+        "fala": "O Itabira não é só paisagem: é protegido por lei. E é este paredão de pedra que dá nome ao nosso jornal.",
         "imagem": "pico-do-itabira"
       },
       {
@@ -1563,7 +1612,7 @@
     "data": "2026-12-13",
     "editoria": "Cultura",
     "lugar": "Castelo · Sul do ES",
-    "titulo": "A freira que inventou os tapetes de Castelo",
+    "titulo": "A freira que começou os tapetes de Castelo",
     "fontes": "A Gazeta e Folha Vitória",
     "pergunta": "Você já ajudou a fazer um tapete?",
     "hashtags": [
@@ -1621,14 +1670,14 @@
         }
       },
       {
-        "fala": "E um quilômetro e meio de tapetes, para a procissão passar.",
+        "fala": "E são mais de um quilômetro de tapetes, para a procissão passar.",
         "imagem": {
           "clipe": "clipes/tapetes-de-castelo/5.mp4",
           "credito": "Vídeo: Rubinho nas alturas / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "1,5 km",
+          "valor": "+ de 1 km",
           "rotulo": "de tapetes"
         }
       },
@@ -1639,7 +1688,11 @@
           "credito": "Vídeo: Rubinho nas alturas / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/tapetes-de-castelo/abertura.mp4",
+      "credito": "Vídeo: Rubinho nas alturas / YouTube"
+    }
   },
   {
     "id": "sao-pedro-do-itabapoana",
@@ -1648,7 +1701,7 @@
     "lugar": "Mimoso do Sul · Sul do ES",
     "titulo": "A vila que já mandou em Mimoso do Sul",
     "fontes": "Tribuna Online e IBGE",
-    "pergunta": "Você já foi ao festival de São Pedro?",
+    "pergunta": "Você já foi ao festival de São Pedro do Itabapoana?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -1661,14 +1714,14 @@
     ],
     "blocos": [
       {
-        "fala": "Esta vila pequena já foi a sede de um município inteiro.",
+        "fala": "Esta vila pequena já foi sede de um município. Hoje, é distrito.",
         "imagem": {
           "clipe": "clipes/sao-pedro-do-itabapoana/1.mp4",
           "credito": "Vídeo: Tchannel / YouTube"
         }
       },
       {
-        "fala": "É São Pedro do Itabapoana, que hoje faz parte de Mimoso do Sul. Ela foi a sede até 1930.",
+        "fala": "É São Pedro do Itabapoana, que hoje faz parte de Mimoso do Sul. A vila foi a sede do município até 1930.",
         "imagem": {
           "clipe": "clipes/sao-pedro-do-itabapoana/2.mp4",
           "credito": "Vídeo: Tchannel / YouTube"
@@ -1692,7 +1745,7 @@
         }
       },
       {
-        "fala": "E virou a capital estadual da sanfona e da viola.",
+        "fala": "E a vila virou a capital estadual da sanfona e da viola.",
         "imagem": {
           "clipe": "clipes/sao-pedro-do-itabapoana/4.mp4",
           "credito": "Vídeo: Kenio Rezende / YouTube"
@@ -1706,7 +1759,7 @@
         }
       },
       {
-        "fala": "O festival que enche as ruas de pedra já chegou à edição de número 26.",
+        "fala": "O festival que enche as ruas de pedra chegou, em 2025, à edição de número 26.",
         "imagem": {
           "clipe": "clipes/sao-pedro-do-itabapoana/5.mp4",
           "credito": "Vídeo: Kenio Rezende / YouTube"
@@ -1714,17 +1767,21 @@
         "dado": {
           "tipo": "numero",
           "valor": "26ª",
-          "rotulo": "edição do festival"
+          "rotulo": "edição do festival, em 2025"
         }
       },
       {
-        "fala": "E você, já foi ao festival de São Pedro? Comenta aqui.",
+        "fala": "E você, já foi ao festival de São Pedro do Itabapoana? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/sao-pedro-do-itabapoana/6.mp4",
           "credito": "Vídeo: Tchannel / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/sao-pedro-do-itabapoana/abertura.mp4",
+      "credito": "Vídeo: Tchannel / YouTube"
+    }
   },
   {
     "id": "mestra-do-caxambu",
@@ -1745,14 +1802,14 @@
     ],
     "blocos": [
       {
-        "fala": "Ela já trouxe gente ao mundo, já enterrou gente e há mais de 60 anos comanda o tambor.",
+        "fala": "Parteira, coveira e mestra de tambor: tudo numa mulher só. E ela é daqui, do interior de Cachoeiro.",
         "imagem": {
           "clipe": "clipes/mestra-do-caxambu/1.mp4",
           "credito": "Vídeo: Fabio L / YouTube"
         }
       },
       {
-        "fala": "É Maria Laurinda Adão, parteira, coveira e mestra do Caxambu Santa Cruz.",
+        "fala": "É Maria Laurinda Adão, do Caxambu Santa Cruz.",
         "imagem": {
           "clipe": "clipes/mestra-do-caxambu/2.mp4",
           "credito": "Vídeo: Fabio L / YouTube"
@@ -1774,7 +1831,7 @@
         }
       },
       {
-        "fala": "O Caxambu é dança de roda com tambor, parente do jongo, que o Iphan registrou em 2005.",
+        "fala": "O Caxambu é dança de roda com tambor, parente do jongo. O jongo foi registrado pelo Iphan em 2005.",
         "imagem": {
           "clipe": "clipes/mestra-do-caxambu/4.mp4",
           "credito": "Vídeo: Fabio L / YouTube"
@@ -1786,7 +1843,7 @@
         }
       },
       {
-        "fala": "Em 2010, Maria Laurinda virou Patrimônio Vivo de Cachoeiro. A grande festa é em 13 de maio.",
+        "fala": "Em 2010, Maria Laurinda virou Patrimônio Vivo de Cachoeiro. A grande festa do Caxambu é em 13 de maio.",
         "imagem": {
           "clipe": "clipes/mestra-do-caxambu/5.mp4",
           "credito": "Vídeo: Fabio L / YouTube"
@@ -1804,55 +1861,93 @@
           "credito": "Vídeo: Fabio L / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/mestra-do-caxambu/abertura.mp4",
+      "credito": "Vídeo: Fabio L / YouTube"
+    }
   },
   {
-    "id": "roberto-carlos-sao-pedro",
-    "data": "2026-12-15",
-    "editoria": "Memória",
-    "titulo": "O dia de São Pedro que mudou a vida de Roberto Carlos",
-    "fontes": "A Gazeta e Paulo Cesar de Araújo",
-    "pergunta": "Qual é a sua música favorita do Roberto?",
+    "id": "sao-jose-do-calcado",
+    "editoria": "Cidade",
+    "lugar": "São José do Calçado · Sul do ES",
+    "titulo": "Por que São José do Calçado tem esse nome",
+    "fontes": "Governo do ES e IBGE",
+    "pergunta": "Você achava que era por causa de sapato?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
       "sulcapixaba",
       "espiritosanto",
-      "robertocarlos",
-      "saopedro",
-      "memoria"
+      "saojosedocalcado",
+      "caparao",
+      "historia"
     ],
     "blocos": [
       {
-        "fala": "Num dia de festa em Cachoeiro, um menino de seis anos sofreu o acidente que mudaria a vida dele.",
-        "imagem": "cidade-panorama"
-      },
-      {
-        "fala": "Era 29 de junho de 1947, dia de São Pedro, o padroeiro da cidade.",
-        "imagem": "praca-de-fatima",
-        "dado": {
-          "tipo": "numero",
-          "valor": "29/6/1947",
-          "rotulo": "dia de São Pedro"
+        "fala": "Em São José do Calçado, calçado não é sapato. O nome tem outra origem.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/1.mp4",
+          "credito": "Vídeo: Henrique Nascimento / YouTube"
         }
       },
       {
-        "fala": "O menino era Roberto Carlos. Ele foi atingido por um trem e perdeu parte da perna direita.",
-        "imagem": "casa-roberto-carlos"
+        "fala": "A explicação mais aceita vem de um rio: o leito era cheio de pedras, como se fosse calçado.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/2.mp4",
+          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "comparacao",
+          "a": {
+            "valor": "Não é",
+            "rotulo": "sapato"
+          },
+          "b": {
+            "valor": "É",
+            "rotulo": "rio calçado de pedra"
+          }
+        }
       },
       {
-        "fala": "Segundo o biógrafo Paulo Cesar de Araújo, o acidente nem apareceu no jornal que cobriu a festa no dia seguinte.",
-        "imagem": "cidade-noite"
+        "fala": "O povoado começou em 1855, em terras doadas por um coronel.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/3.mp4",
+          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
+        },
+        "dado": {
+          "tipo": "numero",
+          "valor": "1855",
+          "rotulo": "nasce o povoado"
+        }
       },
       {
-        "fala": "Anos depois, aquele menino virou o Rei. E a casa onde ele cresceu hoje é a Casa de Cultura Roberto Carlos.",
-        "imagem": "casa-roberto-carlos"
+        "fala": "E a cidade tem um apelido: Cidade dos Escritores.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/4.mp4",
+          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
+        }
       },
       {
-        "fala": "Qual é a sua música favorita do Roberto? Comenta aqui.",
-        "imagem": "rio-por-do-sol"
+        "fala": "Fica no Sul do estado, pertinho da divisa com o Rio de Janeiro.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/5.mp4",
+          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
+        }
+      },
+      {
+        "fala": "E você, achava que era por causa de sapato? Comenta aqui.",
+        "imagem": {
+          "clipe": "clipes/sao-jose-do-calcado/6.mp4",
+          "credito": "Vídeo: Henrique Nascimento / YouTube"
+        }
       }
-    ]
+    ],
+    "data": "2026-12-15",
+    "abertura": {
+      "clipe": "clipes/sao-jose-do-calcado/abertura.mp4",
+      "credito": "Vídeo: Henrique Nascimento / YouTube"
+    }
   },
   {
     "id": "boi-pintadinho",
@@ -1874,7 +1969,7 @@
     ],
     "blocos": [
       {
-        "fala": "Em Muqui, quem manda no Carnaval é um boi.",
+        "fala": "Em Muqui, quem manda no Carnaval é um boi. Ou melhor, vários.",
         "imagem": {
           "clipe": "clipes/boi-pintadinho/1.mp4",
           "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
@@ -1888,7 +1983,7 @@
         }
       },
       {
-        "fala": "O boi dança no meio do povo, com bateria e bandeira.",
+        "fala": "São dezenas de grupos de boi dançando no meio do povo, com música e personagens.",
         "imagem": {
           "clipe": "clipes/boi-pintadinho/3.mp4",
           "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
@@ -1920,7 +2015,11 @@
           "credito": "Vídeo: Gilssara Eloisa Bispo / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/boi-pintadinho/abertura.mp4",
+      "credito": "Vídeo: Viajando pelo Espírito Santo / YouTube"
+    }
   },
   {
     "id": "hino-meu-pequeno-cachoeiro",
@@ -1940,11 +2039,11 @@
     ],
     "blocos": [
       {
-        "fala": "Quase todo hino de cidade parece marcha de desfile. O de Cachoeiro é uma canção que tocou no rádio.",
+        "fala": "O hino de Cachoeiro foi gravado por Roberto Carlos. E nasceu como canção de rádio, não como marcha de desfile.",
         "imagem": "praca-jeronimo-monteiro"
       },
       {
-        "fala": "Meu Pequeno Cachoeiro foi composta por Raul Sampaio, nascido aqui, e lançada no começo dos anos sessenta.",
+        "fala": "A canção Meu Pequeno Cachoeiro foi composta por Raul Sampaio, nascido aqui, e lançada no começo dos anos sessenta.",
         "imagem": "cidade-noite",
         "dado": {
           "tipo": "numero",
@@ -1953,16 +2052,16 @@
         }
       },
       {
-        "fala": "Em 1969, outro cachoeirense gravou a música: Roberto Carlos.",
+        "fala": "Em 1970, outro cachoeirense gravou a música: Roberto Carlos.",
         "imagem": "casa-roberto-carlos",
         "dado": {
           "tipo": "numero",
-          "valor": "1969",
+          "valor": "1970",
           "rotulo": "gravação de Roberto Carlos"
         }
       },
       {
-        "fala": "Depois, a canção virou o hino oficial de Cachoeiro.",
+        "fala": "Depois, a canção virou o hino da cidade, cantado por todo cachoeirense.",
         "imagem": "praca-de-fatima"
       },
       {
@@ -1993,7 +2092,7 @@
     ],
     "blocos": [
       {
-        "fala": "Há 36 anos, o Brasil perdia o maior cronista da sua história. E ele era de Cachoeiro.",
+        "fala": "Há 36 anos, Cachoeiro perdia Rubem Braga. Para muitos, ele foi o maior cronista do Brasil.",
         "imagem": "rubem-braga-1966"
       },
       {
@@ -2016,7 +2115,7 @@
         "imagem": "rubem-braga-1966"
       },
       {
-        "fala": "A casa da família, no Centro, foi restaurada e reabriu em 2017 como Casa dos Braga, com museu e biblioteca.",
+        "fala": "A casa da família, no Centro, foi restaurada e reabriu em 2017 como Casa dos Braga, com o acervo da família em exposição.",
         "imagem": "casa-dos-braga",
         "dado": {
           "tipo": "numero",
@@ -2052,15 +2151,15 @@
     ],
     "blocos": [
       {
-        "fala": "Muita gente volta para Cachoeiro no Natal. E a cidade tem até um título para quem foi embora.",
+        "fala": "Cachoeiro tem um título para quem foi embora. E é no Natal que muita gente que mora longe volta para cá.",
         "imagem": "cidade-noite"
       },
       {
-        "fala": "É o Cachoeirense Ausente, criado no fim dos anos 1930 pelo poeta Newton Braga, irmão de Rubem Braga.",
+        "fala": "É o Cachoeirense Ausente, criado em 1942 pelo poeta Newton Braga, irmão de Rubem Braga.",
         "imagem": "irmaos-braga",
         "dado": {
           "tipo": "numero",
-          "valor": "Anos 1930",
+          "valor": "1942",
           "rotulo": "criado por Newton Braga"
         }
       },
@@ -2069,7 +2168,7 @@
         "imagem": "praca-jeronimo-monteiro"
       },
       {
-        "fala": "A escolha é feita por uma comissão do município, em votação secreta.",
+        "fala": "A escolha é feita por uma comissão do município, com representantes de instituições da cidade.",
         "imagem": "praca-de-fatima"
       },
       {
@@ -2102,14 +2201,14 @@
     ],
     "blocos": [
       {
-        "fala": "O encontro de Folia de Reis mais antigo do Brasil fica em Muqui, aqui do lado.",
+        "fala": "Muqui guarda o encontro de folias mais antigo do país. E fica aqui do lado.",
         "imagem": {
           "clipe": "clipes/folia-de-reis-de-muqui/1.mp4",
           "credito": "Vídeo: Carlos Pinto Martins / YouTube"
         }
       },
       {
-        "fala": "Quem diz é a Comissão Nacional de Folclore, segundo a Secretaria da Cultura.",
+        "fala": "Quem diz é o próprio Governo do Estado: é o mais antigo e o maior encontro de folias do país.",
         "imagem": {
           "clipe": "clipes/folia-de-reis-de-muqui/2.mp4",
           "credito": "Vídeo: vandim vandimsilva / YouTube"
@@ -2147,13 +2246,17 @@
         }
       },
       {
-        "fala": "E na sua porta, já passou Folia de Reis? Comenta aqui.",
+        "fala": "E, na sua porta, já passou Folia de Reis? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/folia-de-reis-de-muqui/6.mp4",
           "credito": "Vídeo: vandim vandimsilva / YouTube"
         }
       }
-    ]
+    ],
+    "abertura": {
+      "clipe": "clipes/folia-de-reis-de-muqui/abertura.mp4",
+      "credito": "Vídeo: Carlos Pinto Martins / YouTube"
+    }
   },
   {
     "id": "apelidos-de-alegre",
@@ -2173,14 +2276,14 @@
     ],
     "blocos": [
       {
-        "fala": "Em Alegre, se você procurar alguém pelo nome, pode não achar. Mas pelo apelido, acha na hora.",
+        "fala": "Em Alegre, procurar alguém pelo nome pode não dar certo. Mas, pelo apelido, acha na hora.",
         "imagem": {
           "clipe": "clipes/apelidos-de-alegre/1.mp4",
           "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
         }
       },
       {
-        "fala": "Lá tem Xuxa, Maradona, Big Loira, Rosa Branca e Sorriso.",
+        "fala": "Lá tem Xuxa, Maradona, Rosa Branca e Sorriso.",
         "imagem": {
           "clipe": "clipes/apelidos-de-alegre/2.mp4",
           "credito": "Vídeo: Jean Mourao / YouTube"
@@ -2190,7 +2293,7 @@
           "itens": [
             "Xuxa",
             "Maradona",
-            "Big Loira"
+            "Sorriso"
           ]
         }
       },
@@ -2214,8 +2317,8 @@
         },
         "dado": {
           "tipo": "numero",
-          "valor": "30 mil",
-          "rotulo": "habitantes, no máximo"
+          "valor": "< 30 mil",
+          "rotulo": "habitantes"
         }
       },
       {
@@ -2233,7 +2336,11 @@
         }
       }
     ],
-    "data": "2026-12-16"
+    "data": "2026-12-16",
+    "abertura": {
+      "clipe": "clipes/apelidos-de-alegre/abertura.mp4",
+      "credito": "Vídeo: WN Films - Drone Imagens / YouTube"
+    }
   },
   {
     "id": "abacaxi-de-marataizes",
@@ -2253,14 +2360,14 @@
     ],
     "blocos": [
       {
-        "fala": "Se você comeu abacaxi capixaba, é quase certo que ele saiu daqui.",
+        "fala": "Mais da metade do abacaxi capixaba vem de uma cidade. E ela fica aqui no Sul do estado.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/1.mp4",
           "credito": "Vídeo: THATI MOCHILEIRA / YouTube"
         }
       },
       {
-        "fala": "Marataízes colhe mais da metade do abacaxi do estado: 58 por cento.",
+        "fala": "É Marataízes: 58 por cento do abacaxi do estado.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/2.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
@@ -2272,45 +2379,49 @@
         }
       },
       {
-        "fala": "Com a vizinha Presidente Kennedy, são 9 em cada 10 frutos.",
+        "fala": "Com a vizinha Presidente Kennedy, são quase 9 em cada 10 frutos.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/3.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "9 em 10",
-          "rotulo": "saem das duas cidades"
+          "valor": "Quase 90%",
+          "rotulo": "do abacaxi sai das duas cidades"
         }
       },
       {
-        "fala": "Em 2022, a previsão era de até 40 milhões de abacaxis.",
+        "fala": "Em 2024, só Marataízes colheu quase 26 milhões de abacaxis.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/4.mp4",
           "credito": "Vídeo: Alex C / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "40 milhões",
-          "rotulo": "de frutos, previsão de 2022"
+          "valor": "26 milhões",
+          "rotulo": "de frutos em Marataízes, em 2024"
         }
       },
       {
-        "fala": "E tem fama: dizem que é doce igual ao mel.",
+        "fala": "E tem fama: dizem que é doce como mel.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/5.mp4",
           "credito": "Vídeo: THATI MOCHILEIRA / YouTube"
         }
       },
       {
-        "fala": "E para você, é o mais doce do Brasil? Comenta aqui.",
+        "fala": "E, para você, é o mais doce do Brasil? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/abacaxi-de-marataizes/6.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
         }
       }
     ],
-    "data": "2026-12-17"
+    "data": "2026-12-17",
+    "abertura": {
+      "clipe": "clipes/abacaxi-de-marataizes/abertura.mp4",
+      "credito": "Vídeo: THATI MOCHILEIRA / YouTube"
+    }
   },
   {
     "id": "primeiro-pedagio",
@@ -2329,14 +2440,14 @@
     ],
     "blocos": [
       {
-        "fala": "Você já pagou pedágio para atravessar o rio em Cachoeiro? Seu trisavô, talvez.",
+        "fala": "Atravessar o rio em Cachoeiro já custou dinheiro. Quem pagou foi o seu trisavô, talvez.",
         "imagem": {
           "clipe": "clipes/primeiro-pedagio/1.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
         }
       },
       {
-        "fala": "A Ponte Municipal foi inaugurada em 11 de junho de 1887.",
+        "fala": "A primeira Ponte Municipal foi inaugurada em 11 de junho de 1887.",
         "imagem": {
           "clipe": "clipes/primeiro-pedagio/2.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -2348,7 +2459,7 @@
         }
       },
       {
-        "fala": "E quem passava tinha que pagar. Segundo um historiador, foi o primeiro pedágio do Espírito Santo.",
+        "fala": "E quem passava tinha que pagar. Segundo o historiador Gilson Eleutério, foi o primeiro pedágio do Espírito Santo.",
         "imagem": {
           "clipe": "clipes/primeiro-pedagio/3.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -2360,7 +2471,7 @@
         }
       },
       {
-        "fala": "Era o auge da campanha pelo fim da escravidão, um ano antes da Lei Áurea.",
+        "fala": "Era 1887. O Brasil ainda tinha escravidão: a Lei Áurea só viria no ano seguinte.",
         "imagem": {
           "clipe": "clipes/primeiro-pedagio/4.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -2378,7 +2489,7 @@
         }
       },
       {
-        "fala": "Hoje, a travessia é de graça. Só não é livre de trânsito.",
+        "fala": "Hoje, a travessia é de graça. O que não falta é trânsito.",
         "imagem": {
           "clipe": "clipes/primeiro-pedagio/5.mp4",
           "credito": "Vídeo: Takesdrone / YouTube"
@@ -2392,15 +2503,19 @@
         }
       }
     ],
-    "data": "2026-12-17"
+    "data": "2026-12-17",
+    "abertura": {
+      "clipe": "clipes/primeiro-pedagio/abertura.mp4",
+      "credito": "Vídeo: Takesdrone / YouTube"
+    }
   },
   {
     "id": "jararaca-ilha-dos-franceses",
     "editoria": "Ciência",
     "lugar": "Itapemirim · Sul do ES",
-    "titulo": "A cobra que só existe em uma ilha do Sul do ES",
+    "titulo": "A cobra que só existe em uma ilha do Sul do estado",
     "fontes": "Agência Fapesp e A Gazeta",
-    "pergunta": "Você teria coragem de ir até lá?",
+    "pergunta": "Você conhecia a jararaca da Ilha dos Franceses?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -2412,7 +2527,7 @@
     ],
     "blocos": [
       {
-        "fala": "Existe uma cobra que só vive em um lugar do mundo: esta ilha, no Sul do Espírito Santo.",
+        "fala": "Tem uma cobra que só existe nesta ilha. Em nenhum outro lugar do mundo: só aqui, no Sul do Espírito Santo.",
         "imagem": {
           "clipe": "clipes/jararaca-ilha-dos-franceses/1.mp4",
           "credito": "Vídeo: TR DRONES / YouTube"
@@ -2458,21 +2573,25 @@
         }
       },
       {
-        "fala": "Ela está ameaçada de extinção. E a ilha é da Marinha: o desembarque é proibido.",
+        "fala": "Segundo os pesquisadores, ela corre risco de extinção. E a ilha é da Marinha: o desembarque é proibido.",
         "imagem": {
           "clipe": "clipes/jararaca-ilha-dos-franceses/5.mp4",
           "credito": "Vídeo: TR DRONES / YouTube"
         }
       },
       {
-        "fala": "E você, teria coragem de ir até lá? Comenta aqui.",
+        "fala": "E você, conhecia a jararaca da Ilha dos Franceses? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/jararaca-ilha-dos-franceses/6.mp4",
           "credito": "Vídeo: TR DRONES / YouTube"
         }
       }
     ],
-    "data": "2026-12-18"
+    "data": "2026-12-18",
+    "abertura": {
+      "clipe": "clipes/jararaca-ilha-dos-franceses/abertura.mp4",
+      "credito": "Vídeo: TR DRONES / YouTube"
+    }
   },
   {
     "id": "casa-dos-braga",
@@ -2491,21 +2610,21 @@
     ],
     "blocos": [
       {
-        "fala": "Um pé de fruta-pão, num quintal de Cachoeiro, virou personagem de livro.",
+        "fala": "Um pé de fruta-pão de Cachoeiro entrou na literatura. E fica no quintal de uma casa famosa.",
         "imagem": {
           "clipe": "clipes/casa-dos-braga/1.mp4",
           "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
         }
       },
       {
-        "fala": "É o quintal da Casa dos Braga, onde Rubem Braga passou a infância.",
+        "fala": "É o quintal da Casa dos Braga, onde Rubem Braga passou a infância. Numa crônica, ele lembra o grande pé de fruta-pão ao lado de casa.",
         "imagem": {
           "clipe": "clipes/casa-dos-braga/2.mp4",
           "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
         }
       },
       {
-        "fala": "Ele cresceu ali com o irmão Newton, o criador da Festa de Cachoeiro.",
+        "fala": "Rubem cresceu ali com o irmão Newton, o criador da Festa de Cachoeiro.",
         "imagem": {
           "clipe": "clipes/casa-dos-braga/3.mp4",
           "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
@@ -2518,7 +2637,7 @@
           },
           "b": {
             "valor": "Newton",
-            "rotulo": "criou a Festa de Cachoeiro"
+            "rotulo": "criou a Festa da cidade"
           }
         }
       },
@@ -2535,7 +2654,7 @@
         }
       },
       {
-        "fala": "A prefeitura comprou a casa em 1985. Ela já foi biblioteca.",
+        "fala": "A prefeitura comprou a casa em 1985. O imóvel abrigou a biblioteca municipal até 2014.",
         "imagem": {
           "clipe": "clipes/casa-dos-braga/5.mp4",
           "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
@@ -2554,7 +2673,11 @@
         }
       }
     ],
-    "data": "2026-12-18"
+    "data": "2026-12-18",
+    "abertura": {
+      "clipe": "clipes/casa-dos-braga/abertura.mp4",
+      "credito": "Vídeo: Arquivo Público de Cachoeiro / YouTube"
+    }
   },
   {
     "id": "lagoa-do-siri",
@@ -2606,7 +2729,7 @@
         }
       },
       {
-        "fala": "Em novembro de 2021, a areia rompeu. A saída foi tão forte que formou ondas.",
+        "fala": "Em novembro de 2021, a faixa de areia se rompeu. A água saiu com tanta força que formou ondas.",
         "imagem": {
           "clipe": "clipes/lagoa-do-siri/4.mp4",
           "credito": "Vídeo: Mateus Maia / YouTube"
@@ -2614,7 +2737,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "2021",
-          "rotulo": "a areia rompeu"
+          "rotulo": "a faixa de areia se rompe"
         }
       },
       {
@@ -2632,7 +2755,11 @@
         }
       }
     ],
-    "data": "2026-12-19"
+    "data": "2026-12-19",
+    "abertura": {
+      "clipe": "clipes/lagoa-do-siri/abertura.mp4",
+      "credito": "Vídeo: AXP Drones / YouTube"
+    }
   },
   {
     "id": "pedra-das-caveiras",
@@ -2652,7 +2779,7 @@
     ],
     "blocos": [
       {
-        "fala": "Contam que um caçador entrou numa gruta desta pedra e deu de cara com sete esqueletos.",
+        "fala": "Contam que havia sete esqueletos nesta pedra. Um caçador teria entrado numa gruta e dado de cara com eles.",
         "imagem": {
           "clipe": "clipes/pedra-das-caveiras/1.mp4",
           "credito": "Vídeo: Capixaba da Gema TV / YouTube"
@@ -2667,7 +2794,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "7",
-          "rotulo": "esqueletos na gruta"
+          "rotulo": "esqueletos, segundo a lenda"
         }
       },
       {
@@ -2685,7 +2812,7 @@
         }
       },
       {
-        "fala": "A gruta fica a 605 metros de altitude, uma hora de caminhada. É área particular: só com autorização.",
+        "fala": "A gruta fica a 605 metros de altitude, a uma hora de caminhada. É área particular: só com autorização.",
         "imagem": {
           "clipe": "clipes/pedra-das-caveiras/5.mp4",
           "credito": "Vídeo: Capixaba da Gema TV / YouTube"
@@ -2704,14 +2831,18 @@
         }
       }
     ],
-    "data": "2026-12-20"
+    "data": "2026-12-20",
+    "abertura": {
+      "clipe": "clipes/pedra-das-caveiras/abertura.mp4",
+      "credito": "Vídeo: Capixaba da Gema TV / YouTube"
+    }
   },
   {
     "id": "ponte-de-ferro",
     "editoria": "Cidade",
     "titulo": "A ponte de Cachoeiro que veio de navio",
     "fontes": "Assembleia Legislativa do ES",
-    "pergunta": "Você passa por ela todo dia?",
+    "pergunta": "Você passa pela Ponte de Ferro todo dia?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -2730,7 +2861,7 @@
         }
       },
       {
-        "fala": "É a Ponte de Ferro, inaugurada em 1910, no governo Jerônimo Monteiro.",
+        "fala": "É a Ponte de Ferro, inaugurada em 1910, no governo de Jerônimo Monteiro.",
         "imagem": {
           "clipe": "clipes/ponte-de-ferro/2.mp4",
           "credito": "Vídeo: brvlogs / YouTube"
@@ -2742,14 +2873,14 @@
         }
       },
       {
-        "fala": "Até o presidente da República veio para a inauguração: Nilo Peçanha.",
+        "fala": "Até o presidente da República veio para a festa de abertura: Nilo Peçanha.",
         "imagem": {
           "clipe": "clipes/ponte-de-ferro/3.mp4",
           "credito": "Vídeo: Odair Santana / YouTube"
         }
       },
       {
-        "fala": "Nela passava o trem da Leopoldina, levando o café do Sul do estado.",
+        "fala": "Por ela passava o trem da Leopoldina, levando o café do Sul do estado.",
         "imagem": {
           "clipe": "clipes/ponte-de-ferro/4.mp4",
           "credito": "Vídeo: brvlogs / YouTube"
@@ -2781,14 +2912,18 @@
         }
       },
       {
-        "fala": "E você, passa por ela todo dia? Comenta aqui.",
+        "fala": "E você, passa pela Ponte de Ferro todo dia? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/ponte-de-ferro/6.mp4",
           "credito": "Vídeo: Odair Santana / YouTube"
         }
       }
     ],
-    "data": "2026-12-20"
+    "data": "2026-12-20",
+    "abertura": {
+      "clipe": "clipes/ponte-de-ferro/abertura.mp4",
+      "credito": "Vídeo: brvlogs / YouTube"
+    }
   },
   {
     "id": "palacio-das-aguias",
@@ -2834,7 +2969,7 @@
         }
       },
       {
-        "fala": "Antes do luxo, o lugar era pousada de tropeiros.",
+        "fala": "Antes do luxo, o lugar provavelmente era pouso de tropeiros.",
         "imagem": {
           "clipe": "clipes/palacio-das-aguias/4.mp4",
           "credito": "Vídeo: Traveling with Tiago O Caetano / YouTube"
@@ -2843,7 +2978,7 @@
           "tipo": "comparacao",
           "a": {
             "valor": "Antes",
-            "rotulo": "pousada de tropeiros"
+            "rotulo": "talvez pouso de tropeiro"
           },
           "b": {
             "valor": "Depois",
@@ -2852,15 +2987,15 @@
         }
       },
       {
-        "fala": "Hoje, é a biblioteca da cidade, com mais de 8 mil títulos.",
+        "fala": "Hoje, o palácio abriga a biblioteca municipal da cidade.",
         "imagem": {
           "clipe": "clipes/palacio-das-aguias/5.mp4",
           "credito": "Vídeo: JA filmagens / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "8 mil",
-          "rotulo": "títulos na biblioteca"
+          "valor": "Hoje",
+          "rotulo": "biblioteca municipal"
         }
       },
       {
@@ -2871,14 +3006,18 @@
         }
       }
     ],
-    "data": "2026-12-21"
+    "data": "2026-12-21",
+    "abertura": {
+      "clipe": "clipes/palacio-das-aguias/abertura.mp4",
+      "credito": "Vídeo: JA filmagens / YouTube"
+    }
   },
   {
     "id": "estrela-campeao",
     "editoria": "Esporte",
     "titulo": "O Estrela esperou 98 anos por este título",
     "fontes": "Trivela e Folha Vitória",
-    "pergunta": "Onde você estava nesse dia?",
+    "pergunta": "Onde você estava no dia do título?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -2890,7 +3029,7 @@
     ],
     "blocos": [
       {
-        "fala": "Cachoeiro parou à noite para receber um ônibus. Dentro dele, vinha uma taça esperada por 98 anos.",
+        "fala": "Mais de 6 mil pessoas esperaram uma taça em Cachoeiro. Uma taça esperada por 98 anos.",
         "imagem": {
           "clipe": "clipes/estrela-campeao/1.mp4",
           "credito": "Vídeo: Gutierrez Louzada / YouTube"
@@ -2943,14 +3082,18 @@
         }
       },
       {
-        "fala": "E você, onde estava nesse dia? Comenta aqui.",
+        "fala": "E você, onde estava no dia do título? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/estrela-campeao/6.mp4",
           "credito": "Vídeo: Gutierrez Louzada / YouTube"
         }
       }
     ],
-    "data": "2026-12-21"
+    "data": "2026-12-21",
+    "abertura": {
+      "clipe": "clipes/estrela-campeao/abertura.mp4",
+      "credito": "Vídeo: Gutierrez Louzada / YouTube"
+    }
   },
   {
     "id": "pico-da-bandeira",
@@ -2970,7 +3113,7 @@
     ],
     "blocos": [
       {
-        "fala": "O terceiro ponto mais alto do Brasil fica aqui do lado. E o nome vem de uma ordem do imperador.",
+        "fala": "O terceiro ponto mais alto do Brasil fica aqui perto. E dizem que o nome vem de uma ordem do imperador.",
         "imagem": {
           "clipe": "clipes/pico-da-bandeira/1.mp4",
           "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
@@ -2984,14 +3127,14 @@
         }
       },
       {
-        "fala": "São 2.891 metros de altura.",
+        "fala": "São quase 2.892 metros de altura.",
         "imagem": {
           "clipe": "clipes/pico-da-bandeira/3.mp4",
           "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "2.891 m",
+          "valor": "2.892 m",
           "rotulo": "de altura"
         }
       },
@@ -3008,7 +3151,7 @@
         }
       },
       {
-        "fala": "Mais alto que ele, só o Pico da Neblina e o 31 de Março, no Amazonas.",
+        "fala": "Mais altos que ele, só o Pico da Neblina e o 31 de Março, no Amazonas.",
         "imagem": {
           "clipe": "clipes/pico-da-bandeira/5.mp4",
           "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
@@ -3030,7 +3173,11 @@
         }
       }
     ],
-    "data": "2026-12-22"
+    "data": "2026-12-22",
+    "abertura": {
+      "clipe": "clipes/pico-da-bandeira/abertura.mp4",
+      "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
+    }
   },
   {
     "id": "irmaos-monteiro",
@@ -3049,7 +3196,7 @@
     ],
     "blocos": [
       {
-        "fala": "Dois irmãos de Cachoeiro governaram o Espírito Santo. E a briga deles acabou em tiro.",
+        "fala": "Dois irmãos de Cachoeiro governaram o Espírito Santo. E a briga política entre eles chegou a ter tiro no palácio.",
         "imagem": {
           "clipe": "clipes/irmaos-monteiro/1.mp4",
           "credito": "Vídeo: TV Ambiental / YouTube"
@@ -3080,7 +3227,7 @@
         }
       },
       {
-        "fala": "Em 1920, os dois romperam na escolha do novo governo.",
+        "fala": "Em 1920, Jerônimo e Bernardino romperam na escolha do novo governador.",
         "imagem": {
           "clipe": "clipes/irmaos-monteiro/4.mp4",
           "credito": "Vídeo: Abacaxi Adventures / YouTube"
@@ -3092,7 +3239,7 @@
         }
       },
       {
-        "fala": "Teve tiro e barricada no Palácio Anchieta, em Vitória.",
+        "fala": "Na crise, teve tiro e barricada no Palácio Anchieta, em Vitória.",
         "imagem": {
           "clipe": "clipes/irmaos-monteiro/5.mp4",
           "credito": "Vídeo: TV Ambiental / YouTube"
@@ -3106,7 +3253,11 @@
         }
       }
     ],
-    "data": "2026-12-22"
+    "data": "2026-12-22",
+    "abertura": {
+      "clipe": "clipes/irmaos-monteiro/abertura.mp4",
+      "credito": "Vídeo: TV Ambiental / YouTube"
+    }
   },
   {
     "id": "cristo-de-guacui",
@@ -3133,7 +3284,7 @@
         }
       },
       {
-        "fala": "Ele é de 1956 e tem mais de 20 metros de altura.",
+        "fala": "Ele é de 1956 e tem cerca de 20 metros de altura.",
         "imagem": {
           "clipe": "clipes/cristo-de-guacui/2.mp4",
           "credito": "Vídeo: Dronecidade / YouTube"
@@ -3167,7 +3318,7 @@
         }
       },
       {
-        "fala": "O de Mimoso foi o último. Ele morreu no ano seguinte.",
+        "fala": "O de Mimoso foi o último. Antônio morreu no ano seguinte.",
         "imagem": {
           "clipe": "clipes/cristo-de-guacui/5.mp4",
           "credito": "Vídeo: Tchannel / YouTube"
@@ -3186,7 +3337,11 @@
         }
       }
     ],
-    "data": "2026-12-23"
+    "data": "2026-12-23",
+    "abertura": {
+      "clipe": "clipes/cristo-de-guacui/abertura.mp4",
+      "credito": "Vídeo: Dronecidade / YouTube"
+    }
   },
   {
     "id": "conchas-de-piuma",
@@ -3206,32 +3361,29 @@
     ],
     "blocos": [
       {
-        "fala": "Em Piúma, a concha que o mar joga na areia vira flor, luminária e até viaja o mundo.",
+        "fala": "Em Piúma, concha da praia vira flor. Vira colar e luminária também.",
         "imagem": {
           "clipe": "clipes/conchas-de-piuma/1.mp4",
           "credito": "Vídeo: Rota Verde TV / YouTube"
         }
       },
       {
-        "fala": "Por isso, ela é chamada de Cidade das Conchas.",
+        "fala": "Por isso, Piúma é chamada de Cidade das Conchas.",
         "imagem": {
           "clipe": "clipes/conchas-de-piuma/2.mp4",
           "credito": "Vídeo: Brasil de A a Z / YouTube"
         }
       },
       {
-        "fala": "As flores da artesã Cristina Lauteman já foram para a África, a Argentina, a Itália e os Estados Unidos.",
+        "fala": "Tudo começou há mais de 50 anos com a artesã Dona Carmen, pioneira das peças de concha na cidade.",
         "imagem": {
           "clipe": "clipes/conchas-de-piuma/3.mp4",
           "credito": "Vídeo: Margareth Piúma / YouTube"
         },
         "dado": {
-          "tipo": "lista",
-          "itens": [
-            "África",
-            "Argentina",
-            "Itália e EUA"
-          ]
+          "tipo": "numero",
+          "valor": "+ de 50 anos",
+          "rotulo": "de artesanato de concha"
         }
       },
       {
@@ -3242,15 +3394,15 @@
         }
       },
       {
-        "fala": "E tem feira própria: a Feira do Sol existe há mais de 30 anos.",
+        "fala": "E tem feira própria: a Feira do Sol, uma das mais tradicionais do estado, que abre no verão.",
         "imagem": {
           "clipe": "clipes/conchas-de-piuma/5.mp4",
           "credito": "Vídeo: TR DRONES / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "+ de 30 anos",
-          "rotulo": "de Feira do Sol"
+          "valor": "Feira do Sol",
+          "rotulo": "todo verão"
         }
       },
       {
@@ -3261,12 +3413,16 @@
         }
       }
     ],
-    "data": "2026-12-24"
+    "data": "2026-12-24",
+    "abertura": {
+      "clipe": "clipes/conchas-de-piuma/abertura.mp4",
+      "credito": "Vídeo: Rota Verde TV / YouTube"
+    }
   },
   {
     "id": "matriz-velha",
     "editoria": "Memória",
-    "titulo": "O que existe embaixo da igreja mais antiga de Cachoeiro",
+    "titulo": "Os segredos da igreja mais antiga de Cachoeiro",
     "fontes": "Jornal Fato e Governo do ES",
     "pergunta": "Você já entrou na Matriz Velha?",
     "hashtags": [
@@ -3280,14 +3436,14 @@
     ],
     "blocos": [
       {
-        "fala": "Embaixo do altar da igreja mais antiga de Cachoeiro, tem gente enterrada.",
+        "fala": "Acharam restos mortais embaixo desta igreja. E ela é a mais antiga de Cachoeiro.",
         "imagem": {
           "clipe": "clipes/matriz-velha/1.mp4",
           "credito": "Vídeo: Conexão Ramon Barros / YouTube"
         }
       },
       {
-        "fala": "É a Matriz Velha, do Nosso Senhor dos Passos. Ela começou em 1879, como capela de uma fazenda.",
+        "fala": "É a Matriz Velha, de Nosso Senhor dos Passos. A obra começou em 1879, em terras de uma fazenda.",
         "imagem": {
           "clipe": "clipes/matriz-velha/2.mp4",
           "credito": "Vídeo: Conexão Ramon Barros / YouTube"
@@ -3299,22 +3455,22 @@
         }
       },
       {
-        "fala": "Na restauração, acharam restos mortais sob o piso.",
+        "fala": "Foi durante a restauração da igreja. Até hoje não se sabe de quem são os restos.",
         "imagem": {
           "clipe": "clipes/matriz-velha/3.mp4",
           "credito": "Vídeo: Conexão Ramon Barros / YouTube"
         }
       },
       {
-        "fala": "E o chão se apoia em vigas de madeira de uns 35 centímetros.",
+        "fala": "E ela se apoia em madeiras nativas da época da obra, que estão intactas até hoje.",
         "imagem": {
           "clipe": "clipes/matriz-velha/4.mp4",
           "credito": "Vídeo: Conexão Ramon Barros / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "35 cm",
-          "rotulo": "a grossura das vigas"
+          "valor": "Intacta",
+          "rotulo": "a madeira original da obra"
         }
       },
       {
@@ -3332,7 +3488,11 @@
         }
       }
     ],
-    "data": "2026-12-25"
+    "data": "2026-12-25",
+    "abertura": {
+      "clipe": "clipes/matriz-velha/abertura.mp4",
+      "credito": "Vídeo: Conexão Ramon Barros / YouTube"
+    }
   },
   {
     "id": "tesouro-das-neves",
@@ -3352,7 +3512,7 @@
     ],
     "blocos": [
       {
-        "fala": "Cavaram tanto atrás de um tesouro debaixo desta igreja que o altar quase afundou.",
+        "fala": "Caçar tesouro quase afundou o altar desta igreja. Cavaram tanto embaixo da igreja que o altar quase foi junto.",
         "imagem": {
           "clipe": "clipes/tesouro-das-neves/1.mp4",
           "credito": "Vídeo: Voe Alto Drones / YouTube"
@@ -3390,7 +3550,7 @@
         }
       },
       {
-        "fala": "Até hoje, tem morador que anda por lá com detector de metais e sonha em fazer um museu.",
+        "fala": "Até hoje, a lenda do tesouro corre na cidade. Mas cavar em igreja histórica causa dano ao patrimônio.",
         "imagem": {
           "clipe": "clipes/tesouro-das-neves/5.mp4",
           "credito": "Vídeo: Voe Alto Drones / YouTube"
@@ -3404,13 +3564,17 @@
         }
       }
     ],
-    "data": "2026-12-25"
+    "data": "2026-12-25",
+    "abertura": {
+      "clipe": "clipes/tesouro-das-neves/abertura.mp4",
+      "credito": "Vídeo: Voe Alto Drones / YouTube"
+    }
   },
   {
     "id": "atum-de-itapemirim",
     "editoria": "Economia",
     "lugar": "Itapemirim · Sul do ES",
-    "titulo": "A cidade do Sul que manda atum para a China",
+    "titulo": "A capital capixaba do atum fica no Sul",
     "fontes": "Tribuna Online e ES Hoje",
     "pergunta": "Você imaginava isso?",
     "hashtags": [
@@ -3424,7 +3588,7 @@
     ],
     "blocos": [
       {
-        "fala": "O atum pescado aqui no Sul do estado vai parar no prato dos chineses.",
+        "fala": "Muito peixe do Sul capixaba vai parar nos Estados Unidos. Segundo a Tribuna, 93% do pescado que o estado exporta vai para lá.",
         "imagem": {
           "clipe": "clipes/atum-de-itapemirim/1.mp4",
           "credito": "Vídeo: Itaoca Rádio / YouTube"
@@ -3438,7 +3602,7 @@
         }
       },
       {
-        "fala": "São cerca de 350 toneladas exportadas por mês, para China e Estados Unidos.",
+        "fala": "Só uma empresa da cidade, a Atum do Brasil, exporta cerca de 350 toneladas de atum por mês.",
         "imagem": {
           "clipe": "clipes/atum-de-itapemirim/3.mp4",
           "credito": "Vídeo: Itaoca Rádio / YouTube"
@@ -3446,7 +3610,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "350 t",
-          "rotulo": "exportadas por mês"
+          "rotulo": "por mês, de uma só empresa"
         }
       },
       {
@@ -3481,14 +3645,18 @@
         }
       }
     ],
-    "data": "2026-12-26"
+    "data": "2026-12-26",
+    "abertura": {
+      "clipe": "clipes/atum-de-itapemirim/abertura.mp4",
+      "credito": "Vídeo: Itaoca Rádio / YouTube"
+    }
   },
   {
     "id": "rio-itapemirim",
     "editoria": "Natureza",
     "titulo": "O caminho do rio que corta Cachoeiro",
     "fontes": "Folha Vitória e Fiocruz",
-    "pergunta": "Você já nadou no Itapemirim?",
+    "pergunta": "Qual é o seu trecho preferido do Itapemirim?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -3500,7 +3668,7 @@
     ],
     "blocos": [
       {
-        "fala": "O rio que passa na sua porta em Cachoeiro começa em dois lugares ao mesmo tempo.",
+        "fala": "O rio de Cachoeiro nasce em dois lugares. E um deles nem fica no Espírito Santo.",
         "imagem": {
           "clipe": "clipes/rio-itapemirim/1.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
@@ -3552,21 +3720,25 @@
         }
       },
       {
-        "fala": "O nome é tupi. Quer dizer pequena pedra achatada.",
+        "fala": "O nome Itapemirim é tupi. Quer dizer pequena pedra achatada.",
         "imagem": {
           "clipe": "clipes/rio-itapemirim/5.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
         }
       },
       {
-        "fala": "E você, já nadou no Itapemirim? Comenta aqui.",
+        "fala": "E você, qual é o seu trecho preferido do Itapemirim? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/rio-itapemirim/6.mp4",
           "credito": "Vídeo: Phantasma Drone / YouTube"
         }
       }
     ],
-    "data": "2026-12-26"
+    "data": "2026-12-26",
+    "abertura": {
+      "clipe": "clipes/rio-itapemirim/abertura.mp4",
+      "credito": "Vídeo: Phantasma Drone / YouTube"
+    }
   },
   {
     "id": "trapiche-de-marataizes",
@@ -3586,7 +3758,7 @@
     ],
     "blocos": [
       {
-        "fala": "Estas ruínas em Marataízes já guardaram a riqueza do Espírito Santo.",
+        "fala": "Estas ruínas já guardaram a riqueza do Espírito Santo. E ficam em Marataízes.",
         "imagem": {
           "clipe": "clipes/trapiche-de-marataizes/1.mp4",
           "credito": "Vídeo: claubert Drones / YouTube"
@@ -3605,7 +3777,7 @@
         }
       },
       {
-        "fala": "Era o armazém do principal porto de exportação do estado. Primeiro saía açúcar, depois café.",
+        "fala": "Era o armazém do principal porto de exportação do estado. Primeiro saía açúcar, depois café, produzidos com trabalho escravizado.",
         "imagem": {
           "clipe": "clipes/trapiche-de-marataizes/3.mp4",
           "credito": "Vídeo: claubert Drones / YouTube"
@@ -3619,7 +3791,7 @@
         }
       },
       {
-        "fala": "Aí o rio foi ficando raso, e o trem passou a levar a carga. O porto parou.",
+        "fala": "Aí o rio foi ficando raso, o trem passou a levar a carga, e o porto perdeu a força. Virou ponto de pesca.",
         "imagem": {
           "clipe": "clipes/trapiche-de-marataizes/4.mp4",
           "credito": "Vídeo: claubert Drones / YouTube"
@@ -3645,7 +3817,11 @@
         }
       }
     ],
-    "data": "2026-12-27"
+    "data": "2026-12-27",
+    "abertura": {
+      "clipe": "clipes/trapiche-de-marataizes/abertura.mp4",
+      "credito": "Vídeo: claubert Drones / YouTube"
+    }
   },
   {
     "id": "parapente-em-castelo",
@@ -3665,7 +3841,7 @@
     ],
     "blocos": [
       {
-        "fala": "Gente do mundo inteiro já veio a Castelo só para se jogar desta montanha.",
+        "fala": "Pilotos de 40 países já voaram desta montanha. E ela fica em Castelo, aqui no Sul do estado.",
         "imagem": {
           "clipe": "clipes/parapente-em-castelo/1.mp4",
           "credito": "Vídeo: Arlindo Prates / YouTube"
@@ -3679,7 +3855,7 @@
         }
       },
       {
-        "fala": "Em 2023, ela abriu a Copa do Mundo de parapente: 125 atletas, de 40 países.",
+        "fala": "Em 2023, a rampa recebeu a abertura da Copa do Mundo de parapente: mais de 125 atletas, de 40 países.",
         "imagem": {
           "clipe": "clipes/parapente-em-castelo/3.mp4",
           "credito": "Vídeo: NorteAr Voo Livre / YouTube"
@@ -3703,7 +3879,7 @@
         }
       },
       {
-        "fala": "E é uma das rampas preferidas de quem gosta de voar longe.",
+        "fala": "É uma das rampas preferidas de quem gosta de voar longe. Quem quiser experimentar deve voar com piloto credenciado, em voo duplo.",
         "imagem": {
           "clipe": "clipes/parapente-em-castelo/5.mp4",
           "credito": "Vídeo: Gilberto Silveira - Parapente / YouTube"
@@ -3717,15 +3893,19 @@
         }
       }
     ],
-    "data": "2026-12-27"
+    "data": "2026-12-27",
+    "abertura": {
+      "clipe": "clipes/parapente-em-castelo/abertura.mp4",
+      "credito": "Vídeo: Arlindo Prates / YouTube"
+    }
   },
   {
     "id": "serra-das-torres",
     "editoria": "Ciência",
     "lugar": "Serra das Torres · Sul do ES",
-    "titulo": "O bicho sem patas que só existe no Sul do ES",
+    "titulo": "O bicho sem patas que só existe no Espírito Santo",
     "fontes": "Governo do ES",
-    "pergunta": "Você teria medo de achar um desse?",
+    "pergunta": "Você teria medo de achar um desses?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -3737,7 +3917,7 @@
     ],
     "blocos": [
       {
-        "fala": "Parece minhoca, parece cobra, mas não é nenhum dos dois.",
+        "fala": "Parece minhoca, parece cobra, mas não é nenhuma das duas. O nome do bicho é cecília.",
         "imagem": {
           "clipe": "clipes/serra-das-torres/1.mp4",
           "credito": "Vídeo: David_Ornitologia / YouTube"
@@ -3756,14 +3936,14 @@
         }
       },
       {
-        "fala": "Este do vídeo é um primo. O raro vive na Serra das Torres e só existe no Espírito Santo.",
+        "fala": "Este do vídeo é um primo. A espécie nova vive na Serra das Torres e só existe no Espírito Santo.",
         "imagem": {
           "clipe": "clipes/serra-das-torres/3.mp4",
           "credito": "Vídeo: Escaladores.com.br / YouTube"
         }
       },
       {
-        "fala": "O parente mais próximo dele tinha sido descoberto 168 anos antes.",
+        "fala": "A única outra espécie do mesmo gênero tinha sido descrita pela ciência 168 anos antes.",
         "imagem": {
           "clipe": "clipes/serra-das-torres/4.mp4",
           "credito": "Vídeo: Escaladores.com.br / YouTube"
@@ -3771,7 +3951,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "168 anos",
-          "rotulo": "depois do parente"
+          "rotulo": "depois da outra espécie do gênero"
         }
       },
       {
@@ -3790,14 +3970,18 @@
         }
       },
       {
-        "fala": "E você, teria medo de achar um desse? Comenta aqui.",
+        "fala": "E você, teria medo de achar um desses? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/serra-das-torres/6.mp4",
           "credito": "Vídeo: David_Ornitologia / YouTube"
         }
       }
     ],
-    "data": "2026-12-28"
+    "data": "2026-12-28",
+    "abertura": {
+      "clipe": "clipes/serra-das-torres/abertura.mp4",
+      "credito": "Vídeo: David_Ornitologia / YouTube"
+    }
   },
   {
     "id": "cafe-do-caparao",
@@ -3817,7 +4001,7 @@
     ],
     "blocos": [
       {
-        "fala": "Uma saca de café do Caparaó já foi vendida por 23 mil e 500 reais.",
+        "fala": "Uma saca de café do Caparaó: 23.500 reais. Uma saca só, de 60 quilos.",
         "imagem": {
           "clipe": "clipes/cafe-do-caparao/1.mp4",
           "credito": "Vídeo: Coffee and Joy / YouTube"
@@ -3836,26 +4020,26 @@
         }
       },
       {
-        "fala": "Esse café nasce nas montanhas de Dores do Rio Preto, do lado capixaba da serra.",
+        "fala": "Esse café vem das montanhas do Caparaó, na região de Dores do Rio Preto.",
         "imagem": {
           "clipe": "clipes/cafe-do-caparao/3.mp4",
           "credito": "Vídeo: Grão Especial / YouTube"
         }
       },
       {
-        "fala": "Em 2025, o campeão do concurso nacional também saiu de lá, do Sítio Forquilha do Rio.",
+        "fala": "Essa saca foi leiloada em 2024 e veio do Sítio Forquilha do Rio, bem na divisa com Minas.",
         "imagem": {
           "clipe": "clipes/cafe-do-caparao/4.mp4",
           "credito": "Vídeo: Coffee and Joy / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "Campeão",
-          "rotulo": "do Brasil em 2025"
+          "valor": "2024",
+          "rotulo": "leilão no Caparaó"
         }
       },
       {
-        "fala": "E, dos 10 arábicas mais bem avaliados do país, 8 eram do Caparaó.",
+        "fala": "E, segundo o Diário do Comércio, em 2025, dos 10 arábicas mais bem avaliados do país, 8 eram do Caparaó, contando os dois lados da divisa.",
         "imagem": {
           "clipe": "clipes/cafe-do-caparao/5.mp4",
           "credito": "Vídeo: Coffee and Joy / YouTube"
@@ -3863,7 +4047,7 @@
         "dado": {
           "tipo": "numero",
           "valor": "8 de 10",
-          "rotulo": "melhores eram do Caparaó"
+          "rotulo": "melhores arábicas de 2025"
         }
       },
       {
@@ -3874,7 +4058,11 @@
         }
       }
     ],
-    "data": "2026-12-28"
+    "data": "2026-12-28",
+    "abertura": {
+      "clipe": "clipes/cafe-do-caparao/abertura.mp4",
+      "credito": "Vídeo: Coffee and Joy / YouTube"
+    }
   },
   {
     "id": "cachoeira-de-matilde",
@@ -3882,7 +4070,7 @@
     "lugar": "Alfredo Chaves · ES",
     "titulo": "A cachoeira que tem nome de mulher",
     "fontes": "A Gazeta e ES Brasil",
-    "pergunta": "Você já foi a Matilde?",
+    "pergunta": "Você já esteve em Matilde?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -3894,7 +4082,7 @@
     ],
     "blocos": [
       {
-        "fala": "Esta cachoeira tem nome de mulher. E, por trás dele, um engenheiro apaixonado.",
+        "fala": "Esta cachoeira tem nome de mulher. E, por trás do nome, estaria um engenheiro apaixonado.",
         "imagem": {
           "clipe": "clipes/cachoeira-de-matilde/1.mp4",
           "credito": "Vídeo: JUCIRLEY DRONES / YouTube"
@@ -3908,7 +4096,7 @@
         }
       },
       {
-        "fala": "Fica em Alfredo Chaves e tem cerca de 70 metros de queda livre. É a maior do estado desse tipo.",
+        "fala": "A cachoeira fica em Alfredo Chaves e tem cerca de 70 metros de queda livre. É considerada a maior do estado desse tipo.",
         "imagem": {
           "clipe": "clipes/cachoeira-de-matilde/3.mp4",
           "credito": "Vídeo: JUCIRLEY DRONES / YouTube"
@@ -3920,7 +4108,7 @@
         }
       },
       {
-        "fala": "No papel, quem leva o nome é ele: Cachoeira Engenheiro Reeve.",
+        "fala": "No papel, a homenagem é para ele: Cachoeira Engenheiro Reeve.",
         "imagem": {
           "clipe": "clipes/cachoeira-de-matilde/4.mp4",
           "credito": "Vídeo: Gilto Costa de Oliveira / YouTube"
@@ -3950,14 +4138,18 @@
         }
       },
       {
-        "fala": "E você, já foi a Matilde? Comenta aqui.",
+        "fala": "E você, já esteve em Matilde? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/cachoeira-de-matilde/6.mp4",
           "credito": "Vídeo: Gleisson Marin Bissa / YouTube"
         }
       }
     ],
-    "data": "2026-12-29"
+    "data": "2026-12-29",
+    "abertura": {
+      "clipe": "clipes/cachoeira-de-matilde/abertura.mp4",
+      "credito": "Vídeo: JUCIRLEY DRONES / YouTube"
+    }
   },
   {
     "id": "guerrilha-do-caparao",
@@ -3977,7 +4169,7 @@
     ],
     "blocos": [
       {
-        "fala": "Este filme é de 1967. Ele mostra a busca por guerrilheiros aqui na serra do Caparaó.",
+        "fala": "Teve guerrilha na serra do Caparaó. Em 1967, a serra foi palco de uma caçada aos guerrilheiros.",
         "imagem": {
           "clipe": "clipes/guerrilha-do-caparao/1.mp4",
           "credito": "Vídeo: Arquivo Nacional / YouTube"
@@ -4010,8 +4202,8 @@
         },
         "dado": {
           "tipo": "numero",
-          "valor": "Abril de 1967",
-          "rotulo": "as prisões"
+          "valor": "1967",
+          "rotulo": "prisões em abril"
         }
       },
       {
@@ -4034,7 +4226,11 @@
         }
       }
     ],
-    "data": "2026-12-29"
+    "data": "2026-12-29",
+    "abertura": {
+      "clipe": "clipes/guerrilha-do-caparao/abertura.mp4",
+      "credito": "Vídeo: Arquivo Nacional / YouTube"
+    }
   },
   {
     "id": "forno-grande",
@@ -4061,14 +4257,14 @@
         }
       },
       {
-        "fala": "É o Forno Grande, em Castelo. O formato lembra um forno de pão antigo.",
+        "fala": "É o Forno Grande, em Castelo. Dizem que o nome vem do formato, que lembra um forno de pão antigo.",
         "imagem": {
           "clipe": "clipes/forno-grande/2.mp4",
           "credito": "Vídeo: Programa É Aqui / YouTube"
         }
       },
       {
-        "fala": "Passa dos 2 mil metros. É o segundo ponto mais alto do estado.",
+        "fala": "Passa dos 2 mil metros. É um dos pontos mais altos do Espírito Santo.",
         "imagem": {
           "clipe": "clipes/forno-grande/3.mp4",
           "credito": "Vídeo: Comandante Romário / YouTube"
@@ -4080,21 +4276,14 @@
         }
       },
       {
-        "fala": "Só perde para o Pico da Bandeira.",
+        "fala": "É parque estadual. A trilha do pico ficou fechada por mais de duas décadas.",
         "imagem": {
           "clipe": "clipes/forno-grande/4.mp4",
           "credito": "Vídeo: FELIPE LOMBARDI DRONE AVENTURA / YouTube"
-        },
-        "dado": {
-          "tipo": "lista",
-          "itens": [
-            "1º Pico da Bandeira",
-            "2º Forno Grande"
-          ]
         }
       },
       {
-        "fala": "É parque estadual, e a trilha do pico foi reaberta em 2019.",
+        "fala": "Ela só foi reaberta em 2019. E tem regras de acesso: quem for, se informe antes.",
         "imagem": {
           "clipe": "clipes/forno-grande/5.mp4",
           "credito": "Vídeo: Programa É Aqui / YouTube"
@@ -4113,7 +4302,11 @@
         }
       }
     ],
-    "data": "2026-12-30"
+    "data": "2026-12-30",
+    "abertura": {
+      "clipe": "clipes/forno-grande/abertura.mp4",
+      "credito": "Vídeo: Comandante Romário / YouTube"
+    }
   },
   {
     "id": "fazenda-do-centro",
@@ -4121,7 +4314,7 @@
     "lugar": "Castelo · Sul do ES",
     "titulo": "O casarão de Castelo que guarda uma história dura",
     "fontes": "A Gazeta",
-    "pergunta": "Você já visitou a Fazenda do Centro?",
+    "pergunta": "Você conhecia essa história?",
     "hashtags": [
       "cachoeirodeitapemirim",
       "cachoeiro",
@@ -4133,14 +4326,14 @@
     ],
     "blocos": [
       {
-        "fala": "Este casarão bonito foi erguido por gente que não era livre.",
+        "fala": "Centenas de pessoas escravizadas viveram neste casarão. Por trás da fachada bonita, tem uma história dura.",
         "imagem": {
           "clipe": "clipes/fazenda-do-centro/1.mp4",
           "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
         }
       },
       {
-        "fala": "É a Fazenda do Centro, em Castelo, de 1845. Centenas de pessoas escravizadas viveram aqui.",
+        "fala": "É a Fazenda do Centro, em Castelo, de 1845.",
         "imagem": {
           "clipe": "clipes/fazenda-do-centro/2.mp4",
           "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
@@ -4191,92 +4384,18 @@
         }
       },
       {
-        "fala": "E você, já visitou a Fazenda do Centro? Comenta aqui.",
+        "fala": "E você, conhecia essa história? Comenta aqui.",
         "imagem": {
           "clipe": "clipes/fazenda-do-centro/6.mp4",
           "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
         }
       }
     ],
-    "data": "2026-12-30"
-  },
-  {
-    "id": "sao-jose-do-calcado",
-    "editoria": "Cidade",
-    "lugar": "São José do Calçado · Sul do ES",
-    "titulo": "Por que São José do Calçado tem esse nome",
-    "fontes": "Governo do ES e IBGE",
-    "pergunta": "Você achava que era por causa de sapato?",
-    "hashtags": [
-      "cachoeirodeitapemirim",
-      "cachoeiro",
-      "sulcapixaba",
-      "espiritosanto",
-      "saojosedocalcado",
-      "caparao",
-      "historia"
-    ],
-    "blocos": [
-      {
-        "fala": "São José do Calçado não tem nada a ver com sapato.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/1.mp4",
-          "credito": "Vídeo: Henrique Nascimento / YouTube"
-        }
-      },
-      {
-        "fala": "O nome vem de um rio. As margens eram cheias de pedra, como se fossem calçadas.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/2.mp4",
-          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
-        },
-        "dado": {
-          "tipo": "comparacao",
-          "a": {
-            "valor": "Não é",
-            "rotulo": "sapato"
-          },
-          "b": {
-            "valor": "É",
-            "rotulo": "rio calçado de pedra"
-          }
-        }
-      },
-      {
-        "fala": "O povoado começou em 1855, nas terras de um coronel.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/3.mp4",
-          "credito": "Vídeo: Fly with JP - Aviação & Drones / YouTube"
-        },
-        "dado": {
-          "tipo": "numero",
-          "valor": "1855",
-          "rotulo": "nasce o povoado"
-        }
-      },
-      {
-        "fala": "E a cidade tem outro apelido: cidade dos escritores.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/4.mp4",
-          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
-        }
-      },
-      {
-        "fala": "Fica no Sul do estado, pertinho da divisa com o Rio de Janeiro.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/5.mp4",
-          "credito": "Vídeo: Felipe Mendes Faria / YouTube"
-        }
-      },
-      {
-        "fala": "E você, achava que era por causa de sapato? Comenta aqui.",
-        "imagem": {
-          "clipe": "clipes/sao-jose-do-calcado/6.mp4",
-          "credito": "Vídeo: Henrique Nascimento / YouTube"
-        }
-      }
-    ],
-    "data": "2026-12-31"
+    "data": "2026-12-30",
+    "abertura": {
+      "clipe": "clipes/fazenda-do-centro/abertura.mp4",
+      "credito": "Vídeo: Narciso Sena Fracaroli / YouTube"
+    }
   },
   {
     "id": "marataizes-30-anos",
@@ -4296,7 +4415,7 @@
     ],
     "blocos": [
       {
-        "fala": "Marataízes solta os fogos hoje e, daqui a 10 dias, faz só 30 anos.",
+        "fala": "Marataízes é mais nova do que parece. Solta os fogos hoje e, em 2027, completa 30 anos de instalação.",
         "imagem": {
           "clipe": "clipes/marataizes-30-anos/1.mp4",
           "credito": "Vídeo: Cortes do Dourado / YouTube"
@@ -4321,19 +4440,19 @@
         }
       },
       {
-        "fala": "A cidade foi criada em 1992, mas só começou a funcionar em 10 de janeiro de 1997.",
+        "fala": "A cidade foi criada por lei em 1992, mas só foi instalada em 1997.",
         "imagem": {
           "clipe": "clipes/marataizes-30-anos/3.mp4",
           "credito": "Vídeo: Rodrigo Jaca / YouTube"
         },
         "dado": {
           "tipo": "numero",
-          "valor": "10/1/1997",
-          "rotulo": "a cidade começa"
+          "valor": "1997",
+          "rotulo": "a cidade é instalada"
         }
       },
       {
-        "fala": "O nome é tupi: água que corre para o mar.",
+        "fala": "Acredita-se que o nome venha do tupi: água que corre para o mar.",
         "imagem": {
           "clipe": "clipes/marataizes-30-anos/4.mp4",
           "credito": "Vídeo: Rodrigo Jaca / YouTube"
@@ -4354,6 +4473,10 @@
         }
       }
     ],
-    "data": "2026-12-31"
+    "data": "2026-12-31",
+    "abertura": {
+      "clipe": "clipes/marataizes-30-anos/abertura.mp4",
+      "credito": "Vídeo: Cortes do Dourado / YouTube"
+    }
   }
 ]

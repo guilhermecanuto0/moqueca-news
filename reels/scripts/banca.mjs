@@ -247,7 +247,7 @@ export async function revisar(tipo, peca, a, { rodadas = 2 } = {}) {
     const problemas = await julgar(tipo, atual, a);
     const graves = problemas.filter((x) => x.gravidade === "grave");
     if (!problemas.length || (!graves.length && r > 0)) {
-      console.log(`  ✔ banca aprovou (${tipo}${r ? `, depois de ${r} correção${r > 1 ? "ões" : ""}` : ""})`);
+      console.log(`  ✔ banca aprovou (${tipo}${r ? `, depois de ${r} ${r > 1 ? "correções" : "correção"}` : ""})`);
       return atual;
     }
     console.log(`  banca, rodada ${r + 1}: ${graves.length} grave(s), ${problemas.length - graves.length} leve(s)`);

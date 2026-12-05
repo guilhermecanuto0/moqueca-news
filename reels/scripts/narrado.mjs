@@ -12,6 +12,7 @@ import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
 import { getArticle, CATEGORIES } from "./make-reel.mjs";
 import { MARCAS, garantirHashtags } from "./marcas.mjs";
+import { revisar, inspecionarVideo } from "./banca.mjs";
 import { narrar } from "./voz.mjs";
 import { roteiroNarrado } from "./roteiro-narrado.mjs";
 import { buildNarrada } from "./composicao-narrada.mjs";
@@ -114,6 +115,14 @@ async function baixarFoto(url, destino) {
   await sharp(buf).rotate().resize(1200, 820, { fit: "cover" }).jpeg({ quality: 88 }).toFile(destino);
 }
 
+/** Foto em pé (1080x1920) para a abertura, recortada onde está o assunto */
+async function fotoEmPe(origem, destino) {
+  const buf = origem.url
+    ? Buffer.from(await (await fetch(origem.url, { headers: UA, signal: AbortSignal.timeout(30000) })).arrayBuffer())
+    : await readFile(origem.arquivo);
+  await sharp(buf).rotate().resize(1080, 1920, { fit: "cover", position: sharp.strategy.attention }).jpeg({ quality: 90 }).toFile(destino);
+}
+
 /** Trecho de vídeo já cortado (896x616, sem som), guardado no Storage privado */
 async function baixarClipe(caminho, destino) {
   let erro;
@@ -165,6 +174,21 @@ async function renderizar(r, { render = true } = {}) {
     arquivos.set(chave, `assets/${nome}`);
   }
 
+  // abertura em tela cheia: trecho em pé próprio (curiosidades) ou a foto do 1º bloco recortada em pé
+  let abertura = null;
+  try {
+    const a0 = r.abertura ?? r.blocos[0].imagem;
+    if (r.abertura?.clipe) {
+      await baixarClipe(r.abertura.clipe, path.join(build, "assets", "abertura.mp4"));
+      abertura = "assets/abertura.mp4";
+    } else if (!a0.clipe) {
+      await fotoEmPe(a0, path.join(build, "assets", "abertura.jpg"));
+      abertura = "assets/abertura.jpg";
+    }
+  } catch (e) {
+    console.warn(`  (abertura em pé falhou: ${e.message}; usa a imagem do 1º bloco)`);
+  }
+
   console.log("  narração…");
   const voz = await narrar(
     r.blocos.map((b) => b.fala),
@@ -176,7 +200,7 @@ async function renderizar(r, { render = true } = {}) {
     credito: b.imagem.credito,
     dado: b.dado ?? null,
   }));
-  const base = { titulo: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao, data: r.data };
+  const base = { titulo: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao, data: r.data, abertura };
   const { duration } = buildNarrada(base);
   const music = trilha(build, duration);
   await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
@@ -202,8 +226,11 @@ const lugarDe = (city) => (city && !/cachoeiro/i.test(city) ? `${city} · Sul do
 export async function narradoNoticia(idOrSlug, opts) {
   const a = await getArticle(idOrSlug);
   console.log(`▶ narrado (notícia): ${a.title}`);
-  const roteiro = await roteiroNarrado(a);
-  console.log("  roteiro:", JSON.stringify(roteiro, null, 1));
+  const bruto = await roteiroNarrado(a);
+  console.log("  roteiro:", JSON.stringify(bruto, null, 1));
+  // nada vai ao ar sem o OK da banca de revisão
+  const roteiro = await revisar("narrado", bruto, a);
+  if (roteiro !== bruto) console.log("  roteiro aprovado:", JSON.stringify(roteiro, null, 1));
   let imagem;
   if (a.image_url) imagem = { url: a.image_url, credito: a.source_name ? `Foto: ${a.source_name}` : "" };
   else {
@@ -222,6 +249,7 @@ export async function narradoNoticia(idOrSlug, opts) {
     },
     opts,
   );
+  if (feito.out) inspecionarVideo(feito.out);
   return { ...feito, article: a, roteiro };
 }
 
@@ -237,9 +265,10 @@ export async function narradoPauta(pauta, opts) {
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
   });
   const feito = await renderizar(
-    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos, data: opts?.data },
+    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Cachoeiro de Itapemirim", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos, data: opts?.data, abertura: pauta.abertura ?? null },
     opts,
   );
+  if (feito.out) inspecionarVideo(feito.out);
   return { ...feito, pauta, legenda: legendaPauta(pauta) };
 }
 

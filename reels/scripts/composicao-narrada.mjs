@@ -40,6 +40,49 @@ function dadoHtml(d, id) {
   return "";
 }
 
+const OURO = "#F2CF8B";
+
+/** 1ª frase do 1º bloco (o gancho) e o momento da troca: no meio da pausa depois dela */
+export function aberturaDe(b0) {
+  const ps = b0.palavras;
+  let k = ps.findIndex((p) => /[.!?…]["”»)]*$/.test(p.w));
+  if (k < 0 || k === ps.length - 1) k = ps.length - 1;
+  const fim = ps[k].e;
+  const prox = ps[k + 1]?.s ?? b0.fim + 0.45;
+  // entra o jornal no silêncio, antes da próxima palavra (nunca antes de 1,2 s)
+  const troca = r2(Math.max(1.2, Math.min(fim + 0.32, prox - 0.08)));
+  return { n: k + 1, palavras: ps.slice(0, k + 1), troca, frase: ps.slice(0, k + 1).map((p) => p.w).join(" ") };
+}
+
+function aberturaHtml({ ab, T, midia, editoria, lugar, credito }) {
+  const dur = r2(T + 0.3);
+  const tam = ab.frase.length <= 30 ? 112 : ab.frase.length <= 48 ? 98 : ab.frase.length <= 72 ? 84 : 72;
+  const ehVideo = /\.mp4$/i.test(midia);
+  const fundo = ehVideo
+    ? `<video id="ab-v" class="clip ab-midia" src="${esc(midia)}" muted playsinline data-start="0" data-duration="${dur}" data-track-index="20" style="z-index:30"></video>`
+    : `<div id="ab-fundo" class="clip" data-start="0" data-duration="${dur}" data-track-index="20" style="position:absolute;inset:0;overflow:hidden;z-index:30"><img id="ab-img" src="${esc(midia)}" alt=""></div>`;
+  const lugarCurto = String(lugar).replace(/ · Sul do ES$/, "");
+  const palavras = ab.palavras.map((p, i) => `<span id="aw${i}" class="aw">${esc(p.w)}</span>`).join(" ");
+  return `${fundo}
+  <div id="ab-clip" class="clip" data-start="0" data-duration="${dur}" data-track-index="21" style="position:absolute;inset:0;z-index:31">
+    <div id="ab-txt">
+      <div id="ab-sombra"></div>
+      <div id="ab-mast">Correio do Itabira</div>
+      <div id="ab-tag">${esc(editoria)} · ${esc(lugarCurto)}</div>
+      <div id="ab-frase" style="font-size:${tam}px">${palavras}</div>
+      <div id="ab-cred">${esc(credito ?? "")}</div>
+    </div>
+  </div>`;
+}
+
+function aberturaTweens(ab, T) {
+  // frame 0 já com a frase inteira (vira a capa do reel); a palavra falada fica dourada
+  const w = ab.palavras.map((p, i) => `tl.set("#aw${i}", { color: "${OURO}" }, ${r2(p.s)}); tl.set("#aw${i}", { color: "#fff" }, ${r2(Math.max(p.e, p.s + 0.12))});`).join(" ");
+  return `${w}
+  tl.fromTo("#ab-img", { scale: 1.04 }, { scale: 1.12, duration: ${r2(T + 0.3)}, ease: "none" }, 0);
+  tl.to(["#ab-txt", "#ab-v", "#ab-fundo"], { opacity: 0, duration: 0.25, ease: "power1.in" }, ${r2(T - 0.05)});`;
+}
+
 /**
  * @param {object} p
  * @param {string} p.titulo manchete (aparece na capa)
@@ -50,12 +93,17 @@ function dadoHtml(d, id) {
  * @param {string} p.fontes
  * @param {number} p.duracaoVoz
  * @param {boolean} [p.music]
+ * @param {string} [p.abertura] imagem ou vídeo em pé (1080x1920) para a abertura; sem ela, usa a do 1º bloco
  */
-export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false, data = new Date() }) {
+export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false, data = new Date(), abertura = null }) {
   const FIM_VOZ = r2(duracaoVoz + 0.35);
   const CTA_DUR = 3.6;
   const TOTAL = r2(FIM_VOZ + CTA_DUR);
   const tituloSize = titulo.length <= 34 ? 64 : titulo.length <= 52 ? 54 : 46;
+
+  // ---- abertura: imagem em tela cheia + a 1ª frase (o gancho) em letra grande; na pausa depois dela, entra o jornal ----
+  const ab = aberturaDe(blocos[0]);
+  const T = ab.troca;
 
   // ---- imagens: uma por bloco (repetidas reaproveitam o mesmo arquivo) ----
   const fotos = blocos
@@ -85,12 +133,12 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     )
     .join("\n  ");
 
-  // ---- legenda ----
+  // ---- legenda (a 1ª frase já aparece grande na abertura) ----
   let wid = 0;
   const legTweens = [];
   const legendas = blocos
     .map((b, bi) => {
-      const telas = trechos(b.palavras);
+      const telas = trechos(bi === 0 ? b.palavras.slice(ab.n) : b.palavras);
       return telas
         .map((tela, ti) => {
           const ini = tela[0][0].s - 0.12;
@@ -197,6 +245,15 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
   #cta-q { font: italic 700 52px/1.18 "CTexto"; max-width: 860px; }
   #cta-follow { font: 700 28px "CRotulo"; letter-spacing: .16em; text-transform: uppercase; color: ${CARIMBO}; }
   .w100 { align-self: stretch; }
+  .ab-midia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #ab-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #ab-txt { position: absolute; inset: 0; }
+  #ab-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,9,6,.62) 0%, rgba(12,9,6,0) 17%, rgba(12,9,6,0) 40%, rgba(12,9,6,.78) 66%, rgba(12,9,6,.86) 100%); }
+  #ab-mast { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font-family: "CGotica"; font-size: 66px; color: ${PAPEL}; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+  #ab-tag { position: absolute; top: 212px; left: 50%; transform: translateX(-50%); background: ${CARIMBO}; color: #fff; font: 700 25px "CRotulo"; letter-spacing: .16em; text-transform: uppercase; padding: 9px 18px 7px; white-space: nowrap; }
+  #ab-frase { position: absolute; left: 76px; right: 120px; top: 1000px; font-family: "CManchete"; font-weight: 900; line-height: 1.08; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.55); }
+  #ab-frase .aw { transition: none; }
+  #ab-cred { position: absolute; left: 76px; right: 120px; top: 1560px; font: italic 400 23px "CTexto"; color: rgba(246,240,228,.85); }
 </style>
 <script src="assets/gsap.min.js"></script>
 </head>
@@ -219,7 +276,7 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
     </div>
   </div>
 
-  <div id="capa-clip" class="clip" data-start="0" data-duration="${r2(Math.max(2.6, blocos[0].fim))}" data-track-index="4" style="position:absolute;inset:0;z-index:7">
+  <div id="capa-clip" class="clip" data-start="${T}" data-duration="${r2(Math.max(2.4, blocos[0].fim - T))}" data-track-index="4" style="position:absolute;inset:0;z-index:7">
     <div id="capa"><div class="editoria">${esc(editoria)}</div><div id="capa-titulo">${esc(titulo)}</div></div>
   </div>
 
@@ -240,13 +297,15 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
 
   <audio id="voz" class="clip" src="assets/narracao.wav" data-start="0" data-duration="${r2(duracaoVoz)}" data-track-index="7" data-volume="1"></audio>
   ${musicHtml}
+  ${aberturaHtml({ ab, T, midia: abertura ?? blocos[0].imagem, editoria, lugar, credito: blocos[0].credito })}
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
   // capa completa no frame 0 (vira a capa do reel)
   tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: ${TOTAL}, ease: "none" }, 0);
-  tl.fromTo("#capa-titulo", { y: 10 }, { y: 0, duration: 0.7, ease: "power2.out" }, 0);
-  tl.to("#capa", { opacity: 0, y: 20, duration: 0.3, ease: "power1.in" }, ${r2(Math.max(2.3, blocos[0].fim - 0.3))});
+  tl.fromTo("#capa", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, ${T});
+  tl.to("#capa", { opacity: 0, y: 20, duration: 0.3, ease: "power1.in" }, ${r2(T + Math.max(2.4, blocos[0].fim - T) - 0.3)});
+  ${aberturaTweens(ab, T)}
   ${kenBurns}
   ${trocas}
   ${dadoTweens}

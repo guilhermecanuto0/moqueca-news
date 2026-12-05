@@ -10,6 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import { makeScript } from "./roteiro.mjs";
 import { MARCAS, marcaDosArgs, semOpcoes } from "./marcas.mjs";
+import { revisar, inspecionarVideo } from "./banca.mjs";
 
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -76,7 +77,9 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir, ma
   const extras = { city: a.city, sourceName: a.source_name };
   console.log(`▶ ${a.title}`);
 
-  const script = scriptFile ? JSON.parse(await readFile(scriptFile, "utf8")) : await makeScript(a, marca.roteiroQuem);
+  let script = scriptFile ? JSON.parse(await readFile(scriptFile, "utf8")) : await makeScript(a, marca.roteiroQuem);
+  // Correio: nada vai ao ar sem o OK da banca de revisão
+  if (marca.id === "correio") script = await revisar("cartao", script, a);
   console.log("  roteiro:", JSON.stringify(script, null, 1));
 
   const build = path.join(REELS, "build", marca.id === "moqueca" ? a.slug : `${marca.id}-${a.slug}`);
@@ -114,6 +117,7 @@ export async function makeReel(idOrSlug, { scriptFile, render = true, outDir, ma
   const r = spawnSync(bin, ["render", build, "-o", out, "--quality", "delivery", "--quiet"], { stdio: "inherit" });
   if (r.status !== 0 || !existsSync(out)) throw new Error("Falha ao renderizar o reel");
   console.log(`✔ reel: ${out}`);
+  if (marca.id === "correio") inspecionarVideo(out, { comVoz: false });
   return { out, build, script, article: a };
 }
 

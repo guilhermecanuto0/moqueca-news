@@ -1,12 +1,16 @@
 name: Banca de revisão (ensaio)
 
-# Ensaio manual: passa as últimas notícias do Sul pela banca de revisão do Correio, sem gerar vídeo e sem publicar.
+# Ensaio manual: passa as últimas notícias do Sul pela banca de revisão do Correio, sem publicar nada.
+# Com "video" = sim, gera também o reel narrado da 1ª notícia (abertura, banca, inspetor) e guarda como artefato.
 on:
   workflow_dispatch:
     inputs:
       quantas:
         description: "Quantas notícias"
         default: "3"
+      video:
+        description: "Gerar o vídeo da 1ª (sim/não)"
+        default: "não"
 
 jobs:
   ensaio:
@@ -26,9 +30,26 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             reels/package-lock.json
+      - if: inputs.video == 'sim'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet edge-tts==7.3.1
       - run: |
           npm ci --ignore-scripts --no-audit --no-fund
           npm rebuild sharp
           npm ci --prefix reels --no-audit --no-fund
       - working-directory: reels
         run: node scripts/testar-banca.mjs "${{ inputs.quantas }}"
+      - if: inputs.video == 'sim'
+        working-directory: reels
+        env:
+          HYPERFRAMES_NO_TELEMETRY: "1"
+          HYPERFRAMES_NO_UPDATE_CHECK: "1"
+        run: |
+          npx hyperframes browser ensure
+          node scripts/testar-banca.mjs 1 --video
+      - if: always() && inputs.video == 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ensaio-${{ github.run_id }}
+          path: reels/out/correio/*.mp4

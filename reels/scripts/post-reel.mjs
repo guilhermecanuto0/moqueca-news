@@ -10,6 +10,7 @@ import { makeReel, getArticle } from "./make-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { MARCAS, marcaDosArgs, semOpcoes, garantirHashtags } from "./marcas.mjs";
 import { MODELOS } from "./modelos.mjs";
+import { revisar } from "./banca.mjs";
 
 const API = "https://api.woopsocial.com/v1";
 
@@ -171,6 +172,8 @@ export async function gerarEPostar(idOrSlug, { video, status, marca = MARCAS.moq
   }
   let legenda = garantirHashtags(await caption(article, marca), marca);
   if (marca.chamadaCompartilhar) legenda = garantirChamada(legenda, marca.chamadaCompartilhar(article));
+  // Correio: a legenda também passa pela banca
+  if (marca.id === "correio") legenda = garantirHashtags((await revisar("legenda", { texto: legenda }, article)).texto, marca);
   const postId = await publicar({ marca, video: made.out, legenda, quando });
   await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
   return { postId, video: made.out, article };
