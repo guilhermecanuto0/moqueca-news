@@ -1,13 +1,14 @@
 // Escolhe sozinho a notícia com mais cara de "viralizar" no Instagram capixaba e posta o reel.
-// Rodado pelo GitHub Actions em horários fixos. Uso: node scripts/auto-reel.mjs [--marca correio] [--formato narrado] [--vaga 08:00] [--simular]
+// Rodado pelo GitHub Actions em horários fixos. Uso: node scripts/auto-reel.mjs [--marca correio] [--formato narrado] [--vaga 08:00] [--urgente] [--simular]
 import "./env.mjs";
 import { createClient } from "@supabase/supabase-js";
 import { GoogleGenAI } from "@google/genai";
-import { postReel } from "./post-reel.mjs";
+import { gerarEPostar, publicarStory } from "./post-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
 import { VAGAS_CURIOSIDADE, VAGAS_NOTICIA, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
+import { ehServico, ehUrgente, cabe, contar, testeLigado, desligarTeste, anotarTeste, testesRecentes } from "./viral.mjs";
 
 const simulate = process.argv.includes("--simular");
 const marca = marcaDosArgs();
@@ -15,6 +16,8 @@ const marca = marcaDosArgs();
 const FORMATO = process.argv.includes("--formato") ? process.argv[process.argv.indexOf("--formato") + 1] : "cartao";
 // hora de Brasília em que a notícia vai ao ar (grade do Correio, em agenda.mjs); sem ela, publica na hora
 const VAGA = process.argv.includes("--vaga") ? process.argv[process.argv.indexOf("--vaga") + 1] || null : null;
+// --urgente: roda de hora em hora, fora da grade; só posta fato grave das últimas 3 horas
+const URGENTE = process.argv.includes("--urgente");
 if (VAGA && !VAGAS_NOTICIA[VAGA]) throw new Error(`Vaga desconhecida: ${VAGA}`);
 const c = marca.colunas;
 const MIN_GAP_MIN = 50; // evita dois reels colados se o agendador disparar duas vezes
@@ -56,8 +59,13 @@ function mesmoFato(a, b) {
   return comuns >= 3 && comuns / Math.min(x.size, y.size) >= 0.5;
 }
 
+/**
+ * Ordem de prioridade, mais duas listas: serviço (vai só para o story) e urgentes (fora da grade).
+ * Sem IA: nota e horário, e as palavras de viral.mjs.
+ */
 async function rank(list, posted) {
-  if (!process.env.GEMINI_API_KEY) return list;
+  const reserva = { ordem: list, servico: new Set(list.filter(ehServico).map((a) => a.id)), urgentes: new Set(list.filter(ehUrgente).map((a) => a.id)) };
+  if (!process.env.GEMINI_API_KEY) return reserva;
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
   const models = MODELOS;
   const contents = [
@@ -77,18 +85,33 @@ async function rank(list, posted) {
         config: {
           systemInstruction: marca.rankSystem,
           responseMimeType: "application/json",
-          responseSchema: { type: "object", properties: { ids: { type: "array", items: { type: "string" } } }, required: ["ids"] },
+          responseSchema: {
+            type: "object",
+            properties: {
+              ids: { type: "array", items: { type: "string" } },
+              servico: { type: "array", items: { type: "string" }, description: "IDs de serviço e agenda: vagas, cursos, feiras, vacinação, eventos, inscrições, homenagens" },
+              urgentes: { type: "array", items: { type: "string" }, description: "IDs de fatos graves que acabaram de acontecer e mexem com a cidade agora. Em geral nenhum." },
+            },
+            required: ["ids", "servico", "urgentes"],
+          },
         },
       });
-      const ids = JSON.parse(r.text).ids ?? [];
+      const resp = JSON.parse(r.text);
       const byId = new Map(list.map((a) => [a.id, a]));
-      const ranked = ids.map((id) => byId.get(id)).filter(Boolean);
-      if (ranked.length) return [...new Set([...ranked, ...list])];
+      const ranked = (resp.ids ?? []).map((id) => byId.get(id)).filter(Boolean);
+      if (ranked.length)
+        return {
+          ordem: [...new Set([...ranked, ...list])],
+          // as palavras valem junto com a IA: serviço óbvio nunca vira reel
+          servico: new Set([...(resp.servico ?? []), ...reserva.servico]),
+          // urgente precisa das duas coisas: a IA achar e o texto ter palavra de fato grave
+          urgentes: new Set((resp.urgentes ?? []).filter((id) => reserva.urgentes.has(id))),
+        };
     } catch (e) {
       console.warn(`(${model}: ${String(e.message ?? e).slice(0, 100)})`);
     }
   }
-  return list; // sem IA: nota e horário (já vem na ordem abaixo)
+  return reserva; // sem IA: nota e horário (já vem na ordem abaixo)
 }
 
 /**
@@ -98,7 +121,10 @@ async function rank(list, posted) {
 async function curiosidadesDoDia() {
   const { proximaPauta, narradoPauta, marcarPautaPostada, conferirPautas, baixarPronto, legendaPauta, comprimir } = await import("./narrado.mjs");
   const { publicar, situacaoPost } = await import("./post-reel.mjs");
+  // reel de teste recusado depois de agendado: desliga o teste (a pauta volta à fila logo abaixo)
+  for (const t of await testesRecentes()) if ((await situacaoPost(t.post)) === "FAILED" && !simulate) await desligarTeste(`post ${t.post} falhou`);
   const { vagasFeitas } = await conferirPautas(situacaoPost, { gravar: !simulate });
+  let teste = await testeLigado();
   const usadas = [];
   for (const vaga of VAGAS_CURIOSIDADE) {
     if (vagasFeitas.includes(vaga)) {
@@ -125,13 +151,61 @@ async function curiosidadesDoDia() {
     if (simulate) continue;
     video ??= comprimir((await narradoPauta(pauta)).out);
     const quando = quandoCuriosidade(vaga) ?? null;
-    const postId = await publicar({ marca, video, legenda: legendaPauta(pauta), quando });
+    // a do almoço sai como reel de teste (primeiro para quem não segue); a da noite, normal, para quem segue
+    const comoTeste = teste && vaga === VAGAS_CURIOSIDADE[0];
+    let postId;
+    try {
+      postId = await publicar({ marca, video, legenda: legendaPauta(pauta), quando, teste: comoTeste });
+      if (comoTeste) await anotarTeste(postId);
+    } catch (e) {
+      if (!comoTeste || !/WoopSocial 4\d\d/.test(e.message)) throw e;
+      await desligarTeste(e.message);
+      teste = false;
+      postId = await publicar({ marca, video, legenda: legendaPauta(pauta), quando });
+    }
     await marcarPautaPostada(pauta.id, postId, quando ?? new Date(), vaga);
+    // o mesmo vídeo no story, 20 min depois: quem segue vê mesmo sem abrir os reels
+    if (await cabe("curiosidade")) {
+      if (await publicarStory({ marca, video, quando })) await contar("curiosidade");
+    }
   }
 }
 
+/**
+ * Fora da grade: fato grave das últimas 3 horas sai na hora (no máximo 2 por dia), com story logo depois.
+ * Se uma vaga da grade está a menos de 40 min, deixa para ela (a notícia já vai no topo da lista).
+ */
+async function urgente({ ordem, urgentes }) {
+  const recentes = ordem.filter((a) => urgentes.has(a.id) && Date.now() - new Date(a.created_at) < 3 * 3600e3);
+  if (!recentes.length) return console.log("Nada urgente agora.");
+  console.log("Urgente:", recentes.map((a) => a.title).join(" | "));
+  if (!(await cabe("urgente"))) return console.log("Já saíram os urgentes do dia.");
+  const pertoDaGrade = Object.keys(VAGAS_NOTICIA).some((v) => {
+    const falta = horaDaVaga(v) - Date.now();
+    return falta > -10 * 60e3 && falta < 40 * 60e3;
+  });
+  if (pertoDaGrade) return console.log("Vaga da grade daqui a pouco: ela leva a notícia.");
+  if (simulate) return;
+  for (const a of recentes.slice(0, 2)) {
+    try {
+      console.log(`\n▶ Urgente: ${a.title}`);
+      // cartão: sai mais rápido que o narrado
+      const quando = quandoNoticia(null);
+      const r = await gerarEPostar(a.id, { status: true, marca, formato: "cartao", quando });
+      await contar("urgente");
+      if (await cabe("destaque")) if (await publicarStory({ marca, video: r.video, quando, atraso: 10 })) await contar("destaque");
+      return;
+    } catch (e) {
+      console.error(`✖ ${e.message}`);
+      await setReelStatus(a.id, "erro", {}, marca).catch(() => {});
+    }
+  }
+  process.exit(1);
+}
+
 async function main() {
-  if (marca.id === "correio") {
+  const correio = marca.id === "correio";
+  if (correio && !URGENTE) {
     try {
       await curiosidadesDoDia();
     } catch (e) {
@@ -153,16 +227,41 @@ async function main() {
     console.log("Nenhuma notícia nova com foto para virar reel.");
     return;
   }
-  const ranked = await rank(list, posted);
+  const r = await rank(list, posted);
+  if (URGENTE) return urgente(r);
+  // no Correio, notícia de serviço não vira reel: vai para o story
+  const fortes = correio ? r.ordem.filter((a) => !r.servico.has(a.id)) : r.ordem;
+  const fracas = correio ? r.ordem.filter((a) => r.servico.has(a.id)) : [];
+  const marcaDe = (a) => (r.servico.has(a.id) ? " [serviço → story]" : r.urgentes.has(a.id) ? " [urgente]" : "");
   console.log("Ordem escolhida:");
-  ranked.slice(0, 5).forEach((a, i) => console.log(`  ${i + 1}. [${a.category}] nota ${a.relevance} · ${a.title}`));
+  r.ordem.slice(0, 6).forEach((a, i) => console.log(`  ${i + 1}. [${a.category}] nota ${a.relevance} · ${a.title}${correio ? marcaDe(a) : ""}`));
   if (simulate) return;
+  const quando = VAGA ? quandoNoticia(VAGA) : null;
+
+  if (fracas.length && (await cabe("servico"))) {
+    const a = fracas[0];
+    try {
+      console.log(`\n▶ Story (serviço): ${a.title}`);
+      await gerarEPostar(a.id, { status: true, marca, formato: "cartao", quando, soStory: true });
+      await contar("servico");
+    } catch (e) {
+      console.error(`✖ story: ${e.message}`);
+      await setReelStatus(a.id, "erro", {}, marca).catch(() => {});
+    }
+  }
+  if (!fortes.length) {
+    console.log("Só havia notícia de serviço: nenhum reel nesta vaga.");
+    return;
+  }
 
   // tenta a melhor; se a geração falhar, a segunda
-  for (const a of ranked.slice(0, 2)) {
+  for (const a of fortes.slice(0, 2)) {
     try {
       console.log(`\n▶ Reel: ${a.title}`);
-      await postReel(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado", quando: VAGA ? quandoNoticia(VAGA) : null });
+      const feito = await gerarEPostar(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado", quando });
+      // notícia de impacto também vai para o story de quem segue (até 2 por dia)
+      const destaque = r.urgentes.has(a.id) || ehUrgente(a) || (a.relevance ?? 0) >= 9;
+      if (correio && destaque && (await cabe("destaque"))) if (await publicarStory({ marca, video: feito.video, quando })) await contar("destaque");
       return;
     } catch (e) {
       console.error(`✖ ${e.message}`);

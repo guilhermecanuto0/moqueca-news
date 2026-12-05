@@ -76,7 +76,7 @@ export const TEXTURA = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
  */
 export function buildComposition({ script, category, credit, music = false, musicVolume = 0.12, city = null, sourceName = null }) {
   // o Correio não manda o público para o site de outro veículo
-  if (!script.cta || /mat[ée]ria completa|leia|site/i.test(script.cta)) script = { ...script, cta: "O que você acha disso? Comenta aqui." };
+  if (!script.cta || /mat[ée]ria completa|leia|site/i.test(script.cta)) script = { ...script, cta: "Manda pra quem precisa saber disso." };
   // ---- linha do tempo ----
   const HOOK = 4.2;
   const scenes = [];

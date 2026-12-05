@@ -92,7 +92,7 @@ Tom: direto, informativo, sem sensacionalismo. Até 600 caracteres.`,
     musicaVolume: 0.12,
     fotoPB: true,
     roteiroQuem:
-      "Você roteiriza reels do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo, com cara de jornal impresso clássico. Tom sóbrio, verbo no presente. O cta final é sempre uma pergunta para o público comentar; nunca mande ler a matéria completa nem ir a outro site.",
+      "Você roteiriza reels do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo, com cara de jornal impresso clássico. Tom sóbrio, verbo no presente. O cta final pede para mandar o vídeo a quem precisa saber, ligado ao assunto (ex.: 'Manda pra quem passa por ali.', 'Manda pra quem mora em Alegre.'), até 45 caracteres; nunca mande ler a matéria completa nem ir a outro site.",
     editoria: (a, categorias) => {
       if (a.city && !isCachoeiro(a.city)) return { name: "Sul do ES", color: "#9E2A1F" };
       const porCategoria = { politica: "Política", economia: "Economia", esportes: "Esporte", cultura: "Cultura" };
@@ -107,7 +107,11 @@ Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o 
   curso, formatura, seminário, conferência e anúncio de prefeitura. Esses só entram se não houver nada melhor.
 - A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado (evento de ontem, vaga "desta quinta" na sexta, previsão vencida).
 - Evite: licitações, editais, agenda institucional e o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
-Responda só com os IDs, do melhor para o pior.`,
+Responda em JSON:
+- ids: os IDs, do melhor para o pior.
+- servico: os IDs de serviço e agenda (vagas de emprego, cursos, feiras, vacinação, eventos, inscrições, homenagens). Esses vão só para o story.
+- urgentes: só fatos graves que acabaram de acontecer e mexem com a cidade agora (morte, acidente grave em rodovia, enchente,
+  alerta de temporal, incêndio, interdição). Saem na hora, fora da grade. Na maioria das vezes a lista fica vazia.`,
     async candidatos(sb, desde) {
       const { data, error } = await sb
         .from("articles")
@@ -131,9 +135,14 @@ O perfil tem cara de jornal impresso clássico: tom sóbrio e direto, verbo no p
 Formato obrigatório:
 - 1ª linha: a manchete em CAIXA-ALTA, sem emoji.
 - Linha em branco, depois 1 a 2 frases com o essencial (o que, onde, quando), só com fatos do texto.
+- Linha em branco, depois uma frase curta pedindo para mandar o vídeo a quem precisa saber, ligada ao assunto
+  (ex.: "📲 Manda pra quem passa pela BR-101 todo dia.", "📲 Manda pra quem mora em Marataízes.").
 - Linha em branco, depois só: "Fonte: <nome do veículo>." Nunca mande ler a matéria em outro site nem cite link.
 - Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #cachoeirodeitapemirim #cachoeiro #sulcapixaba e a cidade da notícia.
-No máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+Além do 📲 do pedido de compartilhar, no máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+    // compartilhar é o que mais faz um perfil pequeno crescer: toda legenda pede
+    chamadaCompartilhar: (a) =>
+      `📲 Manda pra quem ${a.city && !isCachoeiro(a.city) ? `mora em ${a.city}` : "é de Cachoeiro"} e precisa saber disso.`,
     legendaReserva: (a) => {
       const tags = ["cachoeirodeitapemirim", "cachoeiro", "sulcapixaba", "espiritosanto", a.city ? slugTag(a.city) : ""];
       return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;

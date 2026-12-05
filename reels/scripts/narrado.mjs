@@ -250,6 +250,7 @@ export function legendaPauta(pauta) {
     pauta.blocos[0].fala,
     "",
     `${pauta.pergunta} Comenta aqui.`,
+    "📲 Manda pra alguém de Cachoeiro que não sabia disso.",
     "",
     "Fontes e imagens creditadas no vídeo.",
     "",

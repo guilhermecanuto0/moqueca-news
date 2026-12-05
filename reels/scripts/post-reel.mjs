@@ -71,12 +71,15 @@ export async function situacaoPost(postId) {
 /**
  * Envia um vídeo pronto ao Instagram da marca (via WoopSocial). Devolve o id da publicação.
  * quando: Date para agendar; sem ela, publica na hora.
+ * tipo: "REEL" (padrão) ou "STORY" (o mesmo vídeo, nos stories de quem segue).
+ * teste: reel de teste do Instagram (mostrado primeiro a quem não segue; vai para o perfil se for bem).
  */
-export async function publicar({ marca, video, legenda, quando = null }) {
+export async function publicar({ marca, video, legenda, quando = null, tipo = "REEL", teste = false }) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
+  const story = tipo === "STORY";
   // capa = primeiro frame (foto + título)
   const cover = video.replace(/\.mp4$/, "-capa.jpg");
-  spawnSync("ffmpeg", ["-v", "error", "-y", "-i", video, "-frames:v", "1", "-q:v", "2", cover]);
+  if (!story) spawnSync("ffmpeg", ["-v", "error", "-y", "-i", video, "-frames:v", "1", "-q:v", "2", cover]);
 
   const projects = await woop("/projects");
   const projectId = process.env.WOOPSOCIAL_PROJECT_ID || projects[0]?.id;
@@ -93,9 +96,19 @@ export async function publicar({ marca, video, legenda, quando = null }) {
 
   const [videoId, coverId] = await Promise.all([
     upload(projectId, await readFile(video), path.basename(video), "video/mp4"),
-    upload(projectId, await readFile(cover), path.basename(cover), "image/jpeg"),
+    story ? null : upload(projectId, await readFile(cover), path.basename(cover), "image/jpeg"),
   ]);
 
+  const conta = story
+    ? { platform: "INSTAGRAM", socialAccountId: account.id, postType: "STORY" }
+    : {
+        platform: "INSTAGRAM",
+        socialAccountId: account.id,
+        postType: "REEL",
+        cover: { type: "MEDIA_LIBRARY", mediaId: coverId },
+        // o próprio Instagram decide se leva aos seguidores, pelo desempenho
+        ...(teste && { trialParams: { graduationStrategy: "SS_PERFORMANCE" } }),
+      };
   const post = await woop("/posts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -103,20 +116,38 @@ export async function publicar({ marca, video, legenda, quando = null }) {
       content: [{ text: legenda, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
       schedule: quando ? { type: "SCHEDULE_FOR_LATER", scheduledFor: quando.toISOString() } : { type: "PUBLISH_NOW" },
       autoDeleteMediaAfterPublish: true,
-      socialAccounts: [
-        { platform: "INSTAGRAM", socialAccountId: account.id, postType: "REEL", cover: { type: "MEDIA_LIBRARY", mediaId: coverId } },
-      ],
+      socialAccounts: [conta],
     }),
   });
-  console.log(`✔ reel ${quando ? `agendado para ${quando.toISOString()}` : "enviado"} em @${account.username} (post ${post.id})`);
+  const nome = story ? "story" : teste ? "reel de teste" : "reel";
+  console.log(`✔ ${nome} ${quando ? `agendado para ${quando.toISOString()}` : "enviado"} em @${account.username} (post ${post.id})`);
   return post.id;
+}
+
+/** Story com o mesmo vídeo, um pouco depois do reel. Falha no story nunca derruba o reel. */
+export async function publicarStory({ marca, video, quando = null, atraso = 20 }) {
+  try {
+    const hora = new Date(Math.max((quando ?? new Date()).getTime(), Date.now()) + atraso * 60e3);
+    return await publicar({ marca, video, legenda: "", quando: hora, tipo: "STORY" });
+  } catch (e) {
+    console.warn(`  (story não saiu: ${e.message.slice(0, 160)})`);
+    return null;
+  }
 }
 
 /**
  * Gera e posta o reel de uma notícia.
  * formato "cartao" (padrão): composição sem narração. formato "narrado": voz + legenda palavra por palavra (só Correio).
  */
-export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca, formato = "cartao", quando = null } = {}) {
+export async function postReel(idOrSlug, opts = {}) {
+  return (await gerarEPostar(idOrSlug, opts)).postId;
+}
+
+/**
+ * Como postReel, mas devolve também o vídeo e a notícia (para o story).
+ * soStory: a notícia vai só para o story (serviço e agenda), sem reel.
+ */
+export async function gerarEPostar(idOrSlug, { video, status, marca = MARCAS.moqueca, formato = "cartao", quando = null, soStory = false } = {}) {
   if (!process.env.WOOPSOCIAL_API_KEY) throw new Error("Defina WOOPSOCIAL_API_KEY");
   if (status) await setReelStatus(idOrSlug, "gerando", {}, marca);
   let made;
@@ -132,9 +163,27 @@ export async function postReel(idOrSlug, { video, status, marca = MARCAS.moqueca
     }
   } else made = await makeReel(idOrSlug, { marca });
   const article = made.article;
-  const postId = await publicar({ marca, video: made.out, legenda: garantirHashtags(await caption(article, marca), marca), quando });
+  if (soStory) {
+    const postId = await publicar({ marca, video: made.out, legenda: "", quando, tipo: "STORY" });
+    // "story" também tira a notícia da fila, mas não conta como reel no intervalo entre reels
+    await setReelStatus(article.id, "story", { [marca.colunas.post]: postId }, marca);
+    return { postId, video: made.out, article };
+  }
+  let legenda = garantirHashtags(await caption(article, marca), marca);
+  if (marca.chamadaCompartilhar) legenda = garantirChamada(legenda, marca.chamadaCompartilhar(article));
+  const postId = await publicar({ marca, video: made.out, legenda, quando });
   await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
-  return postId;
+  return { postId, video: made.out, article };
+}
+
+/** Pedido de compartilhar na legenda, antes da fonte (se a IA já não pediu) */
+export function garantirChamada(legenda, chamada) {
+  if (/compartilh|manda (esse|este|pra|para)|envie para/i.test(legenda)) return legenda;
+  const linhas = legenda.split("\n");
+  const i = linhas.findIndex((l) => /^(fonte|fontes)\b/i.test(l.trim()) || l.trim().startsWith("#"));
+  if (i < 0) return `${legenda.trimEnd()}\n\n${chamada}`;
+  linhas.splice(i, 0, chamada, "");
+  return linhas.join("\n");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

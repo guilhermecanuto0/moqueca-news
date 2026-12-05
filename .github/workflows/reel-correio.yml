@@ -6,6 +6,9 @@ name: Reel do Correio do Itabira
 #   notícias      6h45, 8h, 9h30, 11h, 14h, 16h, 17h30 e 21h, alternando cartão e narrado
 # O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica agendado no WoopSocial.
 # Toda execução também confere as duas curiosidades do dia e agenda a que faltar.
+# Alcance (reels/scripts/viral.mjs): a curiosidade das 12h15 sai como reel de teste (primeiro para quem não segue);
+# as duas curiosidades e até 2 notícias de impacto também vão para o story; notícia de serviço (vagas, cursos,
+# feiras, vacinação) vai só para o story. Fato grave fora da grade: reel-correio-urgente.yml.
 # Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional); publica na hora
 on:
   schedule:

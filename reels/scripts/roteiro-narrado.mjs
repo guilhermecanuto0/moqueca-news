@@ -32,7 +32,7 @@ const SCHEMA = {
         required: ["fala"],
       },
     },
-    pergunta: { type: "string", description: "Pergunta final para o público comentar, até 60 caracteres" },
+    pergunta: { type: "string", description: "Pergunta curta sobre o assunto, até 60 caracteres (vai na tela no fim)" },
   },
   required: ["titulo", "blocos", "pergunta"],
 };
@@ -46,7 +46,7 @@ Regras:
 - Frases faladas, curtas, em português do Brasil, tom de rádio de cidade: direto, sóbrio, próximo.
 - Cite a fonte uma vez ("segundo a Prefeitura", "segundo A Gazeta").
 - Em crimes, preserve a presunção de inocência ("suspeito", "investigado").
-- O último bloco convida a comentar (ex.: "E aí, você já passou por isso? Comenta aqui.").
+- O último bloco pede para mandar o vídeo a quem precisa saber, ligado ao assunto, numa frase curta (ex.: "Manda esse vídeo pra quem passa pela BR-101 todo dia.", "Manda pra quem mora em Alegre."). Pode vir depois de uma pergunta curta.
 - Quadro de dados ("dado"): preencha em 2 ou 3 blocos sempre que o texto tiver números (valores em R$, porcentagens, datas, prazos, quantidades) ou uma lista curta. Copie o número exatamente como está no texto. Nunca invente.`;
 
 const digitos = (s) => (String(s).match(/\d+/g) ?? []).join(" ");
@@ -76,7 +76,7 @@ export function roteiroReserva(a) {
   const pool = [...new Set([...frases(a.subtitle, 170), ...frases(a.body, 170)])].slice(0, 3);
   return {
     titulo: a.title.slice(0, 60),
-    blocos: [{ fala: a.title.replace(/[.!]$/, "") + "." }, ...pool.map((f) => ({ fala: f })), { fala: "O que você acha disso? Comenta aqui." }],
+    blocos: [{ fala: a.title.replace(/[.!]$/, "") + "." }, ...pool.map((f) => ({ fala: f })), { fala: "Manda esse vídeo pra quem precisa saber disso." }],
     pergunta: "O que você acha disso?",
   };
 }

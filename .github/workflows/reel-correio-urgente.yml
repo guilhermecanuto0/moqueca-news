@@ -1,0 +1,65 @@
+name: Urgente do Correio do Itabira
+
+# Fora da grade: de hora em hora (7h às 22h de Brasília) confere se chegou fato grave do Sul do ES
+# (morte, acidente grave, enchente, alerta de temporal, incêndio...). Se chegou, o reel sai na hora,
+# com story logo depois. No máximo 2 por dia; perto de uma vaga da grade, deixa para ela.
+# A primeira checagem é leve (sem instalar nada): quando não há nada, a execução leva segundos.
+on:
+  schedule:
+    - cron: "7 10-23 * * *"
+    - cron: "7 0,1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: reel-correio-urgente
+  cancel-in-progress: false
+
+jobs:
+  urgente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      WOOPSOCIAL_IG_CORREIO: correiodoitabira
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Tem notícia urgente?
+        id: tem
+        working-directory: reels
+        run: node scripts/tem-urgente.mjs
+
+      - name: Dependências
+        if: steps.tem.outputs.tem == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm rebuild sharp
+          npm ci --prefix reels --no-audit --no-fund
+
+      - name: Chrome do HyperFrames
+        if: steps.tem.outputs.tem == '1'
+        working-directory: reels
+        run: npx hyperframes browser ensure
+
+      - name: Postar o urgente
+        if: steps.tem.outputs.tem == '1'
+        working-directory: reels
+        run: node scripts/auto-reel.mjs --marca correio --formato cartao --urgente
+
+      - name: Guardar o vídeo
+        if: always() && steps.tem.outputs.tem == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: urgente-correio-${{ github.run_id }}
+          path: reels/out/correio/*.mp4
