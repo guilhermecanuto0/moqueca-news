@@ -57,7 +57,7 @@ export function manchete(t, max = 60) {
   const s = String(t).replace(/\s+/g, " ").trim().replace(/[.]$/, "");
   if (s.length <= max) return s;
   const corte = s.slice(0, max + 1).replace(/\s+\S*$/, "");
-  return corte.replace(/[\s,;:–-]+(de|da|do|das|dos|em|no|na|e|a|o|com|para|por|após)$/i, "").trim();
+  return corte.replace(/[\s,;:–-]+(de|da|do|das|dos|em|no|na|nos|nas|num|numa|e|a|o|ao|aos|à|às|com|para|pra|por|pelo|pela|após|sobre|entre|até|sem|que)$/i, "").trim();
 }
 
 const digitos = (s) => (String(s).match(/\d+/g) ?? []).join(" ");

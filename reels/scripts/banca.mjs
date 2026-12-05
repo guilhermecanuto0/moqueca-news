@@ -92,22 +92,31 @@ function ia() {
   return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
 }
 
+// modelos que já gastaram a cota do dia nesta execução: nem tenta de novo
+const esgotados = new Set();
+const porDia = (e) => /PerDay|per day|daily/i.test(String(e?.message ?? e));
+const limite = (e) => /429|RESOURCE_EXHAUSTED/.test(String(e?.message ?? e));
+
 async function perguntar(system, contents, schema) {
   const cliente = ia();
   let ultimo;
-  // limite por minuto da cota grátis (429): espera e tenta de novo antes de desistir
-  for (const [model, espera] of MODELOS_BANCA.flatMap((m) => [[m, 0], [m, 20e3], [m, 45e3]])) {
-    if (espera && !/429|RESOURCE_EXHAUSTED/.test(String(ultimo?.message ?? ""))) continue;
-    if (espera) await new Promise((ok) => setTimeout(ok, espera));
-    try {
-      const r = await cliente.models.generateContent({
-        model,
-        contents,
-        config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0 },
-      });
-      return JSON.parse(r.text);
-    } catch (e) {
-      ultimo = e;
+  for (const model of MODELOS_BANCA) {
+    // limite por minuto (429 sem ser o do dia): espera e tenta de novo o mesmo modelo
+    for (const espera of [0, 20e3, 45e3]) {
+      if (esgotados.has(model)) break;
+      if (espera) await new Promise((ok) => setTimeout(ok, espera));
+      try {
+        const r = await cliente.models.generateContent({
+          model,
+          contents,
+          config: { systemInstruction: system, responseMimeType: "application/json", responseSchema: schema, temperature: 0, httpOptions: { timeout: 90e3 } },
+        });
+        return JSON.parse(r.text);
+      } catch (e) {
+        ultimo = e;
+        if (porDia(e)) esgotados.add(model);
+        if (!limite(e)) break;
+      }
     }
   }
   throw new Error(`Banca sem IA disponível (${String(ultimo?.message ?? ultimo).slice(0, 80)}): o reel não sai sem revisão`);
@@ -123,7 +132,7 @@ export function checagensFixas(tipo, peca) {
   if (/https?:\/\/|www\.|\.com\.br/i.test(textos)) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: "link", motivo: "link no reel ou na legenda", correcao: "tirar o link" });
   if (/leia (a )?mat[ée]ria|acesse o site|no site d[oa]/i.test(textos)) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: "leia/site", motivo: "manda o público a outro site", correcao: "tirar" });
   const titulo = peca.titulo ?? peca.hook;
-  if (titulo && /\s(de|da|do|das|dos|em|no|na|e|a|o|com|para|por|após)$/i.test(titulo.trim()))
+  if (titulo && /\s(de|da|do|das|dos|em|no|na|nos|nas|num|numa|e|a|o|ao|aos|à|às|com|para|pra|por|pelo|pela|após|sobre|entre|até|sem|que)$/i.test(titulo.trim()))
     p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: titulo, motivo: "manchete termina em preposição/artigo (cortada)", correcao: "manchete completa" });
   if (tipo === "narrado") {
     const primeira = String(peca.blocos?.[0]?.fala ?? "").split(/(?<=[.!?])\s/)[0];
