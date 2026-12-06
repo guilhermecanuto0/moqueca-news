@@ -172,11 +172,36 @@ export async function gerarEPostar(idOrSlug, { video, status, marca = MARCAS.moq
   }
   let legenda = garantirHashtags(await caption(article, marca), marca);
   if (marca.chamadaCompartilhar) legenda = garantirChamada(legenda, marca.chamadaCompartilhar(article));
-  // Correio: a legenda também passa pela banca
-  if (marca.id === "correio") legenda = garantirHashtags((await revisar("legenda", { texto: legenda }, article)).texto, marca);
+  if (marca.siga) legenda = garantirSiga(legenda, marca.siga);
+  // Correio: a legenda também passa pela banca. Se a da IA for reprovada, tenta a legenda simples (título, linha fina,
+  // fonte) antes de desistir: o vídeo já foi aprovado e o horário não fica vazio por causa da legenda.
+  if (marca.id === "correio") {
+    const revisada = async (t) => garantirSiga(garantirHashtags((await revisar("legenda", { texto: t }, article)).texto, marca), marca.siga);
+    try {
+      legenda = await revisada(legenda);
+    } catch (e) {
+      if (/sem IA|incompleta/.test(e.message)) throw e;
+      console.warn(`  (legenda da IA reprovada; tentando a legenda simples: ${e.message.slice(0, 120)})`);
+      legenda = await revisada(garantirHashtags(marca.legendaReserva(article), marca));
+    }
+  }
   const postId = await publicar({ marca, video: made.out, legenda, quando });
   await setReelStatus(article.id, "postado", { [marca.colunas.post]: postId }, marca);
   return { postId, video: made.out, article };
+}
+
+/** Pedido para seguir, logo depois do pedido de compartilhar (ou antes da fonte), se a legenda ainda não tem */
+export function garantirSiga(legenda, siga) {
+  if (!siga || /siga @/i.test(legenda)) return legenda;
+  const linhas = legenda.split("\n");
+  let i = linhas.findIndex((l) => /manda (esse|este|pra|para)|compartilh/i.test(l));
+  if (i >= 0) linhas.splice(i + 1, 0, siga);
+  else {
+    i = linhas.findIndex((l) => /^(fonte|fontes)\b/i.test(l.trim()) || l.trim().startsWith("#"));
+    if (i < 0) return `${legenda.trimEnd()}\n\n${siga}`;
+    linhas.splice(i, 0, siga, "");
+  }
+  return linhas.join("\n");
 }
 
 /** Pedido de compartilhar na legenda, antes da fonte (se a IA já não pediu) */

@@ -5,15 +5,15 @@
 /** Melhores horários do dia (almoço e começo da noite): sempre das curiosidades */
 export const VAGAS_CURIOSIDADE = ["12:15", "19:00"];
 
-/** Notícias: hora em que vão ao ar → formato (cartão e narrado se alternam) */
+/** Notícias: hora em que vão ao ar → formato. Todas narradas: o narrado rende ~4x o cartão sem voz (dez/2026) */
 export const VAGAS_NOTICIA = {
-  "06:45": "cartao",
+  "06:45": "narrado",
   "08:00": "narrado",
-  "09:30": "cartao",
+  "09:30": "narrado",
   "11:00": "narrado",
-  "14:00": "cartao",
+  "14:00": "narrado",
   "16:00": "narrado",
-  "17:30": "cartao",
+  "17:30": "narrado",
   "21:00": "narrado",
 };
 

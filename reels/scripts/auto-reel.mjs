@@ -8,6 +8,7 @@ import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
 import { GRADES, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
+import { ehPolemica } from "./regras.mjs";
 import { ehServico, ehUrgente, cabe, contar, testeLigado, desligarTeste, anotarTeste, testesRecentes } from "./viral.mjs";
 
 const simulate = process.argv.includes("--simular");
@@ -133,7 +134,9 @@ async function curiosidadesDoDia() {
   // reel de teste recusado depois de agendado: desliga o teste (a pauta volta à fila logo abaixo)
   for (const t of await testesRecentes()) if ((await situacaoPost(t.post)) === "FAILED" && !simulate) await desligarTeste(`post ${t.post} falhou`);
   const { vagasFeitas } = await conferirPautas(situacaoPost, { gravar: !simulate });
-  let teste = await testeLigado();
+  // Correio: reel de teste suspenso até uns 300 seguidores (o teste não aparece no perfil, e quase todo o alcance
+  // de um perfil novo já vem de quem não segue). Para religar, tire a condição do Correio.
+  let teste = marca.id === "correio" ? false : await testeLigado();
   const usadas = [];
   for (const vaga of VAGAS_CURIOSIDADE) {
     if (vagasFeitas.includes(vaga)) {
@@ -199,9 +202,9 @@ async function urgente({ ordem, urgentes }) {
   for (const a of recentes.slice(0, 2)) {
     try {
       console.log(`\n▶ Urgente: ${a.title}`);
-      // cartão: sai mais rápido que o narrado
+      // Correio: narrado (rende ~4x o cartão; se a voz falhar, gerarEPostar cai no cartão)
       const quando = quandoNoticia(null);
-      const r = await gerarEPostar(a.id, { status: true, marca, formato: "cartao", quando });
+      const r = await gerarEPostar(a.id, { status: true, marca, formato: marca.id === "correio" ? "narrado" : "cartao", quando });
       await contar("urgente");
       if (await cabe("destaque")) if (await publicarStory({ marca, video: r.video, quando, atraso: 10 })) await contar("destaque");
       return;
@@ -290,6 +293,8 @@ async function main() {
     return;
   }
   const r = await rank(list, posted);
+  // Correio: polêmica local (dinheiro público, Câmara x prefeito) nunca vai só para o story
+  if (correio) for (const a of list) if (ehPolemica(a)) r.servico.delete(a.id);
   if (URGENTE) return urgente(r);
   // no Correio, notícia de serviço não vira reel: vai para o story
   const fortes = correio ? r.ordem.filter((a) => !r.servico.has(a.id)) : r.ordem;

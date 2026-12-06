@@ -3,6 +3,7 @@
 // Escolha pela linha de comando: --marca correio (padrão: moqueca)
 import { buildComposition as moquecaComposition } from "./composicao.mjs";
 import { buildComposition as correioComposition } from "./composicao-correio.mjs";
+import { ehPolemica, ehCrime, ehServico, ehAcidenteSemMorte, ehForaDaRegiao } from "./regras.mjs";
 
 const norm = (s) =>
   String(s ?? "")
@@ -25,7 +26,13 @@ export const isSul = (city) => isCachoeiro(city) || SUL_SET.has(norm(city));
 /** Texto que cita Cachoeiro, uma cidade do Sul do ES ou a região */
 const SEM_ACENTO = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const TERMOS_SUL = [...SUL_CIDADES.map(SEM_ACENTO), "cachoeiro", "sul do es", "sul do estado", "sul capixaba", "caparao", "br-482"];
-export const citaSul = (texto) => TERMOS_SUL.some((t) => SEM_ACENTO(texto).includes(t));
+// palavra inteira: "alegre" não casa com "Porto Alegre", nem "castelo" com "Castelo Branco"
+const FALSOS_SUL = /porto alegre|castelo branco|castelo de (areia|cartas)/g;
+const SUL_RE = new RegExp(`(^|[^a-z0-9])(${TERMOS_SUL.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?=$|[^a-z0-9])`);
+export const citaSul = (texto) => SUL_RE.test(SEM_ACENTO(texto).replace(FALSOS_SUL, " "));
+
+/** Pedido para seguir: nenhuma legenda do Correio pedia (dez/2026) */
+export const SIGA_CORREIO = "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES.";
 
 const slugTag = (s) => norm(s).replace(/[^a-z0-9]/g, "");
 
@@ -120,19 +127,24 @@ Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande cli
       return { name: porCategoria[a.category] ?? "Cidade", color: "#9E2A1F" };
     },
     rankSystem: `Você é o editor do Correio do Itabira, perfil de notícias no Instagram de Cachoeiro de Itapemirim e do Sul do Espírito Santo.
-Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo cachoeirense segue:
-- Prioridade máxima: Cachoeiro de Itapemirim. Segurança e polícia de repercussão, trânsito, BR-101 e BR-482, chuva e enchentes do Rio Itapemirim,
-  obras, saúde, preços, empregos e concursos, prefeitura e Câmara, Estrela do Norte e esportes locais, eventos e orgulho cachoeirense.
-- Em seguida, as cidades vizinhas, com Marataízes, Itapemirim, Alegre e Castelo na frente: o que mexe com a vida do morador ou dá o que falar.
-- O que mais rende no perfil: polícia, acidentes, resgates, chuva e casos curiosos de gente da região. O que menos rende: feira de negócios,
-  curso, formatura, seminário, conferência e anúncio de prefeitura. Esses só entram se não houver nada melhor.
+Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo cachoeirense segue e comenta.
+Ordem de prioridade (medida nos números do perfil):
+1. Dinheiro público e conflito no município: Câmara contra prefeito, contas rejeitadas, CPI, cassação, obra parada ou atrasada,
+   contrato, licitação suspeita, reajuste de IPTU ou tarifa, uso de verba da enchente, investigação do MP ou do TCE sobre a cidade.
+2. Crime e polícia na região: operação, apreensão, prisão, caso que o bairro comenta.
+3. Tempo extremo: alerta de temporal, enchente do Rio Itapemirim, deslizamento.
+4. Caso curioso de gente da região, orgulho cachoeirense, Estrela do Norte.
+- Cachoeiro vem na frente; depois Marataízes, Itapemirim, Alegre, Castelo e as vizinhas.
+- Só entram se não houver nada melhor: acidente sem morte, evento, show, festa, feira, curso, vaga, homenagem, anúncio de prefeitura.
+- NUNCA: política estadual ou nacional (governador, deputados, Assembleia, Brasília), mesmo que cite Cachoeiro. O perfil é só do Sul do ES.
 - A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado (evento de ontem, vaga "desta quinta" na sexta, previsão vencida).
-- Evite: licitações, editais, agenda institucional e o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
+- Evite: agenda institucional e o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
 Responda em JSON:
 - ids: os IDs, do melhor para o pior.
-- servico: os IDs de serviço e agenda (vagas de emprego, cursos, feiras, vacinação, eventos, inscrições, homenagens). Esses vão só para o story.
-- urgentes: só fatos graves que acabaram de acontecer e mexem com a cidade agora (morte, acidente grave em rodovia, enchente,
-  alerta de temporal, incêndio, interdição). Saem na hora, fora da grade. Na maioria das vezes a lista fica vazia.`,
+- servico: os IDs de serviço e agenda (vagas de emprego, cursos, feiras, vacinação, eventos, shows, Carnaval, inscrições, homenagens). Esses vão só para o story.
+  Polêmica com dinheiro público ou conflito na Câmara/prefeitura NUNCA é serviço.
+- urgentes: só fatos graves que acabaram de acontecer e mexem com a cidade agora (morte, enchente,
+  alerta de temporal, incêndio, interdição, prisão de autoridade). Saem na hora, fora da grade. Na maioria das vezes a lista fica vazia.`,
     async candidatos(sb, desde) {
       const { data, error } = await sb
         .from("articles")
@@ -145,10 +157,19 @@ Responda em JSON:
         .limit(120);
       if (error) throw error;
       // fontes locais (status "correio"): vale cidade do Sul ou sem cidade; do Moqueca: só cidade do Sul
-      const peso = (a) => (a.relevance ?? 0) + (isCachoeiro(a.city) || (a.status === "correio" && !a.city) ? 3 : 0);
+      // peso pelo que o perfil mostrou que rende: polêmica local e crime sobem; serviço e acidente sem morte descem
+      const peso = (a) =>
+        (a.relevance ?? 0) +
+        (isCachoeiro(a.city) || (a.status === "correio" && !a.city) ? 3 : 0) +
+        (ehPolemica(a) ? 4 : 0) +
+        (ehCrime(a) ? 3 : 0) -
+        (ehServico(a) ? 5 : 0) -
+        (ehAcidenteSemMorte(a) ? 2 : 0);
       return data
         .filter((a) => !a.correio_reel_status)
         .filter((a) => isSul(a.city) || (a.status === "correio" && !a.city && citaSul(`${a.title} ${a.subtitle}`)))
+        // política estadual/nacional nunca, mesmo com cidade do Sul (ex.: governador homenageado em Cachoeiro)
+        .filter((a) => !ehForaDaRegiao(a))
         .sort((a, b) => peso(b) - peso(a) || b.created_at.localeCompare(a.created_at));
     },
     legendaSystem: `Você escreve legendas de Reels do Instagram para o Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do ES.
@@ -158,15 +179,17 @@ Formato obrigatório:
 - Linha em branco, depois 1 a 2 frases com o essencial (o que, onde, quando), só com fatos do texto.
 - Linha em branco, depois uma frase curta pedindo para mandar o vídeo a quem precisa saber, ligada ao assunto
   (ex.: "📲 Manda pra quem passa pela BR-101 todo dia.", "📲 Manda pra quem mora em Marataízes.").
+- Na linha seguinte, exatamente: "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES."
 - Linha em branco, depois só: "Fonte: <nome do veículo>." Nunca mande ler a matéria em outro site nem cite link.
 - Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #cachoeirodeitapemirim #cachoeiro #sulcapixaba e a cidade da notícia.
-Além do 📲 do pedido de compartilhar, no máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+Além do 📲 e do 👉, no máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
     // compartilhar é o que mais faz um perfil pequeno crescer: toda legenda pede
     chamadaCompartilhar: (a) =>
-      `📲 Manda pra quem ${a.city && !isCachoeiro(a.city) ? `mora em ${a.city}` : "é de Cachoeiro"} e precisa saber disso.`,
+      `📲 Manda pra quem ${a.city && !isCachoeiro(a.city) ? `mora em ${a.city}` : "é de Cachoeiro"} e precisa saber disso.\n${SIGA_CORREIO}`,
+    siga: SIGA_CORREIO,
     legendaReserva: (a) => {
       const tags = ["cachoeirodeitapemirim", "cachoeiro", "sulcapixaba", "espiritosanto", a.city ? slugTag(a.city) : ""];
-      return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
+      return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\n📲 Manda pra quem precisa saber disso.\n${SIGA_CORREIO}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
     },
   },
 };

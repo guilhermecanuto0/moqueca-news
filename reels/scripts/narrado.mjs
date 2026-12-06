@@ -280,6 +280,7 @@ export function legendaPauta(pauta) {
     "",
     `${pauta.pergunta} Comenta aqui.`,
     "📲 Manda pra alguém de Cachoeiro que não sabia disso.",
+    "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES.",
     "",
     "Fontes e imagens creditadas no vídeo.",
     "",

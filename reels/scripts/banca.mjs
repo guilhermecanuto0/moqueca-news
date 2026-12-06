@@ -61,15 +61,25 @@ Manchete cortada no meio, palavra truncada ou frase sem fim é grave.`,
     papel: `Você é o checador de fatos. Compare CADA afirmação do reel com o texto de origem.
 Grave: qualquer nome, cargo, órgão (ex.: trocar Guarda Civil por Polícia Rodoviária Federal), número, data, lugar ou
 relação de causa que não esteja no texto ou que esteja diferente; exagero que o texto não sustenta; dado na tela que
-não bate com a fala. "Ontem", "hoje" e dias da semana só se o texto disser. Leve: imprecisão pequena que não muda o sentido.`,
+não bate com a fala. Cargo e fase do caso (investigação, inquérito, denúncia, réu, condenação) têm que bater com o
+texto: "investigado" não vira "acusado" nem "condenado". "Ontem", "hoje" e dias da semana só se o texto disser. Leve: imprecisão pequena que não muda o sentido.`,
   },
   etica: {
     nome: "Ética e jurídico",
     papel: `Você é o editor de ética e o advogado do jornal.
-Grave: tratar suspeito como culpado (o certo é "suspeito", "investigado", "preso suspeito de"); identificar criança ou
-adolescente envolvido em ato infracional ou vítima (nome, apelido, escola, rua, parente que permita identificar: ECA);
-expor vítima de violência sexual; detalhar método de suicídio; sensacionalismo com morte ou tragédia; afirmação que pode
-ser difamação; mandar ler em outro site ou citar link de concorrente. A fonte precisa ser citada ao menos uma vez.`,
+Grave:
+- tratar suspeito como culpado (o certo é "suspeito", "investigado", "preso suspeito de", "segundo a polícia");
+- ADOLESCENTE: nunca "preso", "suspeito", "traficante" nem "bandido"; o certo é "apreendido" por "ato infracional".
+  Nada que permita identificar criança ou adolescente envolvido ou vítima (nome, apelido, escola, rua, bairro, parente: ECA);
+- expor vítima de violência sexual; detalhar método de suicídio; sensacionalismo com morte ou tragédia;
+- acusação SEM ATRIBUIÇÃO: toda acusação diz quem afirma ("segundo o MP", "de acordo com a PM", "a Câmara aprovou parecer");
+- se o texto de origem traz a versão do acusado (defesa, prefeitura, ex-prefeito), ela PRECISA aparecer; nunca diga
+  "não respondeu" se o texto não disser isso;
+- título ou 1ª frase que condena: o fato institucional vem no lugar da conduta ("Câmara rejeita contas do ex-prefeito",
+  nunca "ex-prefeito gastou mal"); a frase de efeito com acusação já vem atribuída;
+- opinião do jornal: adjetivos de juízo ("escândalo", "vergonha", "farra", "absurdo", "bandido"), pergunta que insinua culpa,
+  verbo que editorializa ("confessou", "admitiu") quando o texto não diz isso;
+- afirmação que pode ser difamação; mandar ler em outro site ou citar link de concorrente. A fonte precisa ser citada ao menos uma vez.`,
   },
   redes: {
     nome: "Editor de redes",
@@ -81,7 +91,8 @@ de forma natural. Gancho fraco, genérico ou sem urgência é SEMPRE leve; só �
   legenda: {
     nome: "Editor de legenda",
     papel: `Você é o editor da legenda do post. Confira: manchete em caixa-alta na 1ª linha; 1 ou 2 frases só com fatos do
-texto de origem; linha pedindo para mandar o vídeo a quem precisa saber; "Fonte: <veículo>."; hashtags com
+texto de origem; linha pedindo para mandar o vídeo a quem precisa saber; linha "👉 Siga @correiodoitabira…" (é a
+chamada fixa do perfil, nunca é problema); "Fonte: <veículo>."; hashtags com
 #cachoeirodeitapemirim #cachoeiro #sulcapixaba; nenhum link nem pedido para ler em outro site. Erro de fato ou de
 português é grave.`,
   },
@@ -138,6 +149,11 @@ export function checagensFixas(tipo, peca) {
   const titulo = peca.titulo ?? peca.hook;
   if (titulo && /\s(de|da|do|das|dos|em|no|na|nos|nas|num|numa|e|a|o|ao|aos|à|às|com|para|pra|por|pelo|pela|após|sobre|entre|até|sem|que)$/i.test(titulo.trim()))
     p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: titulo, motivo: "manchete termina em preposição/artigo (cortada)", correcao: "manchete completa" });
+  // ECA: adolescente nunca é "preso", "suspeito" nem "traficante"
+  if (/\b(adolescente|menor de idade|menor|garoto|garota|jovem de 1[2-7] anos)\b[^.]{0,80}\b(pres[oa]|suspeit[oa]|traficante|bandido|criminoso)\b|\b(pres[oa]|suspeit[oa]|traficante)\b[^.]{0,40}\badolescente\b/i.test(textos))
+    p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: "adolescente", motivo: "adolescente tratado como preso/suspeito (ECA): o certo é 'apreendido' por 'ato infracional'", correcao: "adolescente apreendido por ato infracional" });
+  const juizo = textos.match(/\b(esc[âa]ndalo|vergonha|farra|absurdo|bandid[oa]s?|marginal|meliante|vagabund[oa])\b/i);
+  if (juizo) p.push({ juiz: "Regras fixas", gravidade: "grave", trecho: juizo[0], motivo: "palavra de juízo: o jornal não opina", correcao: "descrever o fato, com atribuição" });
   if (tipo === "narrado") {
     const primeira = String(peca.blocos?.[0]?.fala ?? "").split(/(?<=[.!?])\s/)[0];
     const n = primeira.split(/\s+/).filter(Boolean).length;

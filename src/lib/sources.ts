@@ -36,6 +36,11 @@ export const CORREIO_SOURCES: Source[] = [
   { name: "Maratimba", url: "https://www.maratimba.com/feed/", region: "es", only: "correio" },
   { name: "Prefeitura de Cachoeiro", url: "https://www.cachoeiro.es.gov.br/feed/", region: "es", only: "correio" },
   { name: "Prefeitura de Castelo", url: "https://www.castelo.es.gov.br/feed/", region: "es", only: "correio" },
+  { name: "Prefeitura de Alegre", url: "https://www.alegre.es.gov.br/feed/", region: "es", only: "correio" },
+  { name: "Folha Capixaba", url: "https://www.folhacapixaba.com.br/feed/", region: "es", only: "correio" },
+  // dinheiro público e conflito nos municípios: o filtro abaixo só deixa passar o que cita o Sul do ES
+  { name: "TCE-ES", url: "https://www.tcees.tc.br/feed/", region: "es", only: "correio" },
+  { name: "MP-ES", url: "https://www.mpes.mp.br/feed/", region: "es", only: "correio" },
 ];
 
 /**
@@ -48,9 +53,12 @@ const CORREIO_TERMOS = [
   "itapemirim", "jerônimo monteiro", "marataízes", "mimoso do sul", "muniz freire", "muqui", "piúma", "presidente kennedy",
   "rio novo do sul", "são josé do calçado", "vargem alta", "br-482", "br 482", "br-101 sul",
 ];
+// palavra inteira: "alegre" não pode casar com "Porto Alegre" nem "castelo" com "Castelo Branco"
+const FALSOS_SUL = /porto alegre|castelo branco|castelo de (areia|cartas)/g;
+const escapar = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CORREIO_RE = new RegExp(`(^|[^\\p{L}])(${CORREIO_TERMOS.map(escapar).join("|")})(?=$|[^\\p{L}])`, "u");
 export function interessaAoCorreio(texto: string) {
-  const t = texto.toLowerCase();
-  return CORREIO_TERMOS.some((x) => t.includes(x));
+  return CORREIO_RE.test(texto.toLowerCase().replace(FALSOS_SUL, " "));
 }
 
 /** Só considera notícias publicadas nas últimas X horas */

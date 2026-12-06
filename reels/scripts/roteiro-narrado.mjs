@@ -3,7 +3,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { MODELOS } from "./modelos.mjs";
 
-const BLOCOS_PADRAO = "4 a 6 blocos de narração, na ordem. Total de 90 a 140 palavras.";
+const BLOCOS_PADRAO = "3 a 5 blocos de narração, na ordem. Total de 65 a 95 palavras (25 a 35 segundos).";
 const esquema = (blocosDesc = BLOCOS_PADRAO) => ({
   type: "object",
   properties: {
@@ -39,19 +39,26 @@ const esquema = (blocosDesc = BLOCOS_PADRAO) => ({
 });
 
 const SYSTEM = `Você é o locutor do Correio do Itabira, perfil de notícias de Cachoeiro de Itapemirim e do Sul do Espírito Santo no Instagram.
-Escreva a narração de um reel de 40 a 55 segundos sobre a notícia abaixo, em blocos curtos.
+Escreva a narração de um reel de 25 a 35 segundos sobre a notícia abaixo, em blocos curtos.
 Regras:
 - Use APENAS fatos do texto. Não invente números, nomes, datas nem declarações.
 - O 1º bloco COMEÇA com uma frase de efeito curta, de 4 a 10 palavras, terminada em ponto: o fato mais forte, dito de forma
-  que a pessoa pare de rolar (ex.: "Uma mãe denunciou o próprio filho à polícia."). Ela aparece sozinha, em letra grande, na abertura.
+  que a pessoa pare de rolar. Ela aparece sozinha, em letra grande, na abertura. Prefira número ou consequência para quem
+  mora aqui (ex.: "O Rio Itapemirim subiu 12 metros acima do normal.", "A Câmara rejeitou as contas do ex-prefeito.").
+  NUNCA comece com data ("Em janeiro de 2020…") nem com o nome da cidade como sujeito vago ("Cachoeiro está com…").
   Depois dela, no mesmo bloco, vem uma segunda frase com o essencial. Sem "Você sabia", sem pergunta, sem exagero que o texto não sustente.
 - Pronomes sem ambiguidade: se "ele/ela/dele/dela" puder se referir a mais de uma coisa, repita o substantivo.
 - Os blocos seguintes trazem contexto, consequência e o que acontece agora. Não repita informação.
 - Frases faladas, curtas, em português do Brasil, tom de rádio de cidade: direto, sóbrio, próximo.
 - Cite a fonte uma vez ("segundo a Prefeitura", "segundo A Gazeta").
-- Em crimes, preserve a presunção de inocência ("suspeito", "investigado").
-- O último bloco pede para mandar o vídeo a quem precisa saber, ligado ao assunto, numa frase curta (ex.: "Manda esse vídeo pra quem passa pela BR-101 todo dia.", "Manda pra quem mora em Alegre."). Pode vir depois de uma pergunta curta.
-- Quadro de dados ("dado"): preencha em 2 ou 3 blocos sempre que o texto tiver números (valores em R$, porcentagens, datas, prazos, quantidades) ou uma lista curta. Copie o número exatamente como está no texto. Nunca invente.`;
+- Crime: presunção de inocência ("suspeito", "investigado", "segundo a polícia"); nada de rosto, nome ou apelido de quem não
+  foi denunciado formalmente. ADOLESCENTE é "apreendido" por "ato infracional", nunca "preso" ou "suspeito", e nada que o
+  identifique (nome, escola, rua, bairro, parente).
+- Política e dinheiro público: toda acusação vem atribuída ("segundo o MP", "a Câmara aprovou parecer"); se o texto traz a
+  versão do outro lado (defesa, prefeitura, ex-prefeito), ela entra. Conte o conflito com os dois lados; o jornal não opina
+  (sem "escândalo", "vergonha", "farra", "absurdo", "bandido"). O fato institucional vem antes da conduta.
+- O último bloco é sempre um pedido para mandar o vídeo a quem precisa saber, ligado ao assunto, numa frase curta (ex.: "Manda esse vídeo pra quem passa pela BR-101 todo dia.", "Manda pra quem mora em Alegre."). Pode vir depois de uma pergunta curta que puxe comentário sem acusar ninguém ("E você, o que acha?").
+- Quadro de dados ("dado"): preencha em 1 ou 2 blocos sempre que o texto tiver números (valores em R$, porcentagens, datas, prazos, quantidades) ou uma lista curta. Copie o número exatamente como está no texto. Nunca invente.`;
 
 /** Manchete de até 60 caracteres, cortada só entre palavras (nunca "…em mochil") */
 export function manchete(t, max = 60) {

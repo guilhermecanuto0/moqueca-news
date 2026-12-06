@@ -21,6 +21,11 @@ function trechos(palavras) {
     len += l;
   }
   if (cur.length) out.push(cur);
+  // palavra sozinha na linha ("Prefeitura."): puxa uma palavra da linha de cima para fazer companhia
+  for (let i = 1; i < out.length; i++) {
+    const ant = out[i - 1];
+    if (out[i].length === 1 && ant.length >= 3 && !/[.,;:?!]$/.test(ant[ant.length - 1].w)) out[i].unshift(ant.pop());
+  }
   // junta de dois em dois: cada tela mostra até 2 linhas
   const telas = [];
   for (let i = 0; i < out.length; i += 2) telas.push(out.slice(i, i + 2));
@@ -97,7 +102,7 @@ function aberturaTweens(ab, T) {
  */
 export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false, data = new Date(), abertura = null }) {
   const FIM_VOZ = r2(duracaoVoz + 0.35);
-  const CTA_DUR = 3.6;
+  const CTA_DUR = 2.4;
   const TOTAL = r2(FIM_VOZ + CTA_DUR);
   const tituloSize = titulo.length <= 34 ? 64 : titulo.length <= 52 ? 54 : 46;
 
@@ -237,13 +242,13 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
   .d-x { font-family: "CManchete"; font-size: 64px; color: ${TINTA2}; }
   .d-de { font-family: "CTexto"; font-size: 40px; text-decoration: line-through; text-decoration-color: ${CARIMBO}; text-decoration-thickness: 4px; }
   .d-para { font-family: "CManchete"; font-weight: 900; font-size: 84px; line-height: 1; margin-top: 8px; }
-  .legenda { position: absolute; left: 80px; right: 150px; top: 1310px; height: 330px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; }
+  .legenda { position: absolute; left: 80px; right: 150px; top: 1270px; height: 260px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px; }
   .leg-linha { font-family: "CManchete"; font-weight: 800; font-size: 70px; line-height: 1.12; white-space: nowrap; }
-  .w { opacity: .3; }
+  .w { opacity: .55; }
   #cta-in { position: absolute; left: 80px; right: 80px; top: 340px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
   #cta-mast { font-family: "CGotica"; font-size: 150px; line-height: .98; }
   #cta-q { font: italic 700 52px/1.18 "CTexto"; max-width: 860px; }
-  #cta-follow { font: 700 28px "CRotulo"; letter-spacing: .16em; text-transform: uppercase; color: ${CARIMBO}; }
+  #cta-follow { font: 700 42px "CRotulo"; letter-spacing: .1em; text-transform: uppercase; color: ${CARIMBO}; }
   .w100 { align-self: stretch; }
   .ab-midia { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
   #ab-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
@@ -313,12 +318,12 @@ export function buildNarrada({ titulo, editoria, lugar, blocos, pergunta, fontes
   // encerramento
   tl.to("#head", { opacity: 0, duration: 0.35 }, ${r2(FIM_VOZ - 0.1)});
   tl.to("#frame", { opacity: 0, duration: 0.35 }, ${r2(FIM_VOZ - 0.1)});
-  tl.fromTo("#cta-d1", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, ${r2(FIM_VOZ + 0.1)});
-  tl.fromTo("#cta-gravura", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, ${r2(FIM_VOZ + 0.2)});
-  tl.fromTo("#cta-mast", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.5 }, ${r2(FIM_VOZ + 0.4)});
-  tl.fromTo("#cta-d2", { scaleX: 0 }, { scaleX: 1, duration: 0.45 }, ${r2(FIM_VOZ + 0.6)});
-  tl.fromTo("#cta-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, ${r2(FIM_VOZ + 0.8)});
-  tl.fromTo("#cta-follow", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ${r2(FIM_VOZ + 1.1)});
+  tl.fromTo("#cta-d1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, ${r2(FIM_VOZ + 0.05)});
+  tl.fromTo("#cta-gravura", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, ${r2(FIM_VOZ + 0.1)});
+  tl.fromTo("#cta-mast", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.35 }, ${r2(FIM_VOZ + 0.2)});
+  tl.fromTo("#cta-d2", { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, ${r2(FIM_VOZ + 0.3)});
+  tl.fromTo("#cta-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, ${r2(FIM_VOZ + 0.4)});
+  tl.fromTo("#cta-follow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${r2(FIM_VOZ + 0.55)});
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
 </script>
