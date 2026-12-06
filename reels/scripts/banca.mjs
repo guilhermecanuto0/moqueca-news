@@ -86,7 +86,8 @@ Grave:
     papel: `Você é o editor de redes sociais. O reel abre com a 1ª frase em letra grande, sozinha na tela.
 Confira: a 1ª frase é de efeito, curta (até ~12 palavras), termina em ponto e é VERDADEIRA (nada de caça-clique que o
 texto não sustente); a manchete está inteira e faz sentido sozinha; o fim pede para mandar o vídeo a quem precisa saber,
-de forma natural. Gancho fraco, genérico ou sem urgência é SEMPRE leve; só é grave gancho mentiroso, manchete truncada ou 1ª frase com mais de 16 palavras.`,
+de forma natural. Gancho fraco, genérico ou sem urgência é SEMPRE leve; só é grave gancho mentiroso ou manchete truncada.
+O tamanho da 1ª frase é conferido pelas regras fixas: nunca aponte tamanho de frase.`,
   },
   legenda: {
     nome: "Editor de legenda",
@@ -133,12 +134,16 @@ async function perguntar(system, contents, schema) {
   throw new Error(`Banca sem IA disponível (${String(ultimo?.message ?? ultimo).slice(0, 80)}): o reel não sai sem revisão`);
 }
 
+const ontem = () => new Date(Date.now() - 864e5).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long" });
 const quando = (d) => new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
 // "hoje", "amanhã", "nesta sexta": a banca precisa saber quando o reel vai ao ar e quando a notícia saiu
 const fonteDe = (a) =>
   `O REEL VAI AO AR: ${quando(Date.now())}.${a.published_at ? ` A notícia de origem foi publicada em ${quando(a.published_at)}.` : ""}
-Palavras de tempo ("hoje", "amanhã", "nesta sexta", "neste sábado") precisam estar certas na data em que o reel vai ao ar;
-se não estiverem, é grave: troque pela data ("na sexta, dia 4") ou pelo tempo certo.\n\nTEXTO DE ORIGEM (${a.source_name ?? "veículo"}${a.city ? `, ${a.city}` : ""}):\n${a.title}\n${a.subtitle ?? ""}\n\n${String(a.body ?? "").slice(0, 6000)}`;
+Palavras de tempo: "hoje", "amanhã", "ontem", "nesta sexta", "neste sábado" precisam estar certas na data em que o reel vai
+ao ar; se não estiverem, é grave: troque pela data ("na sexta, dia 4") ou pelo tempo certo.
+Dia da semana COM a data do mês ("na sexta-feira, dia 4", "no sábado (5)", "na última sexta-feira, dia 4") que bate com o
+calendário é SEMPRE correto e NUNCA é problema, mesmo que o fato tenha sido dias antes. "Ontem" só é certo se for o dia anterior
+à data em que o reel vai ao ar (${ontem()}).\n\nTEXTO DE ORIGEM (${a.source_name ?? "veículo"}${a.city ? `, ${a.city}` : ""}):\n${a.title}\n${a.subtitle ?? ""}\n\n${String(a.body ?? "").slice(0, 6000)}`;
 
 /** Checagens que não precisam de IA (valem antes de qualquer juiz) */
 export function checagensFixas(tipo, peca) {
@@ -157,7 +162,7 @@ export function checagensFixas(tipo, peca) {
   if (tipo === "narrado") {
     const primeira = String(peca.blocos?.[0]?.fala ?? "").split(/(?<=[.!?])\s/)[0];
     const n = primeira.split(/\s+/).filter(Boolean).length;
-    if (n < 3 || n > 16) p.push({ juiz: "Regras fixas", gravidade: "leve", trecho: primeira, motivo: `1ª frase com ${n} palavras (o ideal são 4 a 12)`, correcao: "frase de efeito curta" });
+    if (n < 3 || n > 16) p.push({ juiz: "Regras fixas", gravidade: n > 16 ? "grave" : "leve", trecho: primeira, motivo: `1ª frase com ${n} palavras (o ideal são 4 a 12)`, correcao: "frase de efeito curta" });
   }
   if (tipo === "legenda") {
     for (const h of ["#cachoeirodeitapemirim", "#cachoeiro", "#sulcapixaba"])
