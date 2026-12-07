@@ -154,9 +154,11 @@ const VARGEM_MAX_PER_RUN = Number(process.env.VARGEM_MAX_PER_RUN) || 3;
 
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
+  // Vargem primeiro: são poucas notícias, com chave do Gemini própria; se a rodada estourar os 300 s nas outras fontes
+  // (cota da chave principal esgotada deixa tudo lento), Vargem Alta não fica sem coleta
+  if (VARGEM_MAX_PER_RUN > 0) await ingestSources(VARGEM_SOURCES, VARGEM_MAX_PER_RUN, result);
   await ingestSources(SOURCES, maxPerRun, result);
   if (CORREIO_MAX_PER_RUN > 0) await ingestSources(CORREIO_SOURCES, CORREIO_MAX_PER_RUN, result);
-  if (VARGEM_MAX_PER_RUN > 0) await ingestSources(VARGEM_SOURCES, VARGEM_MAX_PER_RUN, result);
   return result;
 }
 
