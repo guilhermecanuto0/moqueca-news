@@ -85,7 +85,9 @@ jobs:
         working-directory: reels
         run: |
           node scripts/narrado-vargem.mjs noticia "${{ inputs.article_id }}"
-          node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca vargem --status --video "$(ls -t out/vargem/*.mp4 | grep -v -- '-leve' | head -1)"
+          # arquivo comprimido (-leve): o original pesado faz o Instagram estourar o tempo de processamento do vídeo
+          node -e 'import("./scripts/narrado-vargem.mjs").then(m => console.log(m.comprimir(process.argv[1])))' "$(ls -t out/vargem/*.mp4 | grep -v -- '-leve' | head -1)" > /tmp/video.txt
+          node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca vargem --status --video "$(tail -1 /tmp/video.txt)"
 
       - name: Escolher a notícia e postar o reel (automático)
         if: inputs.article_id == ''
