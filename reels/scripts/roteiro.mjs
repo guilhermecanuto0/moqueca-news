@@ -1,5 +1,5 @@
 // Roteiro do reel: a IA resume a notícia em cenas curtas (sem inventar nada)
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { MODELOS } from "./modelos.mjs";
 
 const SCHEMA = {
@@ -88,7 +88,7 @@ function normalize(s, a) {
 export async function makeScript(a, quem = "Você roteiriza reels de notícia do moqueca.news (portal do Espírito Santo).") {
   const SYSTEM = `${quem}\n${REGRAS}`;
   if (!process.env.GEMINI_API_KEY) return fallbackScript(a);
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const ai = novaIA();
   const models = MODELOS;
   const contents = `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
   // até 3 rodadas: modelos sobrecarregados (503) costumam voltar em segundos

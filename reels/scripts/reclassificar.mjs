@@ -4,7 +4,7 @@
 // usa só a regra fixa: cidade da notícia e fonte nacional sem menção ao ES.
 import "./env.mjs";
 import { createClient } from "@supabase/supabase-js";
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { classify, SCOPES, TOPICS, KINDS } from "../../src/lib/classify.ts";
 import { MODELOS } from "./modelos.mjs";
 
@@ -50,7 +50,7 @@ const SYSTEM = `Você classifica notícias do moqueca.news, portal do Espírito 
 - relevance 0-10 para o leitor capixaba: 9-10 grande impacto no ES; 5-8 local relevante; nacional sem ligação com o ES no máximo 6; comportamento e celebridade no máximo 3.`;
 
 const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+const ai = novaIA();
 const models = MODELOS;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

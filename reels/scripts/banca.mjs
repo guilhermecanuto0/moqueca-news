@@ -12,7 +12,7 @@
 // Sem IA disponível, a banca não tem como julgar: o reel também não sai.
 import "./env.mjs";
 import { spawnSync } from "child_process";
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { MODELOS } from "./modelos.mjs";
 
 // para julgar, o modelo mais cuidadoso primeiro
@@ -101,7 +101,7 @@ português é grave.`,
 
 function ia() {
   if (!process.env.GEMINI_API_KEY) throw new Error("Banca sem IA (GEMINI_API_KEY ausente): o reel não sai sem revisão");
-  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  return novaIA();
 }
 
 // modelos que já gastaram a cota do dia nesta execução: nem tenta de novo

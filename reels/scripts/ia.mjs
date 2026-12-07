@@ -1,0 +1,33 @@
+// Cliente do Gemini com chave reserva. No plano grátis a cota diária é por chave (por conta Google):
+// se a chave principal estourar a cota (429), a mesma chamada vai pela GEMINI_API_KEY_RESERVA, de outra conta.
+import "./env.mjs";
+import { GoogleGenAI } from "@google/genai";
+
+const esgotou = (e) => /429|RESOURCE_EXHAUSTED|quota/i.test(String(e?.message ?? e));
+let avisou = false;
+
+export function novaIA(apiKey = process.env.GEMINI_API_KEY) {
+  const chaves = [...new Set([apiKey, process.env.GEMINI_API_KEY_RESERVA].map((k) => k?.trim()).filter(Boolean))];
+  const clientes = chaves.map((k) => new GoogleGenAI({ apiKey: k, apiVersion: "v1beta" }));
+  return {
+    models: {
+      async generateContent(params) {
+        let erro;
+        for (const [i, c] of clientes.entries()) {
+          try {
+            const r = await c.models.generateContent(params);
+            if (i > 0 && !avisou) {
+              avisou = true;
+              console.log("  (cota da chave principal do Gemini esgotada: usando a chave reserva)");
+            }
+            return r;
+          } catch (e) {
+            erro = e;
+            if (!esgotou(e)) throw e;
+          }
+        }
+        throw erro;
+      },
+    },
+  };
+}

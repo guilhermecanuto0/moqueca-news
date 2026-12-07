@@ -2,7 +2,7 @@
 // Rodado pelo GitHub Actions em horários fixos. Uso: node scripts/auto-reel.mjs [--marca correio] [--formato narrado] [--vaga 08:00] [--urgente] [--simular]
 import "./env.mjs";
 import { createClient } from "@supabase/supabase-js";
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { gerarEPostar, publicar, publicarStory } from "./post-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
@@ -76,7 +76,7 @@ function mesmoFato(a, b) {
 async function rank(list, posted) {
   const reserva = { ordem: list, servico: new Set(list.filter(ehServico).map((a) => a.id)), urgentes: new Set(list.filter(ehUrgente).map((a) => a.id)) };
   if (!process.env.GEMINI_API_KEY) return reserva;
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const ai = novaIA();
   const models = MODELOS;
   const contents = [
     `Vai ao ar: ${br(VAGA ? (quandoNoticia(VAGA) ?? new Date()) : new Date())}`,

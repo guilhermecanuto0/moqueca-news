@@ -5,7 +5,7 @@ import { readFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { makeReel, getArticle } from "./make-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
 import { MARCAS, marcaDosArgs, semOpcoes, garantirHashtags } from "./marcas.mjs";
@@ -44,7 +44,7 @@ async function upload(projectId, buf, name, type) {
 async function caption(a, marca) {
   const fallback = marca.legendaReserva(a);
   if (!process.env.GEMINI_API_KEY) return fallback;
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const ai = novaIA();
   for (const model of MODELOS) {
     try {
       const r = await ai.models.generateContent({

@@ -1,6 +1,6 @@
 // Roteiro do reel NARRADO de notícia: a IA escreve a narração em blocos curtos, só com fatos do texto.
 // Trava: todo número que aparece num quadro de dados precisa existir no texto original.
-import { GoogleGenAI } from "@google/genai";
+import { novaIA } from "./ia.mjs";
 import { MODELOS } from "./modelos.mjs";
 
 const BLOCOS_PADRAO = "3 a 5 blocos de narração, na ordem. Total de 65 a 95 palavras (25 a 35 segundos).";
@@ -126,7 +126,7 @@ export async function roteiroNarrado(a, { system = SYSTEM, blocos: blocosDesc, m
   const texto = `${a.title}\n${a.subtitle}\n${a.body}`;
   const reserva = () => roteiroReserva(a, compartilhar ? { compartilhar } : undefined);
   if (!process.env.GEMINI_API_KEY) return reserva();
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const ai = novaIA();
   const models = MODELOS;
   const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long" });
   const contents = `O reel vai ao ar hoje, ${agora}. Use "hoje", "amanhã" ou o dia da semana só se estiver certo nessa data; na dúvida, diga a data.\n\nTítulo: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;

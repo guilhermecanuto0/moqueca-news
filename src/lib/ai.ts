@@ -47,7 +47,35 @@ Regras:
 - relevance: 9-10 para fatos de grande impacto no ES; 5-8 para notícias locais relevantes; 0-4 para assuntos de pouco interesse. Notícias nacionais sem ligação direta com o ES ficam no máximo em 6, salvo fatos de enorme repercussão no país.
 - Fofoca de celebridades, vida pessoal de famosos, moda, "looks", tendências de consumo, brinquedos/colecionáveis, horóscopo e curiosidades sem interesse público: nota no máximo 3 (a menos que envolvam diretamente o ES e tenham relevância real para o capixaba).`;
 
-let client: GoogleGenAI | null = null;
+type GerarParams = Parameters<GoogleGenAI["models"]["generateContent"]>[0];
+type IA = { models: { generateContent(p: GerarParams): ReturnType<GoogleGenAI["models"]["generateContent"]> } };
+
+/**
+ * No plano grátis a cota diária é por chave (por conta Google): se a chave estourar a cota (429),
+ * a mesma chamada vai pela GEMINI_API_KEY_RESERVA, de outra conta. Mesma lógica em reels/scripts/ia.mjs.
+ */
+function novaIA(apiKey: string | undefined): IA {
+  const chaves = [...new Set([apiKey, process.env.GEMINI_API_KEY_RESERVA].map((k) => k?.trim()).filter(Boolean) as string[])];
+  const clientes = chaves.map((k) => new GoogleGenAI({ apiKey: k, apiVersion: "v1beta" }));
+  return {
+    models: {
+      async generateContent(p: GerarParams) {
+        let erro: unknown;
+        for (const c of clientes) {
+          try {
+            return await c.models.generateContent(p);
+          } catch (e) {
+            erro = e;
+            if (!/429|RESOURCE_EXHAUSTED|quota/i.test(String((e as Error)?.message ?? e))) throw e;
+          }
+        }
+        throw erro;
+      },
+    },
+  };
+}
+
+let client: IA | null = null;
 
 export function aiEnabled() {
   return !!process.env.GEMINI_API_KEY;
@@ -69,12 +97,12 @@ const MODELOS = [
  * Fontes do Vargem Alta Agora usam a chave grátis própria (GEMINI_API_KEY_VARGEM), para não gastar a cota do moqueca
  * e do Correio. Sem ela, usam a chave principal.
  */
-let clientVargem: GoogleGenAI | null = null;
-function clienteDaFonte(item: FeedItem): GoogleGenAI {
+let clientVargem: IA | null = null;
+function clienteDaFonte(item: FeedItem): IA {
   const vargem = process.env.GEMINI_API_KEY_VARGEM;
   if (vargem && (item.source.local === "vargem" || item.source.formato === "prefeitura-vargem-alta"))
-    return (clientVargem ??= new GoogleGenAI({ apiKey: vargem, apiVersion: "v1beta" }));
-  return (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" }));
+    return (clientVargem ??= novaIA(vargem));
+  return (client ??= novaIA(process.env.GEMINI_API_KEY));
 }
 
 export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise<Rewrite | null> {
@@ -167,7 +195,7 @@ export async function instagramCaption(a: {
   city: string | null;
 }): Promise<string> {
   if (!aiEnabled()) return fallbackCaption(a);
-  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  client ??= novaIA(process.env.GEMINI_API_KEY);
   const models = MODELOS;
   for (const model of models) {
     try {
