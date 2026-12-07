@@ -95,46 +95,12 @@ export async function publicar({ marca, video, legenda, quando = null, tipo = "R
       `Perfil @${alvo} não está conectado no WoopSocial (conectados: ${ig.map((x) => "@" + x.username).join(", ") || "nenhum"})`,
     );
 
-  // publicar na hora: acompanha o post e, se o Instagram estourar o tempo de processamento do vídeo
-  // ("video container did not become ready"), envia de novo (falhou = nada foi ao ar, então não duplica)
-  const vigiar = !quando && process.env.WOOP_SEM_REPETIR !== "1";
-  for (let tentativa = 1; ; tentativa++) {
-    const id = await enviarPost({ story, teste, account, projectId, video, cover, legenda, quando });
-    if (!vigiar || tentativa >= 3) return depois(id);
-    const situacao = await esperarEntrega(id);
-    if (situacao !== "FAILED") return depois(id);
-    const erro = await erroPost(id);
-    if (!/container did not become ready|IN_PROGRESS|timeout|temporar/i.test(erro ?? "")) return depois(id);
-    console.warn(`  (Instagram não processou o vídeo a tempo: post ${id} falhou; tentando de novo em ${tentativa * 2} min)`);
-    await new Promise((ok) => setTimeout(ok, tentativa * 120000));
-  }
-
-  async function depois(id) {
-    if (!story && !teste) await publicarCruzado({ marca, accounts, projectId, video, legenda, quando });
-    return id;
-  }
+  const id = await enviarPost({ story, teste, account, projectId, video, cover, legenda, quando });
+  if (!story && !teste) await publicarCruzado({ marca, accounts, projectId, video, legenda, quando });
+  return id;
 }
 
-/** Espera o post publicado na hora sair do "enviando": devolve PUBLISHED, FAILED ou null (não deu para saber) */
-async function esperarEntrega(postId, minutos = 6) {
-  const fim = Date.now() + minutos * 60000;
-  while (Date.now() < fim) {
-    await new Promise((ok) => setTimeout(ok, 20000));
-    const s = await situacaoPost(postId);
-    if (s === "PUBLISHED" || s === "FAILED") return s;
-  }
-  return null;
-}
-
-async function erroPost(postId) {
-  try {
-    return (await woop(`/posts/${postId}`)).socialAccountPosts?.[0]?.errorMessage ?? "";
-  } catch {
-    return "";
-  }
-}
-
-/** Sobe vídeo e capa e cria o post. Cada tentativa sobe a mídia de novo (o WoopSocial pode apagar a do post que falhou). */
+/** Sobe vídeo e capa e cria o post */
 async function enviarPost({ story, teste, account, projectId, video, cover, legenda, quando }) {
   const [videoId, coverId] = await Promise.all([
     upload(projectId, await readFile(video), path.basename(video), "video/mp4"),
@@ -158,6 +124,9 @@ async function enviarPost({ story, teste, account, projectId, video, cover, lege
       content: [{ text: legenda, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
       schedule: quando ? { type: "SCHEDULE_FOR_LATER", scheduledFor: quando.toISOString() } : { type: "PUBLISH_NOW" },
       autoDeleteMediaAfterPublish: true,
+      // o Instagram às vezes demora a processar o vídeo e o WoopSocial desiste em 3 min ("video container did not
+      // become ready"): o próprio WoopSocial tenta de novo, 15 e 30 min depois (falhou = nada foi ao ar, não duplica)
+      retryPolicy: { maxRetries: 2, delaySeconds: 900 },
       socialAccounts: [conta],
     }),
   });
