@@ -313,6 +313,11 @@ Formato obrigatório:
 Além do 📍, 📲 e 👉, no máximo um emoji, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
   chamadaCompartilhar: () => `📲 Manda pra quem mora em Vargem Alta e precisa saber disso.\n${SIGA_VARGEM}`,
   siga: SIGA_VARGEM,
+  // legenda sem IA (cota do Gemini esgotada): mesmo formato da legendaSystem
+  legendaReserva: (a) => {
+    const tags = ["vargemalta", "vargemaltaes", "sulcapixaba", "espiritosanto"];
+    return `📍 Vargem Alta (ES) | ${a.title}\n\n${a.subtitle ?? ""}\n\n📲 Manda pra quem mora em Vargem Alta e precisa saber disso.\n${SIGA_VARGEM}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${tags.map((t) => `#${t}`).join(" ")}`;
+  },
 };
 
 /**
