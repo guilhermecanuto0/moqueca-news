@@ -5,6 +5,7 @@ name: Reel no Instagram (Vargem Alta Agora)
 # As fontes de Vargem Alta (src/lib/sources.ts, VARGEM_SOURCES) trazem ~2 notícias por dia: por isso só 3 vagas.
 # O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h20 antes e o reel fica AGENDADO no WoopSocial.
 # Notícia de impacto (nota alta ou urgente) vai também para o story (até 2 por dia).
+# Posta pelo WoopSocial do Singular Sentimento (secret WOOPSOCIAL_API_KEY_VARGEM), não pelo do moqueca.
 # Manual (aba Actions): com o ID da notícia, gera e publica na hora; sem ID, escolhe sozinho e publica na hora.
 on:
   schedule:
@@ -32,7 +33,11 @@ jobs:
       # chave grátis própria do Vargem (outra conta Google), para não gastar a cota do moqueca e do Correio; sem ela, a principal
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_VARGEM || secrets.GEMINI_API_KEY }}
       GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
-      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      # o WoopSocial do moqueca só aceita 2 perfis (moqueca e Correio): o @vargemaltaagora fica conectado em outra conta
+      # do WoopSocial (a do Singular Sentimento), com chave própria. Só posta no perfil com o @ exato abaixo.
+      WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY_VARGEM }}
+      # se essa conta tiver mais de um projeto, o ID do projeto onde o @vargemaltaagora está (vazio = o primeiro)
+      WOOPSOCIAL_PROJECT_ID: ${{ vars.WOOPSOCIAL_PROJECT_ID_VARGEM }}
       WOOPSOCIAL_IG_VARGEM: vargemaltaagora
       HYPERFRAMES_NO_TELEMETRY: "1"
       HYPERFRAMES_NO_UPDATE_CHECK: "1"
