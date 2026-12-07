@@ -122,7 +122,50 @@ export async function publicar({ marca, video, legenda, quando = null, tipo = "R
   });
   const nome = story ? "story" : teste ? "reel de teste" : "reel";
   console.log(`✔ ${nome} ${quando ? `agendado para ${quando.toISOString()}` : "enviado"} em @${account.username} (post ${post.id})`);
+  if (!story && !teste) await publicarCruzado({ marca, accounts, projectId, video, legenda, quando });
   return post.id;
+}
+
+/**
+ * O mesmo reel no Facebook (Reels) e no YouTube (Shorts), num post separado: se falhar, o Instagram não é afetado.
+ * Só com a conta indicada na marca (marca.cruzado, ex.: WOOPSOCIAL_FB_MOQUECA) e conectada no WoopSocial,
+ * para uma marca nunca postar na página da outra.
+ */
+async function publicarCruzado({ marca, accounts, projectId, video, legenda, quando }) {
+  const nomeDe = (x) => [x.username, x.name, x.displayName].filter(Boolean).map((n) => String(n).replace(/^@/, "").toLowerCase());
+  const contas = [];
+  for (const [platform, alvo] of Object.entries(marca.cruzado ?? {})) {
+    if (!alvo) continue;
+    const c = accounts.find((x) => x.platform === platform && x.status === "CONNECTED" && nomeDe(x).includes(alvo.replace(/^@/, "").toLowerCase()));
+    if (!c) {
+      console.warn(`  (${platform}: conta "${alvo}" não está conectada no WoopSocial; sem cruzado)`);
+      continue;
+    }
+    if (platform === "FACEBOOK") contas.push({ platform, socialAccountId: c.id, postType: "REEL" });
+    if (platform === "YOUTUBE") {
+      const titulo = legenda.split("\n")[0].replace(/^📍\s*/, "").replace(/\s+/g, " ").trim();
+      contas.push({ platform, socialAccountId: c.id, title: `${titulo.slice(0, 90)} #shorts`, privacy: "public", madeForKids: false, category: "25" });
+    }
+  }
+  if (!contas.length) return null;
+  try {
+    const videoId = await upload(projectId, await readFile(video), path.basename(video), "video/mp4");
+    const post = await woop("/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        content: [{ text: legenda, media: [{ type: "MEDIA_LIBRARY", mediaId: videoId }] }],
+        schedule: quando ? { type: "SCHEDULE_FOR_LATER", scheduledFor: quando.toISOString() } : { type: "PUBLISH_NOW" },
+        autoDeleteMediaAfterPublish: true,
+        socialAccounts: contas,
+      }),
+    });
+    console.log(`✔ cruzado (${contas.map((c) => c.platform).join(", ")}) post ${post.id}`);
+    return post.id;
+  } catch (e) {
+    console.warn(`  (cruzado não saiu: ${e.message.slice(0, 160)})`);
+    return null;
+  }
 }
 
 /** Story com o mesmo vídeo, um pouco depois do reel. Falha no story nunca derruba o reel. */

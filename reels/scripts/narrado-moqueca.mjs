@@ -25,29 +25,33 @@ const marca = MARCAS.moqueca;
 const UA = { "User-Agent": "MoquecaNewsBot/1.0 (reels de notícias do ES; Instagram @moqueca.es)" };
 // voz feminina: diferente da do Correio, para os dois perfis não soarem iguais
 const VOZ = process.env.MOQUECA_VOZ || "pt-BR-FranciscaNeural";
-/** Todo reel termina pedindo para seguir (a tela final mostra @moqueca.es) */
+// mais rápida que a do Correio: o reel de notícia tem de caber em 15–22 s (tempo médio medido: 3 s)
+const VELOCIDADE = process.env.MOQUECA_VOZ_VELOCIDADE || "+18%";
+/** Pedido falado para seguir: desligado por padrão (a tela final já mostra "Siga @moqueca.es" e o reel fica mais curto) */
 export const SEGUIR = "Segue o Moqueca pra saber antes de todo mundo o que acontece no Espírito Santo.";
 
 export const acervo = () => readFile(path.join(REELS, "acervo", "acervo-moqueca.json"), "utf8").then(JSON.parse);
 export const pautas = () => readFile(path.join(REELS, "pautas", "moqueca.json"), "utf8").then(JSON.parse);
 
 const SYSTEM = `Você é a locutora do moqueca.news (@moqueca.es), perfil de notícias do Espírito Santo no Instagram.
-Escreva a narração de um reel de 25 a 40 segundos sobre a notícia abaixo, em blocos curtos.
+Escreva a narração de um reel CURTO, de 15 a 22 segundos, sobre a notícia abaixo, em 3 blocos.
 Regras:
+- "titulo" é o GANCHO que aparece em caixa alta no topo do vídeo e na capa: 3 a 6 palavras, o fato mais forte, concreto
+  (ex.: "Terceira Ponte fecha domingo", "Tubarão na Praia da Costa", "Robalo de 1,18 metro em Guarapari"). Sem ponto final, sem pergunta.
 - Use APENAS fatos do texto. Não invente números, nomes, datas nem declarações.
-- O 1º bloco COMEÇA com uma frase de efeito de 4 a 10 palavras, terminada em ponto: o fato mais forte, dito para a pessoa
-  parar de rolar a tela (ex.: "A Terceira Ponte vai fechar no domingo.", "Um tubarão apareceu na Praia da Costa.").
+- O 1º bloco COMEÇA com uma frase de no máximo 8 palavras, terminada em ponto, com o número ou o nome mais concreto do texto,
+  dita para a pessoa parar de rolar a tela (ex.: "Um robalo de 1,18 metro.", "A Terceira Ponte fecha no domingo.").
   Sem "Você sabia", sem pergunta, sem exagero que o texto não sustente. Depois, no mesmo bloco, uma frase com o essencial.
 - Diga onde foi (cidade ou bairro do ES) logo no 1º ou no 2º bloco. Se a notícia for nacional, diga o que muda para quem mora no ES, se o texto disser.
-- Os blocos seguintes trazem contexto e o que acontece agora. Não repita informação. Nada de "fique ligado" ou enrolação.
+- O 2º bloco traz o contexto essencial; o 3º, o que acontece agora. Não repita informação. Nada de "fique ligado" ou enrolação.
 - Frases faladas, curtas, em português do Brasil, tom de quem conta a novidade para um amigo capixaba: direto, próximo, sem gíria forçada.
 - Cite a fonte uma vez ("segundo a PM", "segundo A Gazeta").
 - Em crimes, preserve a presunção de inocência ("suspeito", "investigado"). Sem detalhes de violência.
 - O último bloco pede para mandar o vídeo a alguém, ligado ao assunto, numa frase curta (ex.: "Manda pra quem pega a Terceira Ponte todo dia.").
   Não peça para seguir o perfil: isso entra sozinho no fim.
-- Quadro de dados ("dado"): preencha em 1 ou 2 blocos quando o texto tiver números (valores, porcentagens, datas, prazos, quantidades)
+- Quadro de dados ("dado"): preencha no 2º bloco quando o texto tiver números (valores, porcentagens, datas, prazos, quantidades)
   ou uma lista curta. Copie o número exatamente como está no texto. Nunca invente.`;
-const BLOCOS = "3 a 5 blocos de narração, na ordem. Total de 60 a 100 palavras.";
+const BLOCOS = "Exatamente 3 blocos de narração, na ordem. Total de 40 a 55 palavras.";
 
 // ---- pautas já postadas: arquivo privado no Supabase Storage (bucket "moqueca") ----
 const sb = () =>
@@ -141,17 +145,43 @@ export async function baixarVideo(postId) {
 }
 
 // ---- imagens ----
-async function baixarFoto(url, destino) {
+async function baixarFoto(url) {
   const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`${res.status} ao baixar ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  await sharp(buf).rotate().resize(1200, 800, { fit: "cover", position: sharp.strategy.attention }).jpeg({ quality: 88 }).toFile(destino);
+  return Buffer.from(await res.arrayBuffer());
 }
-async function prepararArquivo(origem, destino) {
-  await sharp(origem).rotate().resize(1200, 800, { fit: "cover", position: sharp.strategy.attention }).jpeg({ quality: 88 }).toFile(destino);
+
+/**
+ * Três recortes verticais 1080×1920 da mesma foto, para o vídeo cortar entre eles a cada ~2 s:
+ * 0 = o ponto de interesse (atenção), 1 = outra região da foto (deslocado), 2 = detalhe (zoom 1,4× no ponto de interesse).
+ */
+async function recortes(entrada, base) {
+  const src = await sharp(entrada).rotate().toBuffer();
+  const { width: w, height: h } = await sharp(src).metadata();
+  const saidas = [`${base}-a.jpg`, `${base}-b.jpg`, `${base}-c.jpg`];
+  const jpg = (s) => s.jpeg({ quality: 86 });
+  await jpg(sharp(src).resize(1080, 1920, { fit: "cover", position: sharp.strategy.attention })).toFile(saidas[0]);
+  // deslocado: a foto na altura da tela, janela de 1080 px na ponta oposta ao centro
+  const largura = Math.max(1080, Math.round((w * 1920) / h));
+  const alta = await sharp(src).resize(largura, 1920, { fit: "fill" }).toBuffer();
+  const sobra = largura - 1080;
+  const x = sobra < 120 ? Math.round(sobra / 2) : Math.round(sobra * 0.12);
+  await jpg(sharp(alta).extract({ left: x, top: 0, width: 1080, height: 1920 })).toFile(saidas[1]);
+  // detalhe
+  const grande = await sharp(src).resize(1512, 2688, { fit: "cover", position: sharp.strategy.attention }).toBuffer();
+  await jpg(sharp(grande).extract({ left: 216, top: 300, width: 1080, height: 1920 })).toFile(saidas[2]);
+  return saidas;
 }
 
 const chaveImagem = (im) => im.url ?? im.arquivo;
+
+/** Foto do acervo para quando a da notícia não baixa: a da cidade, se houver; senão um cartão-postal de Vitória */
+const ILUSTRATIVAS = { vitoria: "vitoria-panorama", "vila velha": "vila-velha-praia", guarapari: "guarapari", "domingos martins": "pedra-azul", "santa teresa": "santa-teresa", "santa maria de jetiba": "jetiba", linhares: "regencia", "conceicao da barra": "itaunas", anchieta: "igreja-anchieta" };
+async function fotoIlustrativa(lugar = "") {
+  const chave = lugar.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const fotos = await acervo();
+  return fotos.find((f) => f.id === ILUSTRATIVAS[chave]) ?? fotos.find((f) => f.id === "terceira-ponte");
+}
 const creditoAcervo = (f) => `Foto: ${f.autor} (${f.licenca.replace(/^Public domain$/i, "domínio público")})`;
 
 function trilha(build, total) {
@@ -166,11 +196,11 @@ function trilha(build, total) {
 }
 
 /**
- * Monta e renderiza um reel narrado do moqueca. O bloco final "Segue o Moqueca…" entra sozinho.
+ * Monta e renderiza um reel narrado do moqueca. Com seguir=true, o bloco falado "Segue o Moqueca…" entra no fim.
  * @param {{ chave:string, titulo:string, editoria:string, lugar:string, fontes:string, pergunta:string,
  *           blocos:{fala:string, dado?:object, imagem:{url?:string, arquivo?:string, credito:string}}[] }} r
  */
-async function renderizar(r, { render = true, seguir = true } = {}) {
+async function renderizar(r, { render = true, seguir = false } = {}) {
   const build = path.join(REELS, "build", `moqueca-narrado-${r.chave}`);
   await rm(build, { recursive: true, force: true });
   await mkdir(build, { recursive: true });
@@ -182,23 +212,32 @@ async function renderizar(r, { render = true, seguir = true } = {}) {
   for (const b of blocosIn) {
     const chave = chaveImagem(b.imagem);
     if (arquivos.has(chave)) continue;
-    const destino = path.join(build, "assets", `img${arquivos.size}.jpg`);
-    if (b.imagem.arquivo) await prepararArquivo(b.imagem.arquivo, destino);
-    else await baixarFoto(b.imagem.url, destino);
-    arquivos.set(chave, `assets/img${arquivos.size}.jpg`);
+    const n = arquivos.size;
+    let entrada = b.imagem.arquivo;
+    if (!entrada) {
+      try {
+        entrada = await baixarFoto(b.imagem.url);
+      } catch (e) {
+        // o site da fonte recusou a foto: usa uma foto do acervo como imagem ilustrativa (com o crédito certo)
+        const f = await fotoIlustrativa(r.lugar);
+        console.log(`  (foto da notícia indisponível: ${e.message}; usando ilustrativa ${f.id})`);
+        entrada = path.join(REELS, f.arquivo);
+        for (const x of blocosIn) if (chaveImagem(x.imagem) === chave) x.imagem = { ...x.imagem, credito: `Imagem ilustrativa · ${creditoAcervo(f)}` };
+      }
+    }
+    const feitos = await recortes(entrada, path.join(build, "assets", `img${n}`));
+    arquivos.set(chave, feitos.map((f) => `assets/${path.basename(f)}`));
   }
-  // fundo: a primeira foto desfocada e escura, cobrindo a tela toda
-  await sharp(path.join(build, arquivos.values().next().value)).resize(1080, 1920, { fit: "cover" }).blur(40).modulate({ brightness: 0.55 }).jpeg({ quality: 80 }).toFile(path.join(build, "assets", "blur.jpg"));
 
   console.log("  narração…");
-  const voz = await narrar(blocosIn.map((b) => b.fala), path.join(build, "assets"), VOZ);
+  const voz = await narrar(blocosIn.map((b) => b.fala), path.join(build, "assets"), VOZ, VELOCIDADE);
   const blocos = blocosIn.map((b, i) => ({
     ...voz.blocos[i],
-    imagem: arquivos.get(chaveImagem(b.imagem)),
+    imagens: arquivos.get(chaveImagem(b.imagem)),
     credito: b.imagem.credito,
     dado: b.dado ?? null,
   }));
-  const base = { titulo: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao };
+  const base = { gancho: r.gancho ?? r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao };
   const { duration } = buildNarradaMoqueca(base);
   const music = trilha(build, duration);
   await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
@@ -229,7 +268,7 @@ export async function narradoNoticia(idOrSlug, opts) {
   const roteiro = await roteiroNarrado(a, {
     system: SYSTEM,
     blocos: BLOCOS,
-    maxBlocos: 5,
+    maxBlocos: 3,
     compartilhar: "Manda esse vídeo pra quem precisa saber disso.",
   });
   console.log("  roteiro:", JSON.stringify(roteiro, null, 1));
@@ -260,7 +299,7 @@ export async function narradoPauta(pauta, opts) {
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
   });
   const feito = await renderizar(
-    { chave: pauta.id, titulo: pauta.titulo, editoria: pauta.editoria, lugar: pauta.lugar ?? "Espírito Santo", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
+    { chave: pauta.id, titulo: pauta.titulo, gancho: pauta.gancho, editoria: pauta.editoria, lugar: pauta.lugar ?? "Espírito Santo", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
     opts,
   );
   return { ...feito, pauta, legenda: legendaPauta(pauta) };
@@ -316,7 +355,7 @@ export async function narradoResumo(opts) {
   }));
   blocos.push({ fala: "Tudo isso e muito mais no Moqueca.", imagem: blocos[0].imagem });
   return renderizar(
-    { chave: `resumo-${dia()}`, titulo: `O que rolou no ES hoje, ${hoje}`, editoria: "Resumo do dia", lugar: "Espírito Santo", fontes: "", pergunta: "Qual dessas mais te surpreendeu?", blocos },
+    { chave: `resumo-${dia()}`, titulo: `O que rolou no ES, ${hoje}`, editoria: "Resumo do dia", lugar: "Espírito Santo", fontes: "", pergunta: "Qual dessas mais te surpreendeu?", blocos },
     opts,
   );
 }

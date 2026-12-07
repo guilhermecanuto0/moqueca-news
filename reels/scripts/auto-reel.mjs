@@ -136,7 +136,8 @@ async function curiosidadesDoDia() {
   const { vagasFeitas } = await conferirPautas(situacaoPost, { gravar: !simulate });
   // Correio: reel de teste suspenso até uns 300 seguidores (o teste não aparece no perfil, e quase todo o alcance
   // de um perfil novo já vem de quem não segue). Para religar, tire a condição do Correio.
-  let teste = marca.id === "correio" ? false : await testeLigado();
+  // moqueca também (dez/2026): 100% do alcance já vem de quem não segue, e com 1 curiosidade por dia ela iria sempre como teste
+  let teste = marca.id === "correio" || moqueca ? false : await testeLigado();
   const usadas = [];
   for (const vaga of VAGAS_CURIOSIDADE) {
     if (vagasFeitas.includes(vaga)) {
@@ -347,7 +348,7 @@ async function main() {
 main()
   .then(async () => {
     // moqueca, última vaga do dia: resumo e mais vistos no story (mesmo se a vaga não teve reel)
-    if (moqueca && VAGA === "21:00" && !URGENTE) await storiesDaNoite();
+    if (moqueca && VAGA === Object.keys(VAGAS_NOTICIA).at(-1) && !URGENTE) await storiesDaNoite();
   })
   .catch((e) => {
   console.error("✖", e.message);

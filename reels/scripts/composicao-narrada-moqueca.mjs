@@ -1,14 +1,17 @@
-// Composição HyperFrames do reel NARRADO do moqueca.news.
-// Visual da marca (azul-noite, turquesa e rosa, Source Serif + Inter), voz desde o primeiro segundo,
-// capa com a manchete no frame 0 (vira a capa do reel), legenda palavra por palavra (a palavra falada fica rosa)
-// e quadros de dados sobre a foto. Encerra com o pedido para seguir @moqueca.es.
+// Composição HyperFrames do reel NARRADO do moqueca.news (formato de retenção, dez/2026).
+// Medição: com a foto numa faixa de 720 px e nada se mexendo, o tempo médio era 3 s. Agora:
+// - foto em TELA CHEIA, com um corte a cada ~2,2 s (3 recortes de cada foto) e zoom de entrada em cada corte;
+// - GANCHO curto em caixa alta, fundo amarelo, no topo, desde o frame 0 (vira a capa na grade do perfil);
+// - legenda de uma linha por vez, grande, com contorno; a palavra falada fica amarela;
+// - fim curto (1,6 s) com a pergunta e "Siga @moqueca.es" sobre a última foto (sem tela de logo).
 //
 // Zonas cobertas pelo Instagram (px do vídeo 1080×1920): topo até ~300; faixa direita (x > ~920) de y 1200 a 1870;
-// base a partir de ~1690. Tudo que precisa ser lido fica entre y 320 e 1650, com margem direita de 150 px embaixo.
+// base a partir de ~1690. Texto entre y 320 e 1670, com margem direita de 150 px na metade de baixo.
 
 const INK = "#0b1f2a";
 const TURQ = "#40c3d6";
 const ROSA = "#ec3f97";
+const AMARELO = "#ffd400";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -22,14 +25,14 @@ const monograma = (size) => `
   <circle cx="72" cy="66" r="6" fill="${ROSA}"/>
 </svg>`;
 
-/** Divide as palavras em telas de legenda: linhas de até ~22 caracteres, 2 linhas por tela */
+/** Legenda: uma linha por tela, até ~16 caracteres (troca rápido, lê de relance) */
 function trechos(palavras) {
   const linhas = [];
   let cur = [];
   let len = 0;
   for (const p of palavras) {
     const l = p.w.length + 1;
-    if (cur.length && (len + l > 20 || (/[.,;:?!]$/.test(cur[cur.length - 1].w) && len > 10))) {
+    if (cur.length && (len + l > 17 || (/[.,;:?!]$/.test(cur[cur.length - 1].w) && len > 8))) {
       linhas.push(cur);
       cur = [];
       len = 0;
@@ -38,9 +41,7 @@ function trechos(palavras) {
     len += l;
   }
   if (cur.length) linhas.push(cur);
-  const telas = [];
-  for (let i = 0; i < linhas.length; i += 2) telas.push(linhas.slice(i, i + 2));
-  return telas;
+  return linhas;
 }
 
 function dadoHtml(d, id) {
@@ -48,9 +49,9 @@ function dadoHtml(d, id) {
   if (d.tipo === "numero")
     return `<div class="dado" id="${id}"><div class="d-valor">${esc(d.valor)}</div><div class="d-rotulo">${esc(d.rotulo)}</div></div>`;
   if (d.tipo === "lista")
-    return `<div class="dado d-lista" id="${id}">${d.itens.map((x, i) => `<div class="d-item" id="${id}-i${i}">${esc(x)}</div>`).join("")}</div>`;
+    return `<div class="dado" id="${id}">${d.itens.map((x, i) => `<div class="d-item" id="${id}-i${i}">${esc(x)}</div>`).join("")}</div>`;
   if (d.tipo === "comparacao")
-    return `<div class="dado d-comp" id="${id}"><div><div class="d-valor sm">${esc(d.a.valor)}</div><div class="d-rotulo">${esc(d.a.rotulo)}</div></div><div class="d-x">→</div><div><div class="d-valor sm rosa">${esc(d.b.valor)}</div><div class="d-rotulo">${esc(d.b.rotulo)}</div></div></div>`;
+    return `<div class="dado d-comp" id="${id}"><div><div class="d-valor sm">${esc(d.a.valor)}</div><div class="d-rotulo">${esc(d.a.rotulo)}</div></div><div class="d-x">→</div><div><div class="d-valor sm">${esc(d.b.valor)}</div><div class="d-rotulo">${esc(d.b.rotulo)}</div></div></div>`;
   if (d.tipo === "troca")
     return `<div class="dado" id="${id}"><div class="d-de" id="${id}-de">${esc(d.de)}</div><div class="d-para" id="${id}-para">${esc(d.para)}</div></div>`;
   return "";
@@ -58,104 +59,103 @@ function dadoHtml(d, id) {
 
 /**
  * @param {object} p
- * @param {string} p.titulo manchete (capa, frame 0)
+ * @param {string} p.gancho 3 a 6 palavras (topo, desde o frame 0)
  * @param {string} p.editoria
- * @param {string} p.lugar ex.: "Vila Velha"
- * @param {{inicio:number, fim:number, palavras:{w:string,s:number,e:number}[], imagem:string, credito:string, dado?:object}[]} p.blocos
- * @param {string} p.pergunta pergunta da tela final
+ * @param {string} p.lugar
+ * @param {{inicio:number, fim:number, palavras:{w:string,s:number,e:number}[], imagens:string[], credito:string, dado?:object}[]} p.blocos
+ * @param {string} p.pergunta
  * @param {string} p.fontes
  * @param {number} p.duracaoVoz
  * @param {boolean} [p.music]
  */
-export function buildNarradaMoqueca({ titulo, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false }) {
-  const FIM_VOZ = r2(duracaoVoz + 0.35);
-  const CTA_DUR = 3.4;
+export function buildNarradaMoqueca({ gancho, editoria, lugar, blocos, pergunta, fontes, duracaoVoz, music = false }) {
+  const FIM_VOZ = r2(duracaoVoz + 0.25);
+  const CTA_DUR = 1.6;
   const TOTAL = r2(FIM_VOZ + CTA_DUR);
-  const tituloSize = titulo.length <= 30 ? 96 : titulo.length <= 46 ? 80 : 68;
+  const G = String(gancho).toUpperCase();
+  const ganchoSize = G.length <= 22 ? 104 : G.length <= 34 ? 88 : G.length <= 48 ? 74 : 64;
 
-  // capa (gancho): fica até o fim da 1ª frase falada (entre 1,6 s e o fim do 1º bloco)
-  const b0 = blocos[0];
-  const fimFrase = b0.palavras.find((p) => /[.!?]$/.test(p.w))?.e ?? b0.fim;
-  const CAPA_FIM = r2(Math.min(b0.fim + 0.1, Math.max(1.6, fimFrase + 0.15)));
-
-  const fotos = blocos
-    .map((b, i) => {
-      const ini = i === 0 ? 0 : b.inicio - 0.15;
-      const fim = i === blocos.length - 1 ? FIM_VOZ + 0.5 : blocos[i + 1].inicio - 0.15;
-      return `<div id="f${i}" class="clip foto" data-start="${r2(ini)}" data-duration="${r2(fim - ini + 0.35)}" data-track-index="${10 + (i % 2)}" style="z-index:${3 + (i % 2)}"><img id="fi${i}" src="${esc(b.imagem)}" alt=""></div>`;
+  // ---- cortes: o 1º em 1,2 s, depois a cada 2,2 s, até o fim; cada corte usa o próximo recorte da foto do bloco ----
+  const inicios = [0];
+  for (let t = 1.2; t < TOTAL - 0.6; t += 2.2) inicios.push(r2(t));
+  const blocoEm = (t) => {
+    let b = 0;
+    for (let i = 0; i < blocos.length; i++) if (blocos[i].inicio - 0.15 <= t) b = i;
+    return b;
+  };
+  const usados = new Map();
+  const cortes = inicios.map((t, k) => {
+    const b = blocoEm(t);
+    const n = usados.get(b) ?? 0;
+    usados.set(b, n + 1);
+    const imgs = blocos[b].imagens;
+    const fim = inicios[k + 1] ?? TOTAL;
+    return { k, t, dur: r2(fim - t + 0.04), img: imgs[n % imgs.length], b };
+  });
+  const fotos = cortes
+    .map((c) => `<div id="c${c.k}" class="clip foto" data-start="${c.t}" data-duration="${c.dur}" data-track-index="${10 + (c.k % 2)}" style="z-index:${2 + (c.k % 2)}"><img id="ci${c.k}" src="${esc(c.img)}" alt=""></div>`)
+    .join("\n  ");
+  const fotoTweens = cortes
+    .map((c) => {
+      const zoom = c.k === 0 ? 1.0 : 1.14;
+      const soco = c.k === 0 ? "" : `tl.fromTo("#ci${c.k}", { scale: ${zoom} }, { scale: 1, duration: 0.35, ease: "power3.out" }, ${c.t});`;
+      return `${soco} tl.to("#ci${c.k}", { scale: 1.07, duration: ${r2(Math.max(0.3, c.dur - 0.35))}, ease: "none" }, ${r2(c.t + (c.k === 0 ? 0 : 0.35))});`;
     })
     .join("\n  ");
 
+  // crédito da foto do bloco em cena
   const creditos = blocos
     .map((b, i) => {
       const ini = i === 0 ? 0 : b.inicio - 0.15;
-      const fim = i === blocos.length - 1 ? FIM_VOZ : blocos[i + 1].inicio - 0.15;
+      const fim = i === blocos.length - 1 ? TOTAL : blocos[i + 1].inicio - 0.15;
       const txt = [b.credito, fontes && !b.credito?.includes(fontes) ? `${/ e |,/.test(fontes) ? "Fontes" : "Fonte"}: ${fontes}` : ""].filter(Boolean).join(" · ");
-      return txt ? `<div class="clip credito-clip" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6"><div class="credito">${esc(txt)}</div></div>` : "";
+      return txt ? `<div class="clip cred-clip" data-start="${r2(ini)}" data-duration="${r2(fim - ini)}" data-track-index="12" style="z-index:6"><div class="credito">${esc(txt)}</div></div>` : "";
     })
     .join("\n  ");
 
   const dados = blocos
     .map((b, i) =>
       b.dado
-        ? `<div class="clip dado-clip" data-start="${r2(b.inicio)}" data-duration="${r2(b.fim - b.inicio + 0.25)}" data-track-index="13" style="z-index:8">${dadoHtml(b.dado, `d${i}`)}</div>`
+        ? `<div class="clip dado-clip" data-start="${r2(b.inicio)}" data-duration="${r2(Math.min(b.fim, FIM_VOZ) - b.inicio + 0.2)}" data-track-index="13" style="z-index:8">${dadoHtml(b.dado, `d${i}`)}</div>`
         : "",
     )
     .join("\n  ");
-
-  // ---- legenda (a 1ª frase já está na capa) ----
-  let wid = 0;
-  const legTweens = [];
-  const legendas = blocos
-    .map((b, bi) => {
-      const palavras = bi === 0 ? b.palavras.filter((p) => p.s >= CAPA_FIM - 0.05) : b.palavras;
-      if (!palavras.length) return "";
-      const telas = trechos(palavras);
-      return telas
-        .map((tela, ti) => {
-          const ini = Math.max(bi === 0 ? CAPA_FIM : 0, tela[0][0].s - 0.12);
-          const prox = telas[ti + 1]?.[0]?.[0]?.s ?? blocos[bi + 1]?.palavras[0]?.s ?? FIM_VOZ + 0.1;
-          const fim = prox - 0.14;
-          const linhas = tela
-            .map(
-              (linha) =>
-                `<div class="leg-linha">${linha
-                  .map((p) => {
-                    const id = `w${wid++}`;
-                    legTweens.push(`tl.set("#${id}", { opacity: 1, color: "${ROSA}" }, ${r2(p.s)}); tl.set("#${id}", { color: "#ffffff" }, ${r2(Math.max(p.e, p.s + 0.12))});`);
-                    return `<span id="${id}" class="w">${esc(p.w)}</span>`;
-                  })
-                  .join(" ")}</div>`,
-            )
-            .join("");
-          return `<div class="clip legenda" data-start="${r2(ini)}" data-duration="${r2(Math.max(0.3, fim - ini))}" data-track-index="14" style="z-index:9">${linhas}</div>`;
-        })
-        .join("\n  ");
-    })
-    .join("\n  ");
-
   const dadoTweens = blocos
     .map((b, i) => {
       if (!b.dado) return "";
-      const a = r2(b.inicio + 0.1);
-      const base = `tl.fromTo("#d${i}", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, ${a});`;
+      const a = r2(b.inicio + (i === 0 ? 0.6 : 0.1));
+      const base = `tl.fromTo("#d${i}", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, ${a});`;
       if (b.dado.tipo === "lista") {
-        const passo = Math.max(0.35, (b.fim - b.inicio - 0.8) / b.dado.itens.length);
-        return base + b.dado.itens.map((_, k) => `tl.fromTo("#d${i}-i${k}", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, ${r2(a + 0.2 + k * passo)});`).join("");
+        const passo = Math.max(0.3, (b.fim - b.inicio - 0.8) / b.dado.itens.length);
+        return base + b.dado.itens.map((_, k) => `tl.fromTo("#d${i}-i${k}", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25 }, ${r2(a + 0.15 + k * passo)});`).join("");
       }
       if (b.dado.tipo === "troca")
-        return base + `tl.fromTo("#d${i}-para", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, ${r2(a + (b.fim - b.inicio) * 0.55)}); tl.to("#d${i}-de", { opacity: 0.45, duration: 0.3 }, ${r2(a + (b.fim - b.inicio) * 0.55)});`;
+        return base + `tl.fromTo("#d${i}-para", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, ${r2(a + (b.fim - b.inicio) * 0.5)}); tl.to("#d${i}-de", { opacity: 0.45, duration: 0.3 }, ${r2(a + (b.fim - b.inicio) * 0.5)});`;
       return base;
     })
     .join("\n  ");
 
-  const kenBurns = blocos
-    .map((b, i) => `tl.fromTo("#fi${i}", { scale: 1.03, xPercent: ${i % 2 ? 1.5 : -1.5} }, { scale: 1.14, xPercent: ${i % 2 ? -1.5 : 1.5}, duration: ${r2(b.fim - b.inicio + 1.2)}, ease: "none" }, ${r2(Math.max(0, b.inicio - 0.15))});`)
+  // ---- legenda: uma linha por vez ----
+  let wid = 0;
+  const legTweens = [];
+  const todas = blocos.flatMap((b) => b.palavras);
+  const linhas = blocos.flatMap((b) => trechos(b.palavras));
+  const legendas = linhas
+    .map((linha, li) => {
+      const ini = Math.max(0, linha[0].s - 0.08);
+      const prox = linhas[li + 1]?.[0]?.s ?? FIM_VOZ;
+      const fim = Math.min(prox - 0.06, linha[linha.length - 1].e + 0.9);
+      const spans = linha
+        .map((p) => {
+          const id = `w${wid++}`;
+          legTweens.push(`tl.set("#${id}", { color: "${AMARELO}" }, ${r2(p.s)}); tl.set("#${id}", { color: "#ffffff" }, ${r2(Math.max(p.e, p.s + 0.1))});`);
+          return `<span id="${id}">${esc(p.w)}</span>`;
+        })
+        .join(" ");
+      return `<div class="clip legenda" data-start="${r2(ini)}" data-duration="${r2(Math.max(0.25, fim - ini))}" data-track-index="14" style="z-index:9"><div class="leg-linha">${spans}</div></div>`;
+    })
     .join("\n  ");
-  const trocas = blocos
-    .slice(1)
-    .map((b, k) => `tl.fromTo("#f${k + 1}", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, ${r2(b.inicio - 0.15)});`)
-    .join("\n  ");
+  void todas;
 
   const musicHtml = music
     ? `<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="${TOTAL}" data-track-index="8" data-volume="0.07"></audio>`
@@ -172,77 +172,62 @@ export function buildNarradaMoqueca({ titulo, editoria, lugar, blocos, pergunta,
   @font-face { font-family: "MSans"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
   html, body { margin: 0; background: ${INK}; }
   #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: ${INK}; color: #fff; font-family: "MSans"; }
-  #bg-clip, #head-clip, #wave-clip, #cta { position: absolute; inset: 0; }
-  #blur { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-  #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,42,.55) 0%, rgba(11,31,42,.25) 35%, rgba(11,31,42,.82) 62%, ${INK} 100%); }
-  #head { position: absolute; left: 70px; right: 70px; top: 318px; display: flex; align-items: center; gap: 16px; }
-  #head .word { font: 800 38px "MSans"; letter-spacing: -0.5px; }
-  #head .lugar { margin-left: auto; font: 800 24px "MSans"; letter-spacing: 2px; text-transform: uppercase; color: ${INK}; background: ${TURQ}; padding: 8px 16px; border-radius: 8px; white-space: nowrap; max-width: 520px; overflow: hidden; text-overflow: ellipsis; }
-  #track { position: absolute; left: 70px; right: 70px; top: 400px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; }
-  #fill { position: absolute; inset: 0; background: ${ROSA}; transform-origin: 0 50%; }
-  .foto { position: absolute; left: 0; top: 432px; width: 1080px; height: 720px; overflow: hidden; background: #12324a; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-  .foto img { position: absolute; left: -60px; top: -40px; width: 1200px; height: 800px; object-fit: cover; }
-  .credito-clip { position: absolute; inset: 0; }
-  .credito { position: absolute; right: 24px; top: 1108px; max-width: 880px; font: 700 21px "MSans"; color: #fff; background: rgba(11,31,42,.66); padding: 6px 12px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #capa { position: absolute; left: 70px; right: 150px; top: 1190px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-  .editoria { font: 800 26px "MSans"; letter-spacing: 3px; text-transform: uppercase; color: #fff; background: ${ROSA}; padding: 10px 18px; border-radius: 10px; }
-  #capa-titulo { font: 800 ${tituloSize}px/1.06 "MSerif"; letter-spacing: -1px; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+  .foto { position: absolute; inset: 0; overflow: hidden; background: ${INK}; }
+  .foto img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }
+  #shade-clip, #topo-clip, #marca-clip, #fim { position: absolute; inset: 0; }
+  #shade { position: absolute; inset: 0; background:
+    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 30%, rgba(0,0,0,0) 42%, rgba(0,0,0,0) 56%, rgba(0,0,0,.55) 66%, rgba(0,0,0,.8) 100%); }
+  #topo { position: absolute; left: 60px; right: 70px; top: 330px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  #gancho { font: 800 ${ganchoSize}px/1.13 "MSans"; letter-spacing: -1px; text-transform: uppercase; color: ${INK}; }
+  #gancho span { background: ${AMARELO}; padding: 2px 16px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  #lugar { font: 800 26px "MSans"; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: rgba(11,31,42,.78); border-left: 8px solid ${TURQ}; padding: 8px 16px; }
+  .cred-clip { position: absolute; inset: 0; }
+  .credito { position: absolute; left: 60px; right: 160px; top: 1655px; font: 700 20px "MSans"; color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  #marca { position: absolute; left: 60px; top: 1580px; display: flex; align-items: center; gap: 12px; font: 800 30px "MSans"; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
   .dado-clip { position: absolute; inset: 0; }
-  .dado { position: absolute; left: 60px; top: 860px; max-width: 800px; background: ${INK}; border-left: 12px solid ${TURQ}; border-radius: 14px; padding: 16px 28px 20px; box-shadow: 0 20px 50px rgba(0,0,0,.45); transform-origin: 0 100%; }
-  .d-valor { font: 800 118px/1 "MSans"; letter-spacing: -3px; color: ${TURQ}; }
-  .d-valor.sm { font-size: 74px; }
-  .d-valor.rosa { color: ${ROSA}; }
+  .dado { position: absolute; left: 60px; top: 800px; max-width: 820px; background: ${INK}; border-left: 12px solid ${AMARELO}; border-radius: 12px; padding: 14px 28px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); transform-origin: 0 50%; }
+  .d-valor { font: 800 124px/1 "MSans"; letter-spacing: -3px; color: ${AMARELO}; }
+  .d-valor.sm { font-size: 76px; }
   .d-rotulo { font: 800 28px "MSans"; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
-  .d-lista { top: 800px; }
-  .d-item { font: 800 48px/1.3 "MSerif"; }
-  .d-item::before { content: "● "; color: ${ROSA}; font-size: 30px; vertical-align: 8px; }
+  .d-item { font: 800 50px/1.3 "MSans"; }
+  .d-item::before { content: "■ "; color: ${AMARELO}; font-size: 34px; vertical-align: 6px; }
   .d-comp { display: flex; align-items: center; gap: 26px; }
   .d-x { font: 800 60px "MSans"; color: rgba(255,255,255,.6); }
-  .d-de { font: 700 40px "MSerif"; text-decoration: line-through; text-decoration-color: ${ROSA}; text-decoration-thickness: 4px; }
-  .d-para { font: 800 80px/1 "MSerif"; margin-top: 8px; color: ${TURQ}; }
-  .legenda { position: absolute; left: 60px; right: 150px; top: 1200px; height: 430px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; }
-  .leg-linha { font: 800 80px/1.12 "MSans"; letter-spacing: -1px; white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.4); }
-  .w { opacity: .32; }
-  #wave { position: absolute; left: 0; bottom: 0; width: 1080px; height: 110px; }
-  #cta-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 35%, #12324a 0%, ${INK} 70%); }
-  #cta-in { position: absolute; left: 90px; right: 90px; top: 440px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 38px; }
-  #cta-q { font: 800 64px/1.12 "MSerif"; letter-spacing: -0.5px; }
-  #cta-pill { font: 800 50px "MSans"; color: ${INK}; background: ${TURQ}; padding: 26px 52px; border-radius: 80px; }
-  #cta-sub { font: 800 34px/1.3 "MSans"; color: ${ROSA}; }
+  .d-de { font: 700 42px "MSans"; text-decoration: line-through; text-decoration-color: ${ROSA}; text-decoration-thickness: 5px; }
+  .d-para { font: 800 82px/1 "MSans"; margin-top: 8px; color: ${AMARELO}; }
+  .legenda { position: absolute; left: 50px; right: 150px; top: 1200px; height: 320px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .leg-linha { font: 800 80px/1.1 "MSans"; letter-spacing: -1px; white-space: nowrap; color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+  #fim-bg { position: absolute; inset: 0; background: rgba(11,31,42,.82); }
+  #fim-in { position: absolute; left: 80px; right: 80px; top: 620px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; }
+  #fim-q { font: 800 70px/1.12 "MSans"; letter-spacing: -1px; }
+  #fim-pill { font: 800 52px "MSans"; color: ${INK}; background: ${AMARELO}; padding: 24px 50px; border-radius: 80px; }
 </style>
 <script src="assets/gsap.min.js"></script>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920" data-fps="30">
-  <div id="bg-clip" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="1" style="z-index:1" data-layout-ignore><img id="blur" src="assets/blur.jpg" alt=""><div id="shade"></div></div>
-
   ${fotos}
+
+  <div id="shade-clip" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="2" style="z-index:4" data-layout-ignore><div id="shade"></div></div>
   ${creditos}
 
-  <div id="head-clip" class="clip" data-start="0" data-duration="${r2(FIM_VOZ + 0.4)}" data-track-index="3" style="z-index:9">
-    <div id="head">${monograma(64)}<div class="word">moqueca.news</div><div class="lugar">${esc(lugar)}</div></div>
-    <div id="track"><div id="fill"></div></div>
+  <div id="topo-clip" class="clip" data-start="0" data-duration="${FIM_VOZ}" data-track-index="3" style="z-index:9">
+    <div id="topo"><div id="gancho"><span>${esc(G)}</span></div><div id="lugar">${esc(lugar)}${editoria ? ` · ${esc(editoria)}` : ""}</div></div>
   </div>
 
-  <div id="capa-clip" class="clip" data-start="0" data-duration="${CAPA_FIM}" data-track-index="4" style="position:absolute;inset:0;z-index:7">
-    <div id="capa"><div class="editoria" id="capa-ed">${esc(editoria)}</div><div id="capa-titulo">${esc(titulo)}</div></div>
+  <div id="marca-clip" class="clip" data-start="0" data-duration="${FIM_VOZ}" data-track-index="4" style="z-index:7">
+    <div id="marca">${monograma(52)}<span>moqueca.news</span></div>
   </div>
 
   ${dados}
 
   ${legendas}
 
-  <div id="wave-clip" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="5" style="z-index:5" data-layout-ignore>
-    <svg id="wave" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 Q50 5 100 20 T200 20 T300 20 T400 20 V40 H0Z" fill="${ROSA}"/></svg>
-  </div>
-
-  <div id="cta" class="clip" data-start="${FIM_VOZ}" data-duration="${CTA_DUR}" data-track-index="6" style="z-index:10">
-    <div id="cta-bg"></div>
-    <div id="cta-in">
-      <div id="cta-logo">${monograma(200)}</div>
-      <div id="cta-q">${esc(pergunta)}</div>
-      <div id="cta-pill">Siga @moqueca.es</div>
-      <div id="cta-sub">O que acontece no ES,<br>antes de todo mundo</div>
+  <div id="fim" class="clip" data-start="${FIM_VOZ}" data-duration="${CTA_DUR}" data-track-index="6" style="z-index:10">
+    <div id="fim-bg"></div>
+    <div id="fim-in">
+      <div id="fim-q">${esc(pergunta)}</div>
+      <div id="fim-pill">Siga @moqueca.es</div>
     </div>
   </div>
 
@@ -251,20 +236,14 @@ export function buildNarradaMoqueca({ titulo, editoria, lugar, blocos, pergunta,
 </div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  // frame 0 já é a capa completa (manchete legível na grade do perfil)
-  tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: ${TOTAL}, ease: "none" }, 0);
-  tl.fromTo("#capa-titulo", { scale: 1.04 }, { scale: 1, duration: 0.6, ease: "power2.out", transformOrigin: "0 50%" }, 0);
-  tl.to("#capa", { opacity: 0, y: -16, duration: 0.2, ease: "power1.in" }, ${r2(CAPA_FIM - 0.2)});
-  ${kenBurns}
-  ${trocas}
+  // frame 0 já é a capa completa: gancho amarelo no topo sobre a foto
+  ${fotoTweens}
+  tl.fromTo("#gancho", { scale: 1.05 }, { scale: 1, duration: 0.4, ease: "power2.out", transformOrigin: "0 0" }, 0);
   ${dadoTweens}
   ${legTweens.join("\n  ")}
-  tl.fromTo("#cta-bg", { opacity: 0 }, { opacity: 1, duration: 0.3 }, ${FIM_VOZ});
-  tl.fromTo("#cta-logo", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, ${r2(FIM_VOZ + 0.15)});
-  tl.fromTo("#cta-q", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, ${r2(FIM_VOZ + 0.35)});
-  tl.fromTo("#cta-pill", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, ${r2(FIM_VOZ + 0.6)});
-  tl.fromTo("#cta-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, ${r2(FIM_VOZ + 0.85)});
-  tl.to("#cta-pill", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, ${r2(FIM_VOZ + 1.2)});
+  tl.fromTo("#fim-bg", { opacity: 0 }, { opacity: 1, duration: 0.2 }, ${FIM_VOZ});
+  tl.fromTo("#fim-q", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, ${r2(FIM_VOZ + 0.05)});
+  tl.fromTo("#fim-pill", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, ${r2(FIM_VOZ + 0.2)});
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
 </script>

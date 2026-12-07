@@ -1,23 +1,21 @@
 name: Reel no Instagram
 
 # @moqueca.es — grade diária em reels/scripts/agenda.mjs (GRADE_MOQUECA, horário de Brasília):
-#   notícias      6h45, 8h30, 10h30, 14h, 16h30, 18h e 21h (cartão e narrado se alternam; o ES vem primeiro)
-#   curiosidades  12h15 e 19h ("o ES que você não conhecia", reels/pautas/moqueca.json)
+#   notícias      9h, 10h30, 13h, 16h30 e 20h (todas narradas, 15–22 s; peso por tema: crime, chuva e interior sobem)
+#   curiosidade   12h15 ("o ES que você não conhecia", reels/pautas/moqueca.json)
 # O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica AGENDADO no WoopSocial.
-# Toda execução também confere as duas curiosidades do dia e agenda a que faltar.
-# Alcance: a curiosidade das 12h15 sai como reel de teste (primeiro para quem não segue); curiosidades e até 2 notícias
-# fortes vão também para o story; às 21h40 o resumo do dia e, às 22h, os 2 reels mais vistos vão para o story.
+# Toda execução também confere a curiosidade do dia e agenda se faltar.
+# Alcance: curiosidades e até 2 notícias fortes vão também para o story; depois da vaga das 20h, o resumo do dia
+# (21h40) e os 2 reels mais vistos (22h) vão para o story.
 # Manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia; publica na hora.
 on:
   schedule:
     # cada linha é uma vaga; a vaga sai do horário, no passo "Formato"
-    - cron: "17 7 * * *" # vai ao ar às 06:45
-    - cron: "7 9 * * *" # vai ao ar às 08:30
+    - cron: "37 9 * * *" # vai ao ar às 09:00
     - cron: "7 11 * * *" # vai ao ar às 10:30
-    - cron: "37 14 * * *" # vai ao ar às 14:00
+    - cron: "37 13 * * *" # vai ao ar às 13:00
     - cron: "7 17 * * *" # vai ao ar às 16:30
-    - cron: "37 18 * * *" # vai ao ar às 18:00
-    - cron: "37 21 * * *" # vai ao ar às 21:00
+    - cron: "37 20 * * *" # vai ao ar às 20:00
   workflow_dispatch:
     inputs:
       article_id:
@@ -45,6 +43,9 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
       WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
+      # cross-posting do moqueca: nome da página do Facebook / canal do YouTube conectados no WoopSocial (vazio = só Instagram)
+      WOOPSOCIAL_FB_MOQUECA: ${{ vars.WOOPSOCIAL_FB_MOQUECA }}
+      WOOPSOCIAL_YT_MOQUECA: ${{ vars.WOOPSOCIAL_YT_MOQUECA }}
       HYPERFRAMES_NO_TELEMETRY: "1"
       HYPERFRAMES_NO_UPDATE_CHECK: "1"
     steps:
@@ -68,13 +69,11 @@ jobs:
         id: fmt
         run: |
           case "${{ github.event.schedule }}" in
-            "17 7 * * *") v=06:45 f=cartao ;;
-            "7 9 * * *") v=08:30 f=narrado ;;
-            "7 11 * * *") v=10:30 f=cartao ;;
-            "37 14 * * *") v=14:00 f=narrado ;;
-            "7 17 * * *") v=16:30 f=cartao ;;
-            "37 18 * * *") v=18:00 f=narrado ;;
-            "37 21 * * *") v=21:00 f=narrado ;;
+            "37 9 * * *") v=09:00 f=narrado ;;
+            "7 11 * * *") v=10:30 f=narrado ;;
+            "37 13 * * *") v=13:00 f=narrado ;;
+            "7 17 * * *") v=16:30 f=narrado ;;
+            "37 20 * * *") v=20:00 f=narrado ;;
             *) v= f="${{ inputs.formato }}" ;;
           esac
           echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"

@@ -3,7 +3,7 @@
 // Escolha pela linha de comando: --marca correio (padrão: moqueca)
 import { buildComposition as moquecaComposition } from "./composicao.mjs";
 import { buildComposition as correioComposition } from "./composicao-correio.mjs";
-import { ehPolemica, ehCrime, ehServico, ehAcidenteSemMorte, ehForaDaRegiao } from "./regras.mjs";
+import { ehPolemica, ehCrime, ehServico, ehAcidenteSemMorte, ehForaDaRegiao, ehUrgente } from "./regras.mjs";
 
 const norm = (s) =>
   String(s ?? "")
@@ -31,6 +31,37 @@ const FALSOS_SUL = /porto alegre|castelo branco|castelo de (areia|cartas)/g;
 const SUL_RE = new RegExp(`(^|[^a-z0-9])(${TERMOS_SUL.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?=$|[^a-z0-9])`);
 export const citaSul = (texto) => SUL_RE.test(SEM_ACENTO(texto).replace(FALSOS_SUL, " "));
 
+// ---- moqueca: peso por tema, medido em 203 reels (dez/2026; mediana de views) ----
+// chuva/alerta 108, crime 106, interior 107, Grande Vitória 72, política 54, nacional 49,5, serviço/economia 10–14
+const GRANDE_VITORIA = new Set(["vitoria", "vila velha", "serra", "cariacica", "viana", "fundao", "guarapari"].map(norm));
+const CHUVA = /\b(chuva|chuvas|temporal|tempestade|alerta|alagamento|alagad|enchente|inmet|defesa civil|ventania|vendaval|ressaca|granizo|frente fria|calor extremo|onda de calor)/;
+const ECONOMIA = /\b(preco|precos|imposto|tribut|inflac|salario|concurso|ipva|iptu|reforma|pib|juros|dolar|arrecad|orcamento|empreg|vagas?|economia)/;
+const POLITICA = /\b(camara|vereador|prefeit[oa] (anuncia|assina|lanca|inaugura)|secretari[oa]s? (de|do|da)|sessao|projeto de lei|assembleia|deputad|governador|governo do estado|pazolini|casagrande|ricardo ferraco|eleic|partido|mpes|tce)/;
+const MUNICIPIOS_ES = new Set([
+  ...SUL_CIDADES, "Vitória", "Vila Velha", "Serra", "Cariacica", "Viana", "Fundão", "Guarapari", "Afonso Cláudio", "Água Doce do Norte",
+  "Águia Branca", "Alfredo Chaves", "Alto Rio Novo", "Anchieta", "Aracruz", "Baixo Guandu", "Barra de São Francisco", "Boa Esperança",
+  "Brejetuba", "Colatina", "Conceição da Barra", "Conceição do Castelo", "Domingos Martins", "Ecoporanga", "Governador Lindenberg",
+  "Ibatiba", "Ibiraçu", "Itaguaçu", "Itarana", "Jaguaré", "João Neiva", "Laranja da Terra", "Linhares", "Mantenópolis", "Marechal Floriano",
+  "Marilândia", "Montanha", "Mucurici", "Nova Venécia", "Pancas", "Pedro Canário", "Pinheiros", "Ponto Belo", "Rio Bananal",
+  "Santa Leopoldina", "Santa Maria de Jetibá", "Santa Teresa", "São Domingos do Norte", "São Gabriel da Palha", "São Mateus",
+  "São Roque do Canaã", "Sooretama", "Vargem Alta", "Venda Nova do Imigrante", "Vila Pavão", "Vila Valério",
+].map(norm));
+export const ehCidadeES = (city) => MUNICIPIOS_ES.has(norm(city));
+export const ehInteriorES = (a) => !!a.city && ehCidadeES(a.city) && !GRANDE_VITORIA.has(norm(a.city));
+export function pesoMoqueca(a) {
+  const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
+  const nacional = a.category === "brasil";
+  const crime = ehCrime(a);
+  const foraDoES = !!a.city && !ehCidadeES(a.city);
+  let p = (a.relevance ?? 0) + (nacional || foraDoES ? 0 : 2) + (a.city && !foraDoES ? 1 : 0);
+  if (crime || ehUrgente(a) || CHUVA.test(t)) p += 3;
+  if (ehInteriorES(a)) p += 2;
+  if (a.category === "esportes") p += 1;
+  // política só perde ponto quando é institucional; se toca segurança (crime), fica
+  if (ehServico(a) || a.category === "economia" || ECONOMIA.test(t) || (!crime && POLITICA.test(t))) p -= 3;
+  return p;
+}
+
 /** Pedido para seguir: nenhuma legenda do Correio pedia (dez/2026) */
 export const SIGA_CORREIO = "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES.";
 
@@ -55,17 +86,21 @@ export const MARCAS = {
     rankSystem: `Você é o editor de redes sociais do moqueca.news (@moqueca.es), perfil de notícias do Espírito Santo no Instagram.
 Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ganhar seguidores capixabas: o perfil tem que ser
 o lugar onde o ES fica sabendo primeiro do que acontece no estado.
-- Prioridade máxima: assuntos do ES que as pessoas comentam e compartilham — polícia e segurança de repercussão, acidentes,
-  trânsito, Terceira Ponte, BR-101 e BR-262, chuva e clima, preços e bolso, empregos e concursos, obras, praias, casos curiosos,
-  orgulho capixaba, Desportiva, Rio Branco e capixabas no esporte, shows e eventos da Grande Vitória.
-- Notícia nacional só entra se for enorme (todo mundo vai comentar hoje) ou se mudar a vida de quem mora no ES. Na dúvida, prefira a do ES.
+O que os números do perfil mostram (dez/2026): polícia e segurança, chuva e alerta e notícias do interior do ES rendem o dobro;
+serviço, economia, concursos e política institucional quase não são vistos.
+- Prioridade máxima: polícia e segurança de repercussão, chuva, alerta e clima, fatos das cidades do interior (Norte, Serrana, Sul:
+  Linhares, Colatina, São Mateus, Aracruz, Cachoeiro, Domingos Martins...), acidentes graves, BR-101 e BR-262, Terceira Ponte,
+  greves e transporte, casos curiosos, orgulho capixaba, Desportiva, Rio Branco e capixabas no esporte.
+- Política só quando toca segurança ou o dia a dia das pessoas de forma concreta (ex.: novo secretário de Segurança, ônibus parados).
+- Notícia nacional: no máximo 1 por dia, só se for enorme (todo mundo vai comentar hoje) ou alerta de clima para o ES. Na dúvida, prefira a do ES.
 - A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado.
-- Evite: notas burocráticas, agenda institucional, assuntos de nicho e o mesmo fato dos reels já postados, mesmo com outro título.
+- Evite (vão só para o story): concursos, empregos, vagas, preços, impostos, economia, reforma tributária, sessões da Câmara,
+  agenda de prefeito e governador, notas burocráticas, assuntos de nicho e o mesmo fato dos reels já postados, mesmo com outro título.
 Responda em JSON:
 - ids: os IDs, do melhor para o pior.
-- servico: os IDs de serviço e agenda (vagas, cursos, vacinação, inscrições).
+- servico: os IDs de serviço e agenda (vagas, cursos, concursos, vacinação, inscrições, preços).
 - urgentes: fatos graves que acabaram de acontecer no ES. Na maioria das vezes a lista fica vazia.`,
-    /** notícias que podem virar reel desta marca: o ES primeiro; nacional só se for muito forte */
+    /** notícias que podem virar reel desta marca: o ES primeiro, com peso por tema; nacional só se for muito forte */
     async candidatos(sb, desde) {
       const { data, error } = await sb
         .from("articles")
@@ -78,7 +113,7 @@ Responda em JSON:
         .limit(60);
       if (error) throw error;
       const nacional = (a) => a.category === "brasil";
-      const peso = (a) => (a.relevance ?? 0) + (nacional(a) ? 0 : 2) + (a.city ? 1 : 0);
+      const peso = pesoMoqueca;
       return data
         .filter((a) => !a.reel_status)
         .filter((a) => !nacional(a) || (a.relevance ?? 0) >= 9)
@@ -99,6 +134,9 @@ Formato obrigatório:
 Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande clicar em link. Até 700 caracteres.`,
     chamadaCompartilhar: (a) =>
       `📲 Manda pra quem ${a.city ? `mora em ${a.city}` : "é do ES"} e precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.`,
+    siga: "👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.",
+    // Facebook Reels e YouTube Shorts: o nome da conta conectada no WoopSocial (variável do repositório); vazio = só Instagram
+    cruzado: { FACEBOOK: process.env.WOOPSOCIAL_FB_MOQUECA, YOUTUBE: process.env.WOOPSOCIAL_YT_MOQUECA },
     legendaReserva: (a) => {
       const lugar = a.category === "brasil" ? "Brasil" : a.city ? `${a.city} (ES)` : "Espírito Santo";
       const tags = [a.city ? slugTag(a.city) : "", "espiritosanto", "capixaba", "noticiases", "moquecanews"];

@@ -18,19 +18,17 @@ export const VAGAS_NOTICIA = {
 };
 
 /**
- * Grade do moqueca.news (@moqueca.es): 7 notícias (cartão e narrado) e 2 curiosidades capixabas nos mesmos
- * horários nobres do Correio (cada marca posta no próprio perfil, então não disputam a vaga).
+ * Grade do moqueca.news (@moqueca.es), revista com as métricas de dez/2026: o dia com 9 reels teve mediana de 15 views,
+ * e os horários fortes foram 9h–11h, 13h e 16h. Agora são 5 notícias, todas narradas, e 1 curiosidade.
  */
 export const GRADE_MOQUECA = {
-  curiosidade: VAGAS_CURIOSIDADE,
+  curiosidade: ["12:15"],
   noticia: {
-    "06:45": "cartao",
-    "08:30": "narrado",
-    "10:30": "cartao",
-    "14:00": "narrado",
-    "16:30": "cartao",
-    "18:00": "narrado",
-    "21:00": "narrado",
+    "09:00": "narrado",
+    "10:30": "narrado",
+    "13:00": "narrado",
+    "16:30": "narrado",
+    "20:00": "narrado",
   },
 };
 
