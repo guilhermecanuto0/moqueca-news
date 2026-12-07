@@ -28,7 +28,7 @@ const moqueca = marca.id === "moqueca";
 // marcas que geram o próprio reel narrado aqui (moqueca e Vargem Alta Agora); o Correio gera dentro de gerarEPostar
 const NARRADO_PROPRIO = { moqueca: "./narrado-moqueca.mjs", vargem: "./narrado-vargem.mjs" }[marca.id];
 // curiosidades, reel de teste e stories: as duas marcas (o moqueca pode desligar com MOQUECA_CURIOSIDADES=0)
-const COM_CURIOSIDADES = marca.id === "correio" || (moqueca && process.env.MOQUECA_CURIOSIDADES !== "0");
+const COM_CURIOSIDADES = marca.id === "correio" || marca.id === "vargem" || (moqueca && process.env.MOQUECA_CURIOSIDADES !== "0");
 const c = marca.colunas;
 const MIN_GAP_MIN = 50; // evita dois reels colados se o agendador disparar duas vezes
 
@@ -130,7 +130,7 @@ async function rank(list, posted) {
  */
 async function curiosidadesDoDia() {
   const { proximaPauta, narradoPauta, marcarPautaPostada, conferirPautas, baixarPronto, legendaPauta, comprimir } = await import(
-    moqueca ? "./narrado-moqueca.mjs" : "./narrado.mjs"
+    NARRADO_PROPRIO ?? "./narrado.mjs"
   );
   const { publicar, situacaoPost } = await import("./post-reel.mjs");
   // reel de teste recusado depois de agendado: desliga o teste (a pauta volta à fila logo abaixo)
@@ -139,7 +139,7 @@ async function curiosidadesDoDia() {
   // Correio: reel de teste suspenso até uns 300 seguidores (o teste não aparece no perfil, e quase todo o alcance
   // de um perfil novo já vem de quem não segue). Para religar, tire a condição do Correio.
   // moqueca também (dez/2026): 100% do alcance já vem de quem não segue, e com 1 curiosidade por dia ela iria sempre como teste
-  let teste = marca.id === "correio" || moqueca ? false : await testeLigado();
+  let teste = marca.id === "correio" || marca.id === "vargem" || moqueca ? false : await testeLigado();
   const usadas = [];
   for (const vaga of VAGAS_CURIOSIDADE) {
     if (vagasFeitas.includes(vaga)) {

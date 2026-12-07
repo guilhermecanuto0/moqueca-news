@@ -1,21 +1,25 @@
 // Reel NARRADO do Vargem Alta Agora (@vargemaltaagora): notícia de Vargem Alta com roteiro da IA.
 // Mesma máquina do moqueca (foto em tela cheia com cortes, gancho, legenda palavra por palavra), com o visual
-// e a voz do Vargem Alta Agora. Ainda não tem curiosidades nem resumo do dia: só notícia.
+// e a voz do Vargem Alta Agora. Notícia (roteiro da IA) e curiosidade (roteiro checado à mão em pautas/vargem.json,
+// fotos livres em acervo/acervo-vargem.json; "fundo" = arte da marca, para fato sem foto livre).
 // Uso:
 //   node scripts/narrado-vargem.mjs noticia <id-ou-slug> [--no-render]
+//   node scripts/narrado-vargem.mjs pauta <id-da-pauta> [--no-render]
 import "./env.mjs";
-import { cp, mkdir, rm, writeFile } from "fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
 import sharp from "sharp";
+import { createClient } from "@supabase/supabase-js";
 import { getArticle, CATEGORIES } from "./make-reel.mjs";
-import { MARCAS } from "./marcas.mjs";
+import { MARCAS, garantirHashtags } from "./marcas.mjs";
 import { narrar } from "./voz.mjs";
 import { roteiroNarrado } from "./roteiro-narrado.mjs";
 import { buildNarradaVargem } from "./composicao-narrada-vargem.mjs";
 import { inspecionarVideo } from "./banca.mjs";
+import { dia } from "./agenda.mjs";
 export { comprimir } from "./narrado-moqueca.mjs";
 
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -90,7 +94,15 @@ function trilha(build, total) {
   return r.status === 0;
 }
 
-/** Monta e renderiza o reel. Sem a foto da notícia, usa o fundo ilustrativo da marca (ainda não há acervo de Vargem Alta). */
+const acervo = () => readFile(path.join(REELS, "acervo", "acervo-vargem.json"), "utf8").then(JSON.parse);
+export const pautas = () => readFile(path.join(REELS, "pautas", "vargem.json"), "utf8").then(JSON.parse);
+const creditoAcervo = (f) => `Foto: ${f.autor} (${f.licenca.replace(/^Public domain$/i, "domínio público")})`;
+const chaveImagem = (im) => im.url ?? im.arquivo ?? "fundo";
+
+/**
+ * Monta e renderiza o reel. Cada bloco tem a própria imagem: {url} (foto da notícia), {arquivo} (acervo) ou {fundo:true}.
+ * Sem a foto da notícia, usa o fundo ilustrativo da marca.
+ */
 async function renderizar(r, { render = true } = {}) {
   const build = path.join(REELS, "build", `vargem-narrado-${r.chave}`);
   await rm(build, { recursive: true, force: true });
@@ -98,21 +110,33 @@ async function renderizar(r, { render = true } = {}) {
   await cp(path.join(REELS, "template", "assets"), path.join(build, "assets"), { recursive: true });
   await rm(path.join(build, "assets", "fonts-correio"), { recursive: true, force: true });
 
-  let foto;
-  try {
-    foto = await baixarFoto(r.imagem.url);
-  } catch (e) {
-    console.log(`  (foto da notícia indisponível: ${e.message}; usando fundo ilustrativo)`);
-    foto = await fundoIlustrativo();
-    r.imagem = { ...r.imagem, credito: "Imagem ilustrativa" };
+  const arquivos = new Map();
+  for (const b of r.blocos) {
+    const chave = chaveImagem(b.imagem);
+    if (arquivos.has(chave)) continue;
+    let entrada = b.imagem.arquivo;
+    if (!entrada && b.imagem.url) {
+      try {
+        entrada = await baixarFoto(b.imagem.url);
+      } catch (e) {
+        console.log(`  (foto da notícia indisponível: ${e.message}; usando fundo ilustrativo)`);
+        for (const x of r.blocos) if (chaveImagem(x.imagem) === chave) x.imagem = { fundo: true, credito: "Imagem ilustrativa" };
+      }
+    }
+    entrada ??= await fundoIlustrativo();
+    const feitos = await recortes(entrada, path.join(build, "assets", `img${arquivos.size}`));
+    arquivos.set(chave, feitos.map((f) => `assets/${path.basename(f)}`));
   }
-  const imgs = await recortes(foto, path.join(build, "assets", "img0"));
-  const arquivos = imgs.map((f) => `assets/${path.basename(f)}`);
 
   console.log("  narração…");
   const voz = await narrar(r.blocos.map((b) => b.fala), path.join(build, "assets"), VOZ, VELOCIDADE);
-  const blocos = r.blocos.map((b, i) => ({ ...voz.blocos[i], imagens: arquivos, credito: r.imagem.credito, dado: b.dado ?? null }));
-  const base = { gancho: r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao };
+  const blocos = r.blocos.map((b, i) => ({
+    ...voz.blocos[i],
+    imagens: arquivos.get(chaveImagem(b.imagem)) ?? [...arquivos.values()][0],
+    credito: b.imagem.credito ?? "",
+    dado: b.dado ?? null,
+  }));
+  const base = { gancho: r.gancho ?? r.titulo, editoria: r.editoria, lugar: r.lugar, blocos, pergunta: r.pergunta, fontes: r.fontes, duracaoVoz: voz.duracao };
   const { duration } = buildNarradaVargem(base);
   const music = trilha(build, duration);
   await rm(path.join(build, "assets", "music"), { recursive: true, force: true });
@@ -156,21 +180,114 @@ export async function narradoNoticia(idOrSlug, opts) {
       lugar: lugarDe(a),
       fontes: a.source_name ?? "",
       pergunta: roteiro.pergunta,
-      imagem: { url: a.image_url, credito: a.image_credit || (a.source_name ? `Foto: ${a.source_name}` : "") },
-      blocos: roteiro.blocos,
+      blocos: roteiro.blocos.map((b) => ({ ...b, imagem: { url: a.image_url, credito: a.image_credit || (a.source_name ? `Foto: ${a.source_name}` : "") } })),
     },
     opts,
   );
   return { ...feito, article: a, roteiro };
 }
 
+/** Reel narrado de uma curiosidade de Vargem Alta (roteiro escrito e checado à mão) */
+export async function narradoPauta(pauta, opts) {
+  console.log(`▶ narrado (curiosidade, Vargem Alta Agora): ${pauta.titulo}`);
+  const fotos = new Map((await acervo()).map((f) => [f.id, f]));
+  const blocos = pauta.blocos.map((b) => {
+    if (b.imagem === "fundo") return { fala: b.fala, dado: b.dado ?? null, imagem: { fundo: true, credito: "" } };
+    const f = fotos.get(b.imagem);
+    if (!f) throw new Error(`Imagem "${b.imagem}" não está no acervo do Vargem Alta Agora`);
+    return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
+  });
+  const feito = await renderizar(
+    { chave: pauta.id, titulo: pauta.titulo, gancho: pauta.gancho, editoria: pauta.editoria, lugar: pauta.lugar ?? "Vargem Alta", fontes: pauta.fontes, pergunta: pauta.pergunta, blocos },
+    opts,
+  );
+  return { ...feito, pauta, legenda: legendaPauta(pauta) };
+}
+
+/** Legenda da curiosidade: lugar na frente (busca do Instagram), fontes, pedido de compartilhar e de seguir */
+export function legendaPauta(pauta) {
+  const lugar = !pauta.lugar || pauta.lugar === "Vargem Alta" ? "Vargem Alta (ES)" : `${pauta.lugar}, Vargem Alta (ES)`;
+  return [
+    `📍 ${lugar} | ${pauta.titulo}`,
+    "",
+    pauta.blocos[0].fala,
+    "",
+    `${pauta.pergunta} 👇`,
+    "📲 Manda pra quem é de Vargem Alta e não sabia disso.",
+    "👉 Siga @vargemaltaagora e saiba o que acontece na cidade.",
+    "",
+    `Fontes: ${pauta.fontes}. Fotos creditadas no vídeo.`,
+    "",
+    garantirHashtags(pauta.hashtags.map((h) => `#${h}`).join(" "), marca),
+  ].join("\n");
+}
+
+// ---- curiosidades já postadas: arquivo privado no Supabase Storage (bucket "vargem") ----
+const sb = () =>
+  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const BUCKET = "vargem";
+const ESTADO = "pautas-postadas.json";
+
+async function pautasPostadas() {
+  const { data, error } = await sb().storage.from(BUCKET).download(ESTADO);
+  if (error) return {};
+  return JSON.parse(await data.text());
+}
+
+async function salvarPostadas(atual) {
+  const s = sb().storage;
+  if ((await s.getBucket(BUCKET)).error) await s.createBucket(BUCKET, { public: false });
+  const { error } = await s.from(BUCKET).upload(ESTADO, Buffer.from(JSON.stringify(atual, null, 1)), { contentType: "application/json", upsert: true });
+  if (error) console.warn("  (não salvou o estado das pautas:", error.message + ")");
+}
+
+export async function marcarPautaPostada(id, postId, quando = new Date(), vaga = null) {
+  const atual = await pautasPostadas();
+  atual[id] = { postado_em: quando.toISOString(), post: postId, ...(vaga && { vaga }) };
+  await salvarPostadas(atual);
+}
+
+/** Devolve à fila as pautas que o Instagram recusou (7 dias) e diz quais vagas de hoje já têm curiosidade */
+export async function conferirPautas(situacao, { gravar = true } = {}) {
+  const feitas = await pautasPostadas();
+  let mudou = false;
+  for (const [id, p] of Object.entries(feitas)) {
+    if (!p.post || Date.now() - new Date(p.postado_em) > 7 * 864e5) continue;
+    if ((await situacao(p.post)) !== "FAILED") continue;
+    console.log(`Pauta "${id}" falhou no Instagram: volta para a fila.`);
+    delete feitas[id];
+    mudou = true;
+  }
+  if (mudou && gravar) await salvarPostadas(feitas);
+  return { vagasFeitas: Object.values(feitas).filter((p) => p.vaga && dia(new Date(p.postado_em)) === dia()).map((p) => p.vaga) };
+}
+
+/** Próxima pauta: a marcada para hoje primeiro; com data futura espera; sem data sai na ordem do arquivo */
+export async function proximaPauta(fora = []) {
+  const [lista, feitas] = await Promise.all([pautas(), pautasPostadas()]);
+  const livres = lista.filter((p) => !feitas[p.id] && !fora.includes(p.id));
+  return livres.find((p) => p.data === dia()) ?? livres.find((p) => !p.data || p.data < dia()) ?? null;
+}
+
+/** Sem vídeos adiantados: a curiosidade é gerada na própria execução */
+export const baixarPronto = async () => null;
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const [cmd, id] = process.argv.slice(2).filter((x) => !x.startsWith("--"));
-  if (cmd !== "noticia" || !id) {
-    console.error("Uso: node scripts/narrado-vargem.mjs noticia <id-ou-slug> [--no-render]");
+  if (!["noticia", "pauta"].includes(cmd) || !id) {
+    console.error("Uso: node scripts/narrado-vargem.mjs noticia|pauta <id> [--no-render]");
     process.exit(1);
   }
-  narradoNoticia(id, { render: !process.argv.includes("--no-render") }).catch((e) => {
+  const opts = { render: !process.argv.includes("--no-render") };
+  const fazer =
+    cmd === "pauta"
+      ? pautas().then((l) => {
+          const p = l.find((x) => x.id === id);
+          if (!p) throw new Error(`Pauta "${id}" não existe em pautas/vargem.json`);
+          return narradoPauta(p, opts).then((f) => console.log("\nLegenda:\n" + f.legenda));
+        })
+      : narradoNoticia(id, opts);
+  fazer.catch((e) => {
     console.error("✖", e.message);
     process.exit(1);
   });

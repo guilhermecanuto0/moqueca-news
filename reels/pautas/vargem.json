@@ -1,0 +1,182 @@
+[
+ {
+  "id": "marmore-1957",
+  "editoria": "Curiosidade",
+  "titulo": "O mármore capixaba nasceu aqui",
+  "lugar": "Prosperidade",
+  "fontes": "Prefeitura de Vargem Alta (Perfil Histórico) e Decreto federal 47.008/1959",
+  "pergunta": "Você sabia dessa? Conta aqui.",
+  "hashtags": ["vargemalta", "prosperidade", "marmore", "rochasornamentais", "historiacapixaba", "curiosidades"],
+  "blocos": [
+   { "fala": "O primeiro bloco de mármore do Espírito Santo saiu de Prosperidade.", "imagem": "horizonte", "dado": { "tipo": "numero", "valor": "1957", "rotulo": "primeiro bloco de mármore do ES" } },
+   { "fala": "Foi em 1957, na região que hoje é Vargem Alta. Na época, a área ainda pertencia a Cachoeiro.", "imagem": "fundo" },
+   { "fala": "Segundo a prefeitura, esse bloco abriu a fase das rochas ornamentais no estado.", "imagem": "boa-esperanca" },
+   { "fala": "Manda pra quem trabalha com mármore e não sabia disso.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "emancipacao-87",
+  "editoria": "Curiosidade",
+  "titulo": "87% votaram pela cidade",
+  "lugar": "Vargem Alta",
+  "fontes": "Assembleia Legislativa do ES (Lei 4.063/1988), IBGE e Prefeitura de Vargem Alta",
+  "pergunta": "Sua família votou no plebiscito? Conta aqui.",
+  "hashtags": ["vargemalta", "vargemaltaes", "emancipacao", "historiacapixaba", "curiosidades"],
+  "blocos": [
+   { "fala": "Vargem Alta foi distrito de Cachoeiro por mais de 50 anos.", "imagem": "horizonte", "dado": { "tipo": "numero", "valor": "1933", "rotulo": "já era distrito de Cachoeiro" } },
+   { "fala": "Em março de 1988, um plebiscito decidiu a separação: segundo a prefeitura, 87% votaram a favor.", "imagem": "fundo", "dado": { "tipo": "numero", "valor": "87%", "rotulo": "votos pela emancipação" } },
+   { "fala": "A lei estadual que criou o município saiu em maio de 1988, e a cidade foi instalada em 1º de janeiro de 1989.", "imagem": "boa-esperanca" },
+   { "fala": "Manda pra quem lembra dessa votação.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "pedra-fronteira",
+  "editoria": "Curiosidade",
+  "titulo": "Uma pedra marca nossa divisa",
+  "lugar": "Vargem Alta",
+  "fontes": "Assembleia Legislativa do ES (Lei 4.063/1988, art. 3º) e Iema",
+  "pergunta": "Já subiu até o Frade e a Freira? Conta aqui.",
+  "hashtags": ["vargemalta", "fradeeafreira", "monumentonatural", "sulcapixaba", "curiosidades"],
+  "blocos": [
+   { "fala": "A divisa de Vargem Alta com Itapemirim passa por uma pedra famosa.", "imagem": "frade-freira-vertical" },
+   { "fala": "A lei que criou o município usa a pedra do Frade e a pedra do Colégio como marcos: a linha reta entre as duas é o limite.", "imagem": "frade-freira-serra" },
+   { "fala": "O Frade faz parte do monumento natural O Frade e a Freira, que Vargem Alta divide com os vizinhos.", "imagem": "frade-freira" },
+   { "fala": "Manda pra quem sempre vê essa pedra na estrada.", "imagem": "frade-freira-vertical" }
+  ]
+ },
+ {
+  "id": "inventor-cafe",
+  "editoria": "Gente da cidade",
+  "titulo": "Da lavoura de café ao Vale do Silício",
+  "lugar": "Vargem Alta",
+  "fontes": "Fapes e Folha Vitória",
+  "pergunta": "Conhece o Anatalício? Deixa um recado pra ele.",
+  "hashtags": ["vargemalta", "cafe", "inovacao", "inventor", "cafeicultura", "orgulhocapixaba"],
+  "blocos": [
+   { "fala": "Um cafeicultor de Vargem Alta inventou uma máquina que limpa café.", "imagem": "horizonte" },
+   { "fala": "Anatalício dos Reis Silva teve pneumonia agravada pela poeira do café. Com apoio do Ifes e da Fapes, criou uma máquina portátil.", "imagem": "fundo", "dado": { "tipo": "numero", "valor": "+400 kg", "rotulo": "de café limpo por hora" } },
+   { "fala": "Ele ganhou três prêmios internacionais e foi um dos seis inventores do mundo convidados para um festival no Vale do Silício.", "imagem": "boa-esperanca", "dado": { "tipo": "numero", "valor": "6", "rotulo": "inventores do mundo convidados" } },
+   { "fala": "Manda pra quem planta café em Vargem Alta.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "suica-capixaba",
+  "editoria": "Curiosidade",
+  "titulo": "A Suíça Capixaba tem prova técnica",
+  "lugar": "Vargem Alta",
+  "fontes": "Incaper (PROATER Vargem Alta)",
+  "pergunta": "Qual o mês mais frio que você já passou aqui?",
+  "hashtags": ["vargemalta", "suicacapixaba", "clima", "frio", "montanhascapixabas", "curiosidades"],
+  "blocos": [
+   { "fala": "O apelido de Suíça Capixaba tem explicação técnica.", "imagem": "horizonte" },
+   { "fala": "Segundo o Incaper, o clima de Vargem Alta é temperado, do tipo Cfb, com média anual de 20,8 graus.", "imagem": "boa-esperanca", "dado": { "tipo": "numero", "valor": "20,8 °C", "rotulo": "média anual" } },
+   { "fala": "Julho é o mês mais frio, com média de 17,6 graus. E chovem cerca de 1.600 milímetros por ano.", "imagem": "fundo", "dado": { "tipo": "numero", "valor": "17,6 °C", "rotulo": "média de julho" } },
+   { "fala": "Manda pra quem acha que o Espírito Santo só tem calor.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "cinco-distritos",
+  "editoria": "Curiosidade",
+  "titulo": "Nasceu com 2 distritos, hoje tem 5",
+  "lugar": "Vargem Alta",
+  "fontes": "IBGE (histórico do município)",
+  "pergunta": "De qual distrito você é? Conta aqui.",
+  "hashtags": ["vargemalta", "jacigua", "prosperidade", "altocastelinho", "saojosedefruteiras", "curiosidades"],
+  "blocos": [
+   { "fala": "Vargem Alta nasceu com só dois distritos: a sede e Jaciguá.", "imagem": "matriz-jacigua", "dado": { "tipo": "lista", "itens": ["Vargem Alta", "Jaciguá"] } },
+   { "fala": "Entre 1997 e 1998, ganhou mais três: São José de Fruteiras, Prosperidade e Alto Castelinho.", "imagem": "boa-esperanca", "dado": { "tipo": "lista", "itens": ["São José de Fruteiras", "Prosperidade", "Alto Castelinho"] } },
+   { "fala": "Hoje, segundo o IBGE, são cinco distritos.", "imagem": "horizonte", "dado": { "tipo": "numero", "valor": "5", "rotulo": "distritos" } },
+   { "fala": "Manda pra alguém do seu distrito.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "culinaria-suina",
+  "editoria": "Orgulho da cidade",
+  "titulo": "Capital Capixaba da Culinária Suína",
+  "lugar": "Vargem Alta",
+  "fontes": "Assembleia Legislativa do ES, via O Presente Rural (13/11/2024)",
+  "pergunta": "Qual o melhor prato de porco da cidade? Conta aqui.",
+  "hashtags": ["vargemalta", "culinariasuina", "suinocultura", "torresmo", "gastronomiacapixaba"],
+  "blocos": [
+   { "fala": "Vargem Alta tem um título oficial: Capital Capixaba da Culinária Suína.", "imagem": "horizonte" },
+   { "fala": "A Assembleia Legislativa aprovou o título em outubro de 2024.", "imagem": "fundo", "dado": { "tipo": "numero", "valor": "2024", "rotulo": "ano do título" } },
+   { "fala": "Segundo a associação do setor, o município responde por 11% da produção de suínos do Espírito Santo.", "imagem": "boa-esperanca", "dado": { "tipo": "numero", "valor": "11%", "rotulo": "da produção suína do ES" } },
+   { "fala": "Manda pra quem não dispensa um torresmo.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "trem-leopoldina",
+  "editoria": "Curiosidade",
+  "titulo": "O trem que criou os povoados",
+  "lugar": "Jaciguá",
+  "fontes": "IBGE (histórico do município) e Prefeitura de Vargem Alta",
+  "pergunta": "Alguém da sua família trabalhou na ferrovia?",
+  "hashtags": ["vargemalta", "jacigua", "ferrovia", "leopoldina", "historiacapixaba", "curiosidades"],
+  "blocos": [
+   { "fala": "Muitos povoados de Vargem Alta nasceram por causa de um trem.", "imagem": "pontilhao-jacigua" },
+   { "fala": "Segundo o IBGE, a Estrada de Ferro Leopoldina cruza o território e formou núcleos de moradores ao longo da linha.", "imagem": "pontilhao-jacigua" },
+   { "fala": "Em Jaciguá, o pontilhão ferroviário é uma das marcas desse tempo.", "imagem": "igreja-jacigua" },
+   { "fala": "Manda pra quem mora perto da linha do trem.", "imagem": "pontilhao-jacigua" }
+  ]
+ },
+ {
+  "id": "presepio-jacigua",
+  "editoria": "Curiosidade",
+  "titulo": "Um presépio que se mexe desde 1956",
+  "lugar": "Jaciguá",
+  "fontes": "Tribuna Online (25/09/2024)",
+  "pergunta": "Já visitou o presépio de Jaciguá? Conta aqui.",
+  "hashtags": ["vargemalta", "jacigua", "presepio", "natal", "turismoes", "curiosidades"],
+  "blocos": [
+   { "fala": "Jaciguá guarda um presépio que se mexe desde 1956.", "imagem": "matriz-jacigua", "dado": { "tipo": "numero", "valor": "1956", "rotulo": "ano do presépio" } },
+   { "fala": "Foi criado pelo padre salesiano Agostinho Bastianello, com cerca de 130 figuras móveis.", "imagem": "igreja-jacigua", "dado": { "tipo": "numero", "valor": "130", "rotulo": "figuras móveis" } },
+   { "fala": "As cenas vão do nascimento à ressurreição de Jesus, e a visita é gratuita.", "imagem": "matriz-jacigua" },
+   { "fala": "Manda pra quem vai passear com a família neste Natal.", "imagem": "matriz-jacigua" }
+  ]
+ },
+ {
+  "id": "dois-rios",
+  "editoria": "Natureza",
+  "titulo": "Dois rios nascem em Vargem Alta",
+  "lugar": "Vargem Alta",
+  "fontes": "Incaper (PROATER Vargem Alta)",
+  "pergunta": "Você conhece alguma nascente na sua comunidade?",
+  "hashtags": ["vargemalta", "rionovo", "riofruteiras", "nascentes", "meioambiente", "curiosidades"],
+  "blocos": [
+   { "fala": "Dois rios capixabas nascem em Vargem Alta: o Rio Novo e o Rio Fruteiras.", "imagem": "horizonte", "dado": { "tipo": "lista", "itens": ["Rio Novo", "Rio Fruteiras"] } },
+   { "fala": "Segundo o Incaper, mais da metade das propriedades rurais do município tem mata preservada.", "imagem": "boa-esperanca", "dado": { "tipo": "numero", "valor": "51%", "rotulo": "das propriedades com mata" } },
+   { "fala": "Cuidar das nascentes aqui é cuidar da água de quem mora rio abaixo.", "imagem": "fundo" },
+   { "fala": "Manda pra quem tem nascente na propriedade.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "saira-apunhalada",
+  "editoria": "Natureza",
+  "titulo": "Uma ave que só existe por aqui",
+  "lugar": "Vargem Alta",
+  "fontes": "Tribuna Online (2023 e 2024)",
+  "pergunta": "Já viu uma saíra-apunhalada? Conta aqui.",
+  "hashtags": ["vargemalta", "sairaapunhalada", "aves", "observacaodeaves", "reservakaetes", "natureza"],
+  "blocos": [
+   { "fala": "Uma ave ameaçada, encontrada só nas montanhas capixabas, vive aqui perto.", "imagem": "horizonte" },
+   { "fala": "É a saíra-apunhalada. A Reserva Kaetés, entre Vargem Alta e Castelo, protege a espécie desde 2020.", "imagem": "fundo" },
+   { "fala": "A reserva registra mais de 360 espécies de aves e tem uma torre de observação de 37 metros.", "imagem": "boa-esperanca", "dado": { "tipo": "numero", "valor": "360+", "rotulo": "espécies de aves" } },
+   { "fala": "Manda pra quem gosta de observar passarinho.", "imagem": "horizonte" }
+  ]
+ },
+ {
+  "id": "igreja-centenaria",
+  "editoria": "Curiosidade",
+  "titulo": "A igreja de Jaciguá passou dos 100",
+  "lugar": "Jaciguá",
+  "fontes": "Tribuna Online (25/09/2024)",
+  "pergunta": "Casou ou foi batizado nessa igreja? Conta aqui.",
+  "hashtags": ["vargemalta", "jacigua", "igreja", "saojoaobatista", "fe", "historiacapixaba"],
+  "blocos": [
+   { "fala": "A Igreja São João Batista, em Jaciguá, já passou dos 100 anos.", "imagem": "matriz-jacigua" },
+   { "fala": "O centenário foi completado em 2023.", "imagem": "igreja-jacigua", "dado": { "tipo": "numero", "valor": "100", "rotulo": "anos em 2023" } },
+   { "fala": "É um dos cartões-postais do distrito, ao lado do presépio mecânico.", "imagem": "matriz-jacigua" },
+   { "fala": "Manda pra quem é de Jaciguá.", "imagem": "matriz-jacigua" }
+  ]
+ }
+]

@@ -37,7 +37,7 @@ export const GRADE_MOQUECA = {
  * então são só 3 vagas, nos horários de quem mora no interior (cedo, almoço e começo da noite). Vaga sem notícia fica vazia.
  */
 export const GRADE_VARGEM = {
-  curiosidade: [],
+  curiosidade: ["12:15"],
   noticia: {
     "07:30": "narrado",
     "12:30": "narrado",
