@@ -31,7 +31,7 @@ function pontuar(texto, palavras) {
  * @param {string} dir pasta de saída (recebe narracao.wav)
  * @returns {Promise<{arquivo:string, duracao:number, blocos:{inicio:number, fim:number, palavras:{w:string,s:number,e:number}[]}[]}>}
  */
-export async function narrar(falas, dir, voz = VOZ_PADRAO, velocidade = VELOCIDADE) {
+export async function narrar(falas, dir, voz = VOZ_PADRAO, velocidade = VELOCIDADE, tom = "") {
   const tmp = path.join(dir, "voz");
   await mkdir(tmp, { recursive: true });
   const blocos = [];
@@ -44,7 +44,7 @@ export async function narrar(falas, dir, voz = VOZ_PADRAO, velocidade = VELOCIDA
     await writeFile(txt, falas[i]);
     let ok = false;
     for (let tentativa = 0; tentativa < 3 && !ok; tentativa++) {
-      const r = spawnSync("python3", [path.join(HERE, "voz_edge.py"), txt, mp3, js, voz, velocidade], { encoding: "utf8" });
+      const r = spawnSync("python3", [path.join(HERE, "voz_edge.py"), txt, mp3, js, voz, velocidade, tom], { encoding: "utf8" });
       ok = r.status === 0;
       if (!ok) console.warn(`  (voz falhou no bloco ${i + 1}: ${(r.stderr || "").trim().split("\n").pop()})`);
     }

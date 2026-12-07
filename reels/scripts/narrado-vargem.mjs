@@ -25,9 +25,11 @@ export { comprimir } from "./narrado-moqueca.mjs";
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const marca = MARCAS.vargem;
 const UA = { "User-Agent": "VargemAltaAgoraBot/1.0 (reels de notícias de Vargem Alta; Instagram @vargemaltaagora)" };
-// voz própria: o Correio usa Antonio e o moqueca, Francisca
-const VOZ = process.env.VARGEM_VOZ || "pt-BR-ThalitaMultilingualNeural";
-const VELOCIDADE = process.env.VARGEM_VOZ_VELOCIDADE || "+12%";
+// Francisca, mais grave e mais calma que a do moqueca (Francisca +18%). A Thalita (multilíngue) puxava nomes
+// para sotaque estrangeiro ("Mari Fernandez", "Vargem Alta"); o edge-tts só tem 3 vozes nativas do Brasil.
+const VOZ = process.env.VARGEM_VOZ || "pt-BR-FranciscaNeural";
+const VELOCIDADE = process.env.VARGEM_VOZ_VELOCIDADE || "+10%";
+const TOM = process.env.VARGEM_VOZ_TOM || "-4Hz";
 
 const SYSTEM = `Você é a locutora do Vargem Alta Agora (@vargemaltaagora), perfil de notícias de Vargem Alta (ES) no Instagram.
 Tom profissional e atual: claro, sóbrio, verbo no presente, como uma repórter local que conhece a cidade. Sem gíria e sem exagero.
@@ -129,7 +131,7 @@ async function renderizar(r, { render = true } = {}) {
   }
 
   console.log("  narração…");
-  const voz = await narrar(r.blocos.map((b) => b.fala), path.join(build, "assets"), VOZ, VELOCIDADE);
+  const voz = await narrar(r.blocos.map((b) => b.fala), path.join(build, "assets"), VOZ, VELOCIDADE, TOM);
   const blocos = r.blocos.map((b, i) => ({
     ...voz.blocos[i],
     imagens: arquivos.get(chaveImagem(b.imagem)) ?? [...arquivos.values()][0],
