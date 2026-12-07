@@ -65,9 +65,21 @@ const MODELOS = [
   ]),
 ];
 
+/**
+ * Fontes do Vargem Alta Agora usam a chave grátis própria (GEMINI_API_KEY_VARGEM), para não gastar a cota do moqueca
+ * e do Correio. Sem ela, usam a chave principal.
+ */
+let clientVargem: GoogleGenAI | null = null;
+function clienteDaFonte(item: FeedItem): GoogleGenAI {
+  const vargem = process.env.GEMINI_API_KEY_VARGEM;
+  if (vargem && (item.source.local === "vargem" || item.source.formato === "prefeitura-vargem-alta"))
+    return (clientVargem ??= new GoogleGenAI({ apiKey: vargem, apiVersion: "v1beta" }));
+  return (client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" }));
+}
+
 export async function rewriteWithAI(item: FeedItem, sourceText: string): Promise<Rewrite | null> {
   if (!aiEnabled()) return null;
-  client ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: "v1beta" });
+  const client = clienteDaFonte(item);
 
   const prompt = buildPrompt(item, sourceText);
   // Tenta o modelo configurado e, se estiver sobrecarregado, os alternativos

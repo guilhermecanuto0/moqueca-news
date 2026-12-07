@@ -29,7 +29,8 @@ jobs:
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # chave grátis própria do Vargem (outra conta Google), para não gastar a cota do moqueca e do Correio; sem ela, a principal
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_VARGEM || secrets.GEMINI_API_KEY }}
       GEMINI_MODELS: gemini-2.5-flash-lite,gemini-2.5-flash
       WOOPSOCIAL_API_KEY: ${{ secrets.WOOPSOCIAL_API_KEY }}
       WOOPSOCIAL_IG_VARGEM: vargemaltaagora
