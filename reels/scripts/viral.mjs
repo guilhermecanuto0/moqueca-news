@@ -14,7 +14,7 @@ const sb = () =>
   createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 // cada marca guarda o próprio estado; sem "--marca moqueca" na linha de comando, é o Correio (como sempre foi)
 const MARCA_ARG = process.argv.includes("--marca") ? process.argv[process.argv.indexOf("--marca") + 1] : null;
-const BUCKET = MARCA_ARG === "moqueca" ? "moqueca" : "correio";
+const BUCKET = ["moqueca", "vargem"].includes(MARCA_ARG) ? MARCA_ARG : "correio";
 const ARQ = "alcance.json";
 
 async function ler() {

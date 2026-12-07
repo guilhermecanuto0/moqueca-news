@@ -25,6 +25,8 @@ const VAGAS_CURIOSIDADE = GRADE.curiosidade;
 const VAGAS_NOTICIA = GRADE.noticia;
 if (VAGA && !VAGAS_NOTICIA[VAGA]) throw new Error(`Vaga desconhecida: ${VAGA}`);
 const moqueca = marca.id === "moqueca";
+// marcas que geram o próprio reel narrado aqui (moqueca e Vargem Alta Agora); o Correio gera dentro de gerarEPostar
+const NARRADO_PROPRIO = { moqueca: "./narrado-moqueca.mjs", vargem: "./narrado-vargem.mjs" }[marca.id];
 // curiosidades, reel de teste e stories: as duas marcas (o moqueca pode desligar com MOQUECA_CURIOSIDADES=0)
 const COM_CURIOSIDADES = marca.id === "correio" || (moqueca && process.env.MOQUECA_CURIOSIDADES !== "0");
 const c = marca.colunas;
@@ -258,10 +260,10 @@ async function storiesDaNoite() {
   }
 }
 
-/** Reel narrado do moqueca: gerado aqui; se a voz falhar, sai como cartão */
+/** Reel narrado do moqueca e do Vargem: gerado aqui; se a voz falhar, o moqueca sai como cartão (o Vargem não tem cartão) */
 async function videoNarradoMoqueca(id) {
   try {
-    const { narradoNoticia, comprimir } = await import("./narrado-moqueca.mjs");
+    const { narradoNoticia, comprimir } = await import(NARRADO_PROPRIO);
     return comprimir((await narradoNoticia(id)).out);
   } catch (e) {
     console.warn(`  (narrado falhou: ${e.message.slice(0, 200)}; seguindo com o cartão)`);
@@ -332,6 +334,12 @@ async function main() {
         const video = FORMATO === "narrado" ? await videoNarradoMoqueca(a.id) : undefined;
         feito = await gerarEPostar(a.id, { marca, formato: "cartao", video, quando });
         await (await import("./narrado-moqueca.mjs")).guardarVideo(feito.postId, feito.video);
+      } else if (marca.id === "vargem") {
+        // Vargem Alta Agora: só narrado; sem vídeo (foto ou voz falhou), tenta a próxima notícia
+        await setReelStatus(a.id, "gerando", {}, marca);
+        const video = await videoNarradoMoqueca(a.id);
+        if (!video) throw new Error("reel narrado não saiu");
+        feito = await gerarEPostar(a.id, { marca, formato: "cartao", video, quando });
       } else feito = await gerarEPostar(a.id, { status: true, marca, formato: FORMATO === "cartao" ? "cartao" : "narrado", quando });
       // notícia de impacto também vai para o story de quem segue (até 2 por dia)
       const destaque = r.urgentes.has(a.id) || ehUrgente(a) || (a.relevance ?? 0) >= 9;

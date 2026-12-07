@@ -7,8 +7,12 @@ export interface Source {
   name: string;
   url: string;
   region: "es" | "brasil";
-  /** "correio": fonte local usada só nos reels do Correio do Itabira (não publica no site) */
+  /** "correio": fonte local usada só nos reels (Correio do Itabira e Vargem Alta Agora); não publica no site */
   only?: "correio";
+  /** "vargem": só segue o item que é de Vargem Alta (fontes do Vargem Alta Agora) */
+  local?: "vargem";
+  /** "prefeitura-vargem-alta": a lista de notícias do site da prefeitura vem em JSON, não em RSS */
+  formato?: "prefeitura-vargem-alta";
 }
 
 export function imageCredit(sourceName: string) {
@@ -59,6 +63,30 @@ const escapar = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const CORREIO_RE = new RegExp(`(^|[^\\p{L}])(${CORREIO_TERMOS.map(escapar).join("|")})(?=$|[^\\p{L}])`, "u");
 export function interessaAoCorreio(texto: string) {
   return CORREIO_RE.test(texto.toLowerCase().replace(FALSOS_SUL, " "));
+}
+
+/**
+ * Fontes do Vargem Alta Agora (@vargemaltaagora). Em dez/2026 só 1 de 1.207 notícias coletadas era de Vargem Alta:
+ * a cidade precisa das próprias fontes. Guardadas com status "correio" (reels, nunca o site): servem ao Vargem e ao Correio.
+ * conexaoes.com.br é o veículo que mais publica sobre a cidade (o RSS traz só os 15 últimos itens).
+ */
+export const VARGEM_SOURCES: Source[] = [
+  { name: "Conexão ES", url: "https://www.conexaoes.com.br/rss.xml", region: "es", only: "correio", local: "vargem" },
+  {
+    name: "Prefeitura de Vargem Alta",
+    url: "https://www.vargemalta.es.gov.br/noticia/get_post/0/10",
+    region: "es",
+    only: "correio",
+    formato: "prefeitura-vargem-alta",
+  },
+  { name: "Montanhas Capixabas", url: "https://www.montanhascapixabas.com.br/feed/", region: "es", only: "correio", local: "vargem" },
+  { name: "Aqui Notícias", url: "https://www.aquinoticias.com/feed/", region: "es", only: "correio", local: "vargem" },
+];
+
+/** O item é de Vargem Alta? (cidade, gentílico ou distrito com nome que não existe em outro lugar) */
+const VARGEM_RE = /vargem alta|vargem-altense|vargemaltense|jacigu[aá]/i;
+export function interessaAoVargem(texto: string) {
+  return VARGEM_RE.test(texto);
 }
 
 /** Só considera notícias publicadas nas últimas X horas */

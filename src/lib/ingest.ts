@@ -1,6 +1,6 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { SOURCES, CORREIO_SOURCES, MAX_AGE_HOURS, imageCredit, interessaAoCorreio, type Source } from "./sources";
+import { SOURCES, CORREIO_SOURCES, VARGEM_SOURCES, MAX_AGE_HOURS, imageCredit, interessaAoCorreio, interessaAoVargem, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
 import { classify } from "./classify";
@@ -44,7 +44,34 @@ function firstImg(html: string): string | null {
   return m && !/logo|ebc\.(png|gif)|1px/i.test(m[1]) ? m[1] : null;
 }
 
+/** Site da Prefeitura de Vargem Alta: a lista de notícias vem em JSON (id, titulo, chamada, conteudo, publicacao, capa) */
+async function fetchPrefeituraVargemAlta(source: Source): Promise<FeedItem[]> {
+  const BASE = "https://www.vargemalta.es.gov.br/";
+  const lista = JSON.parse(await fetchText(source.url)) as Record<string, string | null>[];
+  const html = (s: string) =>
+    s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+  const absoluta = (u: string | null | undefined) => (!u || u === "None" ? null : /^https?:/i.test(u) ? u : BASE + u.replace(/^\//, ""));
+  const slug = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "-").toLowerCase();
+  return lista
+    .filter((it) => it.status === "1" && it.id && it.titulo)
+    .map((it) => {
+      const contentHtml = html(it.conteudo ?? "").replace(/src="\//g, `src="${BASE}`);
+      return {
+        source,
+        title: stripHtml(it.titulo!),
+        link: `${BASE}noticia/ler/${it.id}/${slug(it.titulo!)}`,
+        summary: stripHtml(it.chamada || contentHtml).slice(0, 600),
+        contentHtml,
+        // horário de Brasília
+        publishedAt: it.publicacao ? new Date(`${it.publicacao.replace(" ", "T")}-03:00`) : null,
+        image: absoluta(it.capa) ?? firstImg(contentHtml),
+        feedCategories: ["Vargem Alta"],
+      };
+    });
+}
+
 export async function fetchFeed(source: Source): Promise<FeedItem[]> {
+  if (source.formato === "prefeitura-vargem-alta") return fetchPrefeituraVargemAlta(source);
   const xml = parser.parse(await fetchText(source.url));
   const items = asArray(xml?.rss?.channel?.item);
   return items.map((it: Record<string, unknown>) => {
@@ -122,11 +149,14 @@ const AUTO_PUBLISH = process.env.AUTO_PUBLISH !== "0";
 
 /** Fontes locais do Correio do Itabira: quantas notícias novas por rodada (fora a cota do Moqueca). São 8 reels de notícia por dia. */
 const CORREIO_MAX_PER_RUN = Number(process.env.CORREIO_MAX_PER_RUN) || 7;
+/** Fontes do Vargem Alta Agora: quantas notícias novas de Vargem Alta por rodada (a cidade tem ~2 por dia) */
+const VARGEM_MAX_PER_RUN = Number(process.env.VARGEM_MAX_PER_RUN) || 3;
 
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
   await ingestSources(SOURCES, maxPerRun, result);
   if (CORREIO_MAX_PER_RUN > 0) await ingestSources(CORREIO_SOURCES, CORREIO_MAX_PER_RUN, result);
+  if (VARGEM_MAX_PER_RUN > 0) await ingestSources(VARGEM_SOURCES, VARGEM_MAX_PER_RUN, result);
   return result;
 }
 
@@ -142,7 +172,11 @@ async function ingestSources(sources: Source[], maxPerRun: number, result: Inges
     }
     const fresh = f.value
       .filter((it) => it.title && it.link && it.publishedAt && it.publishedAt.getTime() >= cutoff)
-      .filter((it) => it.source.only !== "correio" || interessaAoCorreio(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`))
+      .filter((it) =>
+        it.source.local === "vargem"
+          ? interessaAoVargem(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`)
+          : it.source.formato || it.source.only !== "correio" || interessaAoCorreio(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`),
+      )
       .sort((a, b) => b.publishedAt!.getTime() - a.publishedAt!.getTime());
     result.skipped += f.value.length - fresh.length;
     groups.push(fresh);

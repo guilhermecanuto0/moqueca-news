@@ -32,10 +32,24 @@ export const GRADE_MOQUECA = {
   },
 };
 
+/**
+ * Grade do Vargem Alta Agora (@vargemaltaagora): as fontes trazem ~2 notícias de Vargem Alta por dia (dez/2026),
+ * então são só 3 vagas, nos horários de quem mora no interior (cedo, almoço e começo da noite). Vaga sem notícia fica vazia.
+ */
+export const GRADE_VARGEM = {
+  curiosidade: [],
+  noticia: {
+    "07:30": "narrado",
+    "12:30": "narrado",
+    "19:00": "narrado",
+  },
+};
+
 /** Grade de cada marca */
 export const GRADES = {
   correio: { curiosidade: VAGAS_CURIOSIDADE, noticia: VAGAS_NOTICIA },
   moqueca: GRADE_MOQUECA,
+  vargem: GRADE_VARGEM,
 };
 
 /** Dia em Brasília, AAAA-MM-DD */

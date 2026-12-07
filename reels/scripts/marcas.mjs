@@ -62,6 +62,20 @@ export function pesoMoqueca(a) {
   return p;
 }
 
+/** Vargem Alta Agora: pedido para seguir, igual em toda legenda */
+export const SIGA_VARGEM = "👉 Siga @vargemaltaagora e saiba o que acontece na cidade.";
+const CHUVA_VA = /\b(chuva|chuvas|temporal|alerta|alagamento|enchente|deslizamento|defesa civil|granizo|ventania|raios)/;
+/** Peso das notícias de Vargem Alta: o que costuma render em perfil local (polícia, chuva, conflito) sobe; serviço desce */
+export function pesoVargem(a) {
+  const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
+  let p = a.relevance ?? 0;
+  if (ehCrime(a) || ehUrgente(a) || CHUVA_VA.test(t)) p += 3;
+  if (ehPolemica(a)) p += 3;
+  if (/\bes-164\b|acidente|morre|morte/.test(t)) p += 2;
+  if (ehServico(a)) p -= 4;
+  return p;
+}
+
 /** Pedido para seguir: nenhuma legenda do Correio pedia (dez/2026) */
 export const SIGA_CORREIO = "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES.";
 
@@ -230,6 +244,75 @@ Além do 📲 e do 👉, no máximo um emoji em todo o texto, e só se informar 
       return `${a.title.toUpperCase()}\n\n${a.subtitle}\n\n📲 Manda pra quem precisa saber disso.\n${SIGA_CORREIO}\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
     },
   },
+};
+
+/**
+ * Vargem Alta Agora (@vargemaltaagora): só Vargem Alta (ES), do centro aos distritos. Tom profissional e atual.
+ * Identidade: verde-serra, manchete em serifa, ponto vermelho do "agora" (manual em vargem-alta-agora/manual.html).
+ * As notícias vêm das fontes de VARGEM_SOURCES (src/lib/sources.ts) e de qualquer outra fonte que cite a cidade.
+ */
+MARCAS.vargem = {
+  id: "vargem",
+  nome: "Vargem Alta Agora",
+  perfil: process.env.WOOPSOCIAL_IG_VARGEM || "vargemaltaagora",
+  hashtagsFixas: ["vargemalta", "vargemaltaes", "sulcapixaba", "espiritosanto"],
+  colunas: { status: "vargem_reel_status", post: "vargem_reel_post_id", atualizado: "vargem_reel_updated_at" },
+  pastaSaida: "out/vargem",
+  // cidade pequena: notícia de ontem ainda é novidade
+  janelaHoras: Number(process.env.VARGEM_WINDOW_HOURS) || 36,
+  musicaVolume: 0.07,
+  fotoPB: false,
+  roteiroQuem:
+    "Você roteiriza reels do Vargem Alta Agora, perfil de notícias de Vargem Alta (ES). Tom profissional e atual. O cta final pede para mandar o vídeo a quem precisa saber, ligado ao assunto (ex.: 'Manda pra quem passa pela ES-164.'), até 45 caracteres; nunca mande ler a matéria nem ir a outro site.",
+  editoria: (a) => {
+    if (ehCrime(a)) return { name: "Polícia", color: "#0F3B33" };
+    if (CHUVA_VA.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`))) return { name: "Clima", color: "#0F3B33" };
+    const porCategoria = { politica: "Política", economia: "Economia", esportes: "Esporte", cultura: "Cultura", saude: "Saúde", educacao: "Educação" };
+    return { name: porCategoria[a.category] ?? "Cidade", color: "#0F3B33" };
+  },
+  rankSystem: `Você é o editor do Vargem Alta Agora (@vargemaltaagora), perfil de notícias de Vargem Alta (ES) no Instagram.
+Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo morador de Vargem Alta segue.
+- A notícia TEM de ser de Vargem Alta: da sede, de um distrito ou localidade, ou da ES-164 dentro do município. Notícia de outra cidade
+  que só cita Vargem Alta de passagem fica de fora (não ponha nos ids).
+- Prioridade: polícia e segurança, chuva e alertas da Defesa Civil, acidentes na ES-164 e nas estradas do município,
+  dinheiro público e conflito na Câmara ou na prefeitura, gente da cidade (conquista, caso curioso, morte de alguém conhecido), esporte local.
+- Depois: obras e serviços que mudam o dia a dia (estrada interditada, falta d'água, posto de saúde), eventos grandes (Expo Vargem Alta).
+- NUNCA: política estadual ou nacional, mesmo que cite a cidade.
+- A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado (evento de ontem, alerta vencido).
+- Evite o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
+Responda em JSON:
+- ids: os IDs, do melhor para o pior (só notícias de Vargem Alta).
+- servico: os IDs de serviço e agenda (vagas, cursos, vacinação, inscrições, programação de evento).
+- urgentes: fatos graves que acabaram de acontecer na cidade. Na maioria das vezes a lista fica vazia.`,
+  async candidatos(sb, desde) {
+    const { data, error } = await sb
+      .from("articles")
+      .select("id,title,subtitle,category,city,relevance,image_url,created_at,status,source_name,vargem_reel_status")
+      .in("status", ["published", "correio"])
+      .eq("ai_generated", true)
+      .not("image_url", "is", null)
+      .gte("created_at", desde)
+      .or("city.ilike.%vargem alta%,title.ilike.%vargem alta%,subtitle.ilike.%vargem alta%,source_name.ilike.%vargem alta%")
+      .order("created_at", { ascending: false })
+      .limit(60);
+    if (error) throw error;
+    return data
+      .filter((a) => !a.vargem_reel_status)
+      .filter((a) => !ehForaDaRegiao(a))
+      .sort((a, b) => pesoVargem(b) - pesoVargem(a) || b.created_at.localeCompare(a.created_at));
+  },
+  legendaSystem: `Você escreve legendas de Reels do Instagram para o Vargem Alta Agora (@vargemaltaagora), perfil de notícias de Vargem Alta (ES).
+Tom profissional e atual: direto, verbo no presente, sem gíria. A busca do Instagram lê a legenda: o lugar e as palavras-chave vêm no começo.
+Formato obrigatório:
+- 1ª linha: "📍 Vargem Alta (ES) | " e o título curto da notícia com as palavras-chave (distrito, localidade, rodovia, assunto).
+- Linha em branco, depois 1 a 2 frases curtas com o essencial (o que, onde, quando), só com fatos do texto.
+- Linha em branco, depois uma frase começando com "📲 Manda pra quem", ligada ao assunto (ex.: "📲 Manda pra quem passa pela ES-164.").
+- Na linha seguinte, exatamente: "${SIGA_VARGEM}"
+- Linha em branco, depois só: "Fonte: <nome do veículo>." Nunca mande ler a matéria em outro site nem cite link.
+- Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #vargemalta #vargemaltaes #sulcapixaba e o assunto.
+Além do 📍, 📲 e 👉, no máximo um emoji, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+  chamadaCompartilhar: () => `📲 Manda pra quem mora em Vargem Alta e precisa saber disso.\n${SIGA_VARGEM}`,
+  siga: SIGA_VARGEM,
 };
 
 /**
