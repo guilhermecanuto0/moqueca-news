@@ -18,9 +18,13 @@ on:
         description: "ID da notícia (vazio = escolher automaticamente)"
         required: false
         default: ""
+      pauta:
+        description: "ID de uma curiosidade de reels/pautas/vargem.json para gerar e publicar agora (ex.: marmore-1957)"
+        required: false
+        default: ""
 
 concurrency:
-  group: reel-vargem-${{ inputs.article_id || 'auto' }}
+  group: reel-vargem-${{ inputs.article_id || inputs.pauta || 'auto' }}
   cancel-in-progress: false
 
 jobs:
@@ -89,8 +93,13 @@ jobs:
           node -e 'import("./scripts/narrado-vargem.mjs").then(m => console.log(m.comprimir(process.argv[1])))' "$(ls -t out/vargem/*.mp4 | grep -v -- '-leve' | head -1)" > /tmp/video.txt
           node scripts/post-reel.mjs "${{ inputs.article_id }}" --marca vargem --status --video "$(tail -1 /tmp/video.txt)"
 
+      - name: Gerar e postar a curiosidade escolhida
+        if: inputs.pauta != ''
+        working-directory: reels
+        run: node scripts/narrado-vargem.mjs pauta "${{ inputs.pauta }}" --publicar
+
       - name: Escolher a notícia e postar o reel (automático)
-        if: inputs.article_id == ''
+        if: inputs.article_id == '' && inputs.pauta == ''
         working-directory: reels
         run: node scripts/auto-reel.mjs --marca vargem --formato narrado --vaga "${{ steps.fmt.outputs.vaga }}"
 
@@ -103,7 +112,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: reel-vargem-${{ inputs.article_id || github.run_id }}
+          name: reel-vargem-${{ inputs.article_id || inputs.pauta || github.run_id }}
           path: reels/out/vargem/*.mp4
           retention-days: 7
           if-no-files-found: ignore

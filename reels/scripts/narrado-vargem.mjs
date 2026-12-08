@@ -1,10 +1,10 @@
 // Reel NARRADO do Vargem Alta Agora (@vargemaltaagora): notícia de Vargem Alta com roteiro da IA.
 // Mesma máquina do moqueca (foto em tela cheia com cortes, gancho, legenda palavra por palavra), com o visual
 // e a voz do Vargem Alta Agora. Notícia (roteiro da IA) e curiosidade (roteiro checado à mão em pautas/vargem.json,
-// fotos livres em acervo/acervo-vargem.json; "fundo" = arte da marca, para fato sem foto livre).
+// fotos livres em acervo/acervo-vargem.json; sem foto, entra uma foto ilustrativa do acervo, nunca tela vazia).
 // Uso:
 //   node scripts/narrado-vargem.mjs noticia <id-ou-slug> [--no-render]
-//   node scripts/narrado-vargem.mjs pauta <id-da-pauta> [--no-render]
+//   node scripts/narrado-vargem.mjs pauta <id-da-pauta> [--no-render] [--publicar]
 import "./env.mjs";
 import { cp, mkdir, readFile, rm, writeFile } from "fs/promises";
 import { existsSync } from "fs";
@@ -56,18 +56,6 @@ async function baixarFoto(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-/** Sem a foto da notícia (o site recusou ou caiu): fundo ilustrativo da marca, serra em camadas de verde */
-function fundoIlustrativo() {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
-  <defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E5E55"/><stop offset="1" stop-color="#0F3B33"/></linearGradient></defs>
-  <rect width="1080" height="1920" fill="url(#c)"/>
-  <path d="M0 1180 L230 930 L380 1060 L600 800 L820 1030 L1080 860 L1080 1920 L0 1920Z" fill="#16514A"/>
-  <path d="M0 1380 L300 1160 L540 1300 L800 1120 L1080 1300 L1080 1920 L0 1920Z" fill="#1C5F56"/>
-  <path d="M0 1580 L260 1440 L520 1560 L780 1420 L1080 1560 L1080 1920 L0 1920Z" fill="#12463F"/>
-</svg>`;
-  return sharp(Buffer.from(svg)).jpeg({ quality: 90 }).toBuffer();
-}
-
 /** Três recortes verticais 1080×1920 da mesma foto: ponto de interesse, outra região e detalhe */
 async function recortes(entrada, base) {
   const src = await sharp(entrada).rotate().toBuffer();
@@ -99,11 +87,26 @@ function trilha(build, total) {
 const acervo = () => readFile(path.join(REELS, "acervo", "acervo-vargem.json"), "utf8").then(JSON.parse);
 export const pautas = () => readFile(path.join(REELS, "pautas", "vargem.json"), "utf8").then(JSON.parse);
 const creditoAcervo = (f) => `Foto: ${f.autor} (${f.licenca.replace(/^Public domain$/i, "domínio público")})`;
-const chaveImagem = (im) => im.url ?? im.arquivo ?? "fundo";
+const chaveImagem = (im) => im.arquivo ?? im.url;
+
+// fotos do acervo para quando falta foto: as do distrito primeiro, depois as paisagens da cidade
+const ILUSTRATIVAS = {
+  jacigua: ["distrito-jacigua", "matriz-jacigua", "igreja-jacigua", "pontilhao-jacigua"],
+  geral: ["horizonte", "mirante", "boa-esperanca", "distrito-jacigua", "frade-freira-serra"],
+};
+async function fotoIlustrativa(lugar = "", usadas = new Set()) {
+  const chave = lugar.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const ids = [...(ILUSTRATIVAS[chave] ?? []), ...ILUSTRATIVAS.geral];
+  const fotos = await acervo();
+  const lista = ids.map((id) => fotos.find((f) => f.id === id)).filter(Boolean);
+  const f = lista.find((x) => !usadas.has(path.join(REELS, x.arquivo))) ?? lista[0];
+  if (!f) throw new Error("Acervo de Vargem Alta vazio: sem foto ilustrativa");
+  return f;
+}
 
 /**
- * Monta e renderiza o reel. Cada bloco tem a própria imagem: {url} (foto da notícia), {arquivo} (acervo) ou {fundo:true}.
- * Sem a foto da notícia, usa o fundo ilustrativo da marca.
+ * Monta e renderiza o reel. Cada bloco tem a própria imagem: {url} (foto da notícia) ou {arquivo} (acervo).
+ * Bloco sem foto (ou com a foto da notícia recusada) recebe uma foto ilustrativa do acervo; nunca sai tela vazia.
  */
 async function renderizar(r, { render = true } = {}) {
   const build = path.join(REELS, "build", `vargem-narrado-${r.chave}`);
@@ -112,21 +115,37 @@ async function renderizar(r, { render = true } = {}) {
   await cp(path.join(REELS, "template", "assets"), path.join(build, "assets"), { recursive: true });
   await rm(path.join(build, "assets", "fonts-correio"), { recursive: true, force: true });
 
+  // toda cena tem foto de verdade: sem a foto da notícia (site recusou, link quebrado, foto pequena demais),
+  // entra uma foto do acervo de Vargem Alta, com o crédito marcado como imagem ilustrativa. Nunca tela vazia.
+  const usadas = new Set(r.blocos.map((b) => b.imagem.arquivo).filter(Boolean));
+  for (const b of r.blocos) {
+    if (b.imagem.arquivo) continue;
+    if (b.imagem.url && !b.imagem.falhou) {
+      try {
+        const buf = await baixarFoto(b.imagem.url);
+        const { width = 0, height = 0 } = await sharp(buf).metadata();
+        if (Math.min(width, height) < 400) throw new Error(`foto pequena demais (${width}x${height})`);
+        for (const x of r.blocos) if (x.imagem.url === b.imagem.url) x.imagem = { ...x.imagem, buffer: buf };
+        continue;
+      } catch (e) {
+        console.log(`  (foto da notícia indisponível: ${e.message}; usando foto ilustrativa do acervo)`);
+        for (const x of r.blocos) if (x.imagem.url === b.imagem.url) x.imagem = { ...x.imagem, falhou: true };
+      }
+    }
+    if (b.imagem.buffer) continue;
+    const f = await fotoIlustrativa(r.lugar, usadas);
+    usadas.add(path.join(REELS, f.arquivo));
+    // uma foto diferente por bloco, para o vídeo não ficar parado na mesma paisagem
+    b.imagem = { arquivo: path.join(REELS, f.arquivo), credito: `Imagem ilustrativa · ${creditoAcervo(f)}` };
+  }
+  const semFoto = r.blocos.filter((b) => !b.imagem.arquivo && !b.imagem.buffer);
+  if (semFoto.length) throw new Error(`${semFoto.length} bloco(s) sem foto: o reel não sai com tela vazia`);
+
   const arquivos = new Map();
   for (const b of r.blocos) {
     const chave = chaveImagem(b.imagem);
     if (arquivos.has(chave)) continue;
-    let entrada = b.imagem.arquivo;
-    if (!entrada && b.imagem.url) {
-      try {
-        entrada = await baixarFoto(b.imagem.url);
-      } catch (e) {
-        console.log(`  (foto da notícia indisponível: ${e.message}; usando fundo ilustrativo)`);
-        for (const x of r.blocos) if (chaveImagem(x.imagem) === chave) x.imagem = { fundo: true, credito: "Imagem ilustrativa" };
-      }
-    }
-    entrada ??= await fundoIlustrativo();
-    const feitos = await recortes(entrada, path.join(build, "assets", `img${arquivos.size}`));
+    const feitos = await recortes(b.imagem.buffer ?? b.imagem.arquivo, path.join(build, "assets", `img${arquivos.size}`));
     arquivos.set(chave, feitos.map((f) => `assets/${path.basename(f)}`));
   }
 
@@ -145,7 +164,7 @@ async function renderizar(r, { render = true } = {}) {
   await rm(path.join(build, "assets", "voz"), { recursive: true, force: true });
   const { html } = buildNarradaVargem({ ...base, music });
   await writeFile(path.join(build, "index.html"), html);
-  await writeFile(path.join(build, "roteiro.json"), JSON.stringify(r, null, 2));
+  await writeFile(path.join(build, "roteiro.json"), JSON.stringify(r, (k, v) => (k === "buffer" ? undefined : v), 2));
   console.log(`  composição: ${build} (${duration}s)`);
   if (!render) return { build };
 
@@ -194,7 +213,8 @@ export async function narradoPauta(pauta, opts) {
   console.log(`▶ narrado (curiosidade, Vargem Alta Agora): ${pauta.titulo}`);
   const fotos = new Map((await acervo()).map((f) => [f.id, f]));
   const blocos = pauta.blocos.map((b) => {
-    if (b.imagem === "fundo") return { fala: b.fala, dado: b.dado ?? null, imagem: { fundo: true, credito: "" } };
+    // pauta sem foto no bloco ("fundo" ou vazio): renderizar põe uma foto ilustrativa do acervo
+    if (!b.imagem || b.imagem === "fundo") return { fala: b.fala, dado: b.dado ?? null, imagem: {} };
     const f = fotos.get(b.imagem);
     if (!f) throw new Error(`Imagem "${b.imagem}" não está no acervo do Vargem Alta Agora`);
     return { fala: b.fala, dado: b.dado ?? null, imagem: { arquivo: path.join(REELS, f.arquivo), credito: creditoAcervo(f) } };
@@ -286,7 +306,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       ? pautas().then((l) => {
           const p = l.find((x) => x.id === id);
           if (!p) throw new Error(`Pauta "${id}" não existe em pautas/vargem.json`);
-          return narradoPauta(p, opts).then((f) => console.log("\nLegenda:\n" + f.legenda));
+          return narradoPauta(p, opts).then(async (f) => {
+            console.log("\nLegenda:\n" + f.legenda);
+            if (!process.argv.includes("--publicar") || !f.out) return;
+            // publica na hora (manual): vídeo comprimido, story junto, e a pauta marcada como postada
+            const { publicar } = await import("./post-reel.mjs");
+            const { comprimir } = await import("./narrado-moqueca.mjs");
+            const video = comprimir(f.out);
+            const postId = await publicar({ marca, video, legenda: f.legenda });
+            await marcarPautaPostada(p.id, postId, new Date());
+            await publicar({ marca, video, legenda: "", tipo: "STORY" }).catch((e) => console.warn("  (story não saiu:", e.message + ")"));
+          });
         })
       : narradoNoticia(id, opts);
   fazer.catch((e) => {

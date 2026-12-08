@@ -1,10 +1,85 @@
 [
- { "id": "matriz-jacigua", "titulo": "Matriz São João Batista.jpg", "licenca": "CC0", "autor": "Anapaltoe", "pagina": "https://commons.wikimedia.org/wiki/File:Matriz_S%C3%A3o_Jo%C3%A3o_Batista.jpg", "arquivo": "acervo/fotos-vargem/matriz-jacigua.jpg" },
- { "id": "frade-freira-vertical", "titulo": "Monumento Natural O Frade e A Freira - Luciano Daniel (02).jpg", "licenca": "CC BY-SA 4.0", "autor": "Lucianodaniel 01", "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_Natural_O_Frade_e_A_Freira_-_Luciano_Daniel_(02).jpg", "arquivo": "acervo/fotos-vargem/frade-freira-vertical.jpg" },
- { "id": "frade-freira-serra", "titulo": "Itapemirim - Vargem Alta (50946738041).jpg", "licenca": "CC BY 2.0", "autor": "Rômulo Gama Ferreira", "pagina": "https://commons.wikimedia.org/wiki/File:Itapemirim_-_Vargem_Alta_(50946738041).jpg", "arquivo": "acervo/fotos-vargem/frade-freira-serra.jpg" },
- { "id": "frade-freira", "titulo": "Pedra o Frade e a Freira.JPG", "licenca": "CC BY-SA 3.0", "autor": "André L. P. Carreira", "pagina": "https://commons.wikimedia.org/wiki/File:Pedra_o_Frade_e_a_Freira.JPG", "arquivo": "acervo/fotos-vargem/frade-freira.jpg" },
- { "id": "pontilhao-jacigua", "titulo": "Pontilhão ferroviário em Jaciguá - panoramio.jpg", "licenca": "CC BY-SA 3.0", "autor": "Tedd Santana", "pagina": "https://commons.wikimedia.org/wiki/File:Pontilh%C3%A3o_ferrovi%C3%A1rio_em_Jacigu%C3%A1_-_panoramio.jpg", "arquivo": "acervo/fotos-vargem/pontilhao-jacigua.jpg" },
- { "id": "igreja-jacigua", "titulo": "Igreja em Jaciguá - panoramio.jpg", "licenca": "CC BY-SA 3.0", "autor": "Tedd Santana", "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_em_Jacigu%C3%A1_-_panoramio.jpg", "arquivo": "acervo/fotos-vargem/igreja-jacigua.jpg" },
- { "id": "boa-esperanca", "titulo": "Boa Esperança - panoramio.jpg", "licenca": "CC BY-SA 3.0", "autor": "Tedd Santana", "pagina": "https://commons.wikimedia.org/wiki/File:Boa_Esperan%C3%A7a_-_panoramio.jpg", "arquivo": "acervo/fotos-vargem/boa-esperanca.jpg" },
- { "id": "horizonte", "titulo": "Horizonte de Vargem Alta ES.jpg", "licenca": "CC BY 2.0", "autor": "Marina Aguiar", "pagina": "https://commons.wikimedia.org/wiki/File:Horizonte_de_Vargem_Alta_ES.jpg", "arquivo": "acervo/fotos-vargem/horizonte.jpg" }
+ {
+  "id": "matriz-jacigua",
+  "titulo": "Matriz São João Batista.jpg",
+  "licenca": "CC0",
+  "autor": "Anapaltoe",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Matriz_S%C3%A3o_Jo%C3%A3o_Batista.jpg",
+  "arquivo": "acervo/fotos-vargem/matriz-jacigua.jpg"
+ },
+ {
+  "id": "frade-freira-vertical",
+  "titulo": "Monumento Natural O Frade e A Freira - Luciano Daniel (02).jpg",
+  "licenca": "CC BY-SA 4.0",
+  "autor": "Lucianodaniel 01",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_Natural_O_Frade_e_A_Freira_-_Luciano_Daniel_(02).jpg",
+  "arquivo": "acervo/fotos-vargem/frade-freira-vertical.jpg"
+ },
+ {
+  "id": "frade-freira-serra",
+  "titulo": "Itapemirim - Vargem Alta (50946738041).jpg",
+  "licenca": "CC BY 2.0",
+  "autor": "Rômulo Gama Ferreira",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Itapemirim_-_Vargem_Alta_(50946738041).jpg",
+  "arquivo": "acervo/fotos-vargem/frade-freira-serra.jpg"
+ },
+ {
+  "id": "frade-freira",
+  "titulo": "Pedra o Frade e a Freira.JPG",
+  "licenca": "CC BY-SA 3.0",
+  "autor": "André L. P. Carreira",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pedra_o_Frade_e_a_Freira.JPG",
+  "arquivo": "acervo/fotos-vargem/frade-freira.jpg"
+ },
+ {
+  "id": "pontilhao-jacigua",
+  "titulo": "Pontilhão ferroviário em Jaciguá - panoramio.jpg",
+  "licenca": "CC BY-SA 3.0",
+  "autor": "Tedd Santana",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pontilh%C3%A3o_ferrovi%C3%A1rio_em_Jacigu%C3%A1_-_panoramio.jpg",
+  "arquivo": "acervo/fotos-vargem/pontilhao-jacigua.jpg",
+  "obs": "recortada embaixo (7%) para tirar a marca d'água do autor"
+ },
+ {
+  "id": "igreja-jacigua",
+  "titulo": "Igreja em Jaciguá - panoramio.jpg",
+  "licenca": "CC BY-SA 3.0",
+  "autor": "Tedd Santana",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_em_Jacigu%C3%A1_-_panoramio.jpg",
+  "arquivo": "acervo/fotos-vargem/igreja-jacigua.jpg",
+  "obs": "recortada embaixo (7%) para tirar a marca d'água do autor"
+ },
+ {
+  "id": "boa-esperanca",
+  "titulo": "Boa Esperança - panoramio.jpg",
+  "licenca": "CC BY-SA 3.0",
+  "autor": "Tedd Santana",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Boa_Esperan%C3%A7a_-_panoramio.jpg",
+  "arquivo": "acervo/fotos-vargem/boa-esperanca.jpg",
+  "obs": "recortada embaixo (7%) para tirar a marca d'água do autor"
+ },
+ {
+  "id": "horizonte",
+  "titulo": "Horizonte de Vargem Alta ES.jpg",
+  "licenca": "CC BY 2.0",
+  "autor": "Marina Aguiar",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Horizonte_de_Vargem_Alta_ES.jpg",
+  "arquivo": "acervo/fotos-vargem/horizonte.jpg"
+ },
+ {
+  "id": "distrito-jacigua",
+  "titulo": "Distrito de Jaciguá (Flickr 5644820888)",
+  "licenca": "CC BY 2.0",
+  "autor": "Caio Altoé",
+  "pagina": "https://www.flickr.com/photos/27826635@N03/5644820888",
+  "arquivo": "acervo/fotos-vargem/distrito-jacigua.jpg"
+ },
+ {
+  "id": "mirante",
+  "titulo": "Mirante em Vargem Alta (Flickr 5179445080)",
+  "licenca": "CC BY 2.0",
+  "autor": "Marina Aguiar",
+  "pagina": "https://www.flickr.com/photos/12725519@N07/5179445080",
+  "arquivo": "acervo/fotos-vargem/mirante.jpg"
+ }
 ]
