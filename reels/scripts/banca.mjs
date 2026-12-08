@@ -300,16 +300,19 @@ export function inspecionarVideo(arquivo, { comVoz = true } = {}) {
   const preto = spawnSync("ffmpeg", ["-v", "info", "-i", arquivo, "-vf", "blackdetect=d=0.4:pix_th=0.08", "-an", "-f", "null", "-"], { encoding: "utf8" }).stderr;
   const trechos = [...preto.matchAll(/black_start:([\d.]+)/g)].map((m) => Number(m[1]));
   if (trechos.length) erros.push(`tela preta em ${trechos.map((t) => t.toFixed(1)).join(", ")} s`);
-  // tela vazia: o miolo do quadro (onde fica a foto) sem nenhum contorno por 2 s ou mais = cena sem imagem
-  // (foto que não carregou, fundo liso). Uma foto real dá 5 a 25 aqui; fundo liso dá 0. Fora a tela final.
-  const bordas = !comVoz ? "" : spawnSync("ffmpeg", [
-    "-v", "error", "-i", arquivo, "-vf",
-    "fps=1,crop=iw:ih*0.22:0:ih*0.40,scale=360:-1,format=gray,edgedetect=low=0.05:high=0.15,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-",
-    "-an", "-f", "null", "-",
-  ], { encoding: "utf8" }).stdout;
-  const nitidez = [...(bordas ?? "").matchAll(/YAVG=([\d.]+)/g)].map((m) => Number(m[1]));
+  // tela vazia: o miolo do quadro (onde fica a foto) sem contorno E sem contraste por 2 s ou mais = cena sem imagem
+  // (foto que não carregou, fundo liso). Foto real dá 5 a 25 de contorno; fundo liso dá 0 de contorno e quase 0 de
+  // contraste. Foto noturna (céu escuro) tem pouco contorno mas tem contraste (estrelas, luzes): passa. Fora a tela final.
+  const medir = (filtro, chave) =>
+    !comVoz ? [] : [...(spawnSync("ffmpeg", ["-v", "error", "-i", arquivo, "-vf",
+      `fps=1,crop=iw:ih*0.22:0:ih*0.40,scale=360:-1,format=gray,${filtro}signalstats,metadata=print:file=-`,
+      "-an", "-f", "null", "-"], { encoding: "utf8" }).stdout ?? "").matchAll(new RegExp(`${chave}=([\\d.]+)`, "g"))].map((m) => Number(m[1]));
+  const nitidez = medir("edgedetect=low=0.05:high=0.15,", "lavfi.signalstats.YAVG");
+  const altos = medir("", "lavfi.signalstats.YMAX");
+  const baixos = medir("", "lavfi.signalstats.YMIN");
+  const liso = (i) => nitidez[i] < 1.5 && (altos[i] ?? 0) - (baixos[i] ?? 0) < 25;
   const vazios = [];
-  for (let i = 1; i < nitidez.length && i < dur - 5; i++) if (nitidez[i] < 1.5 && nitidez[i - 1] < 1.5) vazios.push(i - 1);
+  for (let i = 1; i < nitidez.length && i < dur - 5; i++) if (liso(i) && liso(i - 1)) vazios.push(i - 1);
   if (vazios.length) erros.push(`cena sem imagem (tela lisa) a partir de ${vazios[0]} s`);
   if (comVoz && temSom) {
     const sil = spawnSync("ffmpeg", ["-v", "info", "-i", arquivo, "-af", "silencedetect=n=-50dB:d=2.5", "-vn", "-f", "null", "-"], { encoding: "utf8" }).stderr;
