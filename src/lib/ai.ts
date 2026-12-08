@@ -66,7 +66,7 @@ function novaIA(apiKey: string | undefined): IA {
             return await c.models.generateContent(p);
           } catch (e) {
             erro = e;
-            if (!/429|RESOURCE_EXHAUSTED|quota/i.test(String((e as Error)?.message ?? e))) throw e;
+            if (!/429|RESOURCE_EXHAUSTED|quota|401|403|API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(String((e as Error)?.message ?? e))) throw e;
           }
         }
         throw erro;
