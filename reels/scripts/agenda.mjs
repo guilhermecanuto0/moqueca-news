@@ -38,10 +38,16 @@ export const GRADE_MOQUECA = {
  */
 export const GRADE_VARGEM = {
   curiosidade: ["12:15"],
+  // 8 notícias por dia: Vargem Alta primeiro, a região (cidades vizinhas, ES-164) completa as vagas
   noticia: {
-    "07:30": "narrado",
-    "12:30": "narrado",
+    "07:00": "narrado",
+    "08:30": "narrado",
+    "10:30": "narrado",
+    "13:00": "narrado",
+    "15:00": "narrado",
+    "17:00": "narrado",
     "19:00": "narrado",
+    "21:00": "narrado",
   },
 };
 

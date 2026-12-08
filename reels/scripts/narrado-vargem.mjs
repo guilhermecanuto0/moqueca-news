@@ -33,7 +33,7 @@ const TOM = process.env.VARGEM_VOZ_TOM || "-4Hz";
 
 const SYSTEM = `Você é a locutora do Vargem Alta Agora (@vargemaltaagora), perfil de notícias de Vargem Alta (ES) no Instagram.
 Tom profissional e atual: claro, sóbrio, verbo no presente, como uma repórter local que conhece a cidade. Sem gíria e sem exagero.
-Escreva a narração de um reel CURTO, de 15 a 22 segundos, sobre a notícia abaixo, em 3 blocos.
+Escreva a narração de um reel CURTO, de 15 a 22 segundos, sobre a notícia abaixo (de Vargem Alta ou da região), em 3 blocos.
 Regras:
 - "titulo" é o GANCHO que aparece no topo do vídeo e na capa: 3 a 7 palavras, o fato mais forte e concreto
   (ex.: "Alerta de chuva forte até sexta", "PM apreende drogas na ES-164"). Sem ponto final, sem pergunta.
@@ -41,6 +41,7 @@ Regras:
 - O 1º bloco COMEÇA com uma frase de no máximo 8 palavras, terminada em ponto, com o fato mais concreto do texto.
   Sem "Você sabia", sem pergunta. Depois, no mesmo bloco, uma frase com o essencial.
 - Diga onde foi (Vargem Alta, o distrito, a localidade ou a rodovia, se o texto disser) no 1º ou no 2º bloco.
+  Se o fato for de outra cidade da região (Cachoeiro, Castelo...), diga a cidade já no 1º bloco e nunca diga que foi em Vargem Alta.
 - O 2º bloco traz o contexto essencial; o 3º, o que acontece agora ou o que muda para quem mora na cidade. Não repita informação.
 - Cite a fonte uma vez ("segundo a Polícia Militar", "segundo a prefeitura").
 - Em crimes, preserve a presunção de inocência ("suspeito", "investigado"). Sem detalhes de violência. Nunca identifique vítima ou menor.
@@ -190,7 +191,7 @@ export async function narradoNoticia(idOrSlug, opts) {
     system: SYSTEM,
     blocos: BLOCOS,
     maxBlocos: 3,
-    compartilhar: "Manda esse vídeo pra quem mora em Vargem Alta.",
+    compartilhar: /vargem alta/i.test(`${a.city ?? ""} ${a.title}`) ? "Manda esse vídeo pra quem mora em Vargem Alta." : "Manda esse vídeo pra quem precisa saber disso.",
   });
   console.log("  roteiro:", JSON.stringify(roteiro, null, 1));
   const feito = await renderizar(

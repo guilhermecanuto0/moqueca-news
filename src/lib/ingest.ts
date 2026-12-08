@@ -1,6 +1,6 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
-import { SOURCES, CORREIO_SOURCES, VARGEM_SOURCES, MAX_AGE_HOURS, imageCredit, interessaAoCorreio, interessaAoVargem, type Source } from "./sources";
+import { SOURCES, CORREIO_SOURCES, VARGEM_SOURCES, MAX_AGE_HOURS, VARGEM_MAX_AGE_HOURS, imageCredit, interessaAoCorreio, interessaAoVargem, type Source } from "./sources";
 import { createArticle, existingSourceUrls } from "./db";
 import { rewriteWithAI, aiEnabled } from "./ai";
 import { classify } from "./classify";
@@ -70,8 +70,28 @@ async function fetchPrefeituraVargemAlta(source: Source): Promise<FeedItem[]> {
     });
 }
 
+/** Sitemap de notícias do Google: título, data e link (o texto e a foto vêm da página, em fetchArticle) */
+async function fetchSitemapNews(source: Source): Promise<FeedItem[]> {
+  const xml = parser.parse(await fetchText(source.url));
+  return asArray(xml?.urlset?.url).map((u: Record<string, unknown>) => {
+    const news = (u["news:news"] ?? {}) as Record<string, unknown>;
+    const data = text(news["news:publication_date"]);
+    return {
+      source,
+      title: stripHtml(text(news["news:title"])),
+      link: text(u.loc).trim(),
+      summary: "",
+      contentHtml: "",
+      publishedAt: data ? new Date(data) : null,
+      image: null,
+      feedCategories: asArray(news["news:keywords"]).map(text),
+    };
+  });
+}
+
 export async function fetchFeed(source: Source): Promise<FeedItem[]> {
   if (source.formato === "prefeitura-vargem-alta") return fetchPrefeituraVargemAlta(source);
+  if (source.formato === "sitemap-news") return fetchSitemapNews(source);
   const xml = parser.parse(await fetchText(source.url));
   const items = asArray(xml?.rss?.channel?.item);
   return items.map((it: Record<string, unknown>) => {
@@ -149,21 +169,21 @@ const AUTO_PUBLISH = process.env.AUTO_PUBLISH !== "0";
 
 /** Fontes locais do Correio do Itabira: quantas notícias novas por rodada (fora a cota do Moqueca). São 8 reels de notícia por dia. */
 const CORREIO_MAX_PER_RUN = Number(process.env.CORREIO_MAX_PER_RUN) || 7;
-/** Fontes do Vargem Alta Agora: quantas notícias novas de Vargem Alta por rodada (a cidade tem ~2 por dia) */
-const VARGEM_MAX_PER_RUN = Number(process.env.VARGEM_MAX_PER_RUN) || 3;
+/** Fontes do Vargem Alta Agora: quantas notícias novas de Vargem Alta por rodada (a cidade tem 1 a 3 por dia) */
+const VARGEM_MAX_PER_RUN = Number(process.env.VARGEM_MAX_PER_RUN) || 5;
 
 export async function runIngest(maxPerRun = Number(process.env.INGEST_MAX_PER_RUN) || 6): Promise<IngestResult> {
   const result: IngestResult = { created: 0, published: 0, discarded: 0, skipped: 0, aiEnabled: aiEnabled(), errors: [] };
   // Vargem primeiro: são poucas notícias, com chave do Gemini própria; se a rodada estourar os 300 s nas outras fontes
   // (cota da chave principal esgotada deixa tudo lento), Vargem Alta não fica sem coleta
-  if (VARGEM_MAX_PER_RUN > 0) await ingestSources(VARGEM_SOURCES, VARGEM_MAX_PER_RUN, result);
+  if (VARGEM_MAX_PER_RUN > 0) await ingestSources(VARGEM_SOURCES, VARGEM_MAX_PER_RUN, result, VARGEM_MAX_AGE_HOURS);
   await ingestSources(SOURCES, maxPerRun, result);
   if (CORREIO_MAX_PER_RUN > 0) await ingestSources(CORREIO_SOURCES, CORREIO_MAX_PER_RUN, result);
   return result;
 }
 
-async function ingestSources(sources: Source[], maxPerRun: number, result: IngestResult) {
-  const cutoff = Date.now() - MAX_AGE_HOURS * 3600_000;
+async function ingestSources(sources: Source[], maxPerRun: number, result: IngestResult, maxAgeHours = MAX_AGE_HOURS) {
+  const cutoff = Date.now() - maxAgeHours * 3600_000;
 
   const feeds = await Promise.allSettled(sources.map(fetchFeed));
   const groups: FeedItem[][] = [];
@@ -176,7 +196,7 @@ async function ingestSources(sources: Source[], maxPerRun: number, result: Inges
       .filter((it) => it.title && it.link && it.publishedAt && it.publishedAt.getTime() >= cutoff)
       .filter((it) =>
         it.source.local === "vargem"
-          ? interessaAoVargem(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`)
+          ? interessaAoVargem(`${it.title} ${it.summary} ${it.feedCategories.join(" ")} ${stripHtml(it.contentHtml).slice(0, 4000)}`)
           : it.source.formato || it.source.only !== "correio" || interessaAoCorreio(`${it.title} ${it.summary} ${it.feedCategories.join(" ")}`),
       )
       .sort((a, b) => b.publishedAt!.getTime() - a.publishedAt!.getTime());
@@ -184,7 +204,9 @@ async function ingestSources(sources: Source[], maxPerRun: number, result: Inges
     groups.push(fresh);
   });
 
-  const candidates = interleave(groups);
+  // a mesma matéria pode vir de duas listas do mesmo site (RSS e sitemap): uma vez só
+  const vistos = new Set<string>();
+  const candidates = interleave(groups).filter((c) => !vistos.has(c.link) && !!vistos.add(c.link));
   const existing = await existingSourceUrls(candidates.map((c) => c.link));
   const todo = candidates.filter((c) => !existing.has(c.link));
   result.skipped += candidates.length - todo.length;

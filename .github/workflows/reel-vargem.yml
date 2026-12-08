@@ -1,17 +1,24 @@
 name: Reel no Instagram (Vargem Alta Agora)
 
 # @vargemaltaagora — grade diária em reels/scripts/agenda.mjs (GRADE_VARGEM, horário de Brasília):
-#   notícias   7h30, 12h30 e 19h (todas narradas, 15–22 s, só Vargem Alta; vaga sem notícia nova fica vazia)
-# As fontes de Vargem Alta (src/lib/sources.ts, VARGEM_SOURCES) trazem ~2 notícias por dia: por isso só 3 vagas.
+#   notícias   7h, 8h30, 10h30, 13h, 15h, 17h, 19h e 21h (todas narradas, 15–22 s; vaga sem notícia nova fica vazia)
+#   curiosidade 12h15 (gerada na execução das 10h30)
+# Vargem Alta sozinha rende 1 a 3 notícias por dia (src/lib/sources.ts, VARGEM_SOURCES): elas vão primeiro e as outras
+# vagas ficam com fatos fortes da região (cidades vizinhas, ES-164). VARGEM_REGIAO=0 deixa só Vargem Alta.
 # O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h20 antes e o reel fica AGENDADO no WoopSocial.
 # Notícia de impacto (nota alta ou urgente) vai também para o story (até 2 por dia).
 # Posta pelo WoopSocial do Singular Sentimento (secret WOOPSOCIAL_API_KEY_VARGEM), não pelo do moqueca.
 # Manual (aba Actions): com o ID da notícia, gera e publica na hora; sem ID, escolhe sozinho e publica na hora.
 on:
   schedule:
-    - cron: "7 8 * * *" # vai ao ar às 07:30
-    - cron: "7 13 * * *" # vai ao ar às 12:30
+    - cron: "37 7 * * *" # vai ao ar às 07:00
+    - cron: "7 9 * * *" # vai ao ar às 08:30
+    - cron: "7 11 * * *" # vai ao ar às 10:30
+    - cron: "37 13 * * *" # vai ao ar às 13:00
+    - cron: "37 15 * * *" # vai ao ar às 15:00
+    - cron: "37 17 * * *" # vai ao ar às 17:00
     - cron: "37 19 * * *" # vai ao ar às 19:00
+    - cron: "37 21 * * *" # vai ao ar às 21:00
   workflow_dispatch:
     inputs:
       article_id:
@@ -66,9 +73,14 @@ jobs:
         id: fmt
         run: |
           case "${{ github.event.schedule }}" in
-            "7 8 * * *") v=07:30 ;;
-            "7 13 * * *") v=12:30 ;;
+            "37 7 * * *") v=07:00 ;;
+            "7 9 * * *") v=08:30 ;;
+            "7 11 * * *") v=10:30 ;;
+            "37 13 * * *") v=13:00 ;;
+            "37 15 * * *") v=15:00 ;;
+            "37 17 * * *") v=17:00 ;;
             "37 19 * * *") v=19:00 ;;
+            "37 21 * * *") v=21:00 ;;
             *) v= ;;
           esac
           echo "vaga=$v" >> "$GITHUB_OUTPUT"

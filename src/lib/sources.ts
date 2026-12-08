@@ -11,8 +11,11 @@ export interface Source {
   only?: "correio";
   /** "vargem": só segue o item que é de Vargem Alta (fontes do Vargem Alta Agora) */
   local?: "vargem";
-  /** "prefeitura-vargem-alta": a lista de notícias do site da prefeitura vem em JSON, não em RSS */
-  formato?: "prefeitura-vargem-alta";
+  /**
+   * "prefeitura-vargem-alta": a lista de notícias do site da prefeitura vem em JSON, não em RSS.
+   * "sitemap-news": sitemap de notícias do Google (título, data e link; o texto vem da página).
+   */
+  formato?: "prefeitura-vargem-alta" | "sitemap-news";
 }
 
 export function imageCredit(sourceName: string) {
@@ -70,8 +73,11 @@ export function interessaAoCorreio(texto: string) {
  * a cidade precisa das próprias fontes. Guardadas com status "correio" (reels, nunca o site): servem ao Vargem e ao Correio.
  * conexaoes.com.br é o veículo que mais publica sobre a cidade (o RSS traz só os 15 últimos itens).
  */
+// Fontes do Vargem Alta Agora (dez/2026). Vargem Alta tem 1 a 3 notícias por dia: por isso várias fontes, todas filtradas
+// pelo nome da cidade ou de distrito (local: "vargem"). Busca do WordPress (?s=vargem+alta&feed=rss2) traz só o que cita a cidade.
+// Fora daqui, notícias da região (Cachoeiro, Castelo...) chegam pelas fontes do Correio e completam a grade (reels/scripts/marcas.mjs).
 export const VARGEM_SOURCES: Source[] = [
-  { name: "Conexão ES", url: "https://www.conexaoes.com.br/rss.xml", region: "es", only: "correio", local: "vargem" },
+  // oficial: notícias da prefeitura (JSON do site)
   {
     name: "Prefeitura de Vargem Alta",
     url: "https://www.vargemalta.es.gov.br/noticia/get_post/0/10",
@@ -79,7 +85,15 @@ export const VARGEM_SOURCES: Source[] = [
     only: "correio",
     formato: "prefeitura-vargem-alta",
   },
-  { name: "Montanhas Capixabas", url: "https://www.montanhascapixabas.com.br/feed/", region: "es", only: "correio", local: "vargem" },
+  // Revista Conexão (Conexão ES): o veículo que mais cobre Vargem Alta. O RSS só tem as 15 últimas (quase todas da Agência
+  // Brasil); o sitemap de notícias tem as dos últimos 2 dias.
+  { name: "Conexão ES", url: "https://www.conexaoes.com.br/sitemap-news.xml", region: "es", only: "correio", local: "vargem", formato: "sitemap-news" },
+  { name: "Conexão ES", url: "https://www.conexaoes.com.br/rss.xml", region: "es", only: "correio", local: "vargem" },
+  { name: "Montanhas Capixabas", url: "https://montanhascapixabas.com.br/?s=vargem+alta&feed=rss2", region: "es", only: "correio", local: "vargem" },
+  { name: "ES Hoje", url: "https://eshoje.com.br/?s=vargem+alta&feed=rss2", region: "es", only: "correio", local: "vargem" },
+  { name: "A Gazeta", url: "https://www.agazeta.com.br/rss/es", region: "es", only: "correio", local: "vargem" },
+  { name: "Folha Vitória", url: "https://www.folhavitoria.com.br/feed/", region: "es", only: "correio", local: "vargem" },
+  { name: "Tribuna Online", url: "https://tribunaonline.com.br/feed", region: "es", only: "correio", local: "vargem" },
   { name: "Aqui Notícias", url: "https://www.aquinoticias.com/feed/", region: "es", only: "correio", local: "vargem" },
 ];
 
@@ -91,3 +105,5 @@ export function interessaAoVargem(texto: string) {
 
 /** Só considera notícias publicadas nas últimas X horas */
 export const MAX_AGE_HOURS = 36;
+/** Vargem Alta: cidade pequena, notícia de até 3 dias ainda é novidade (a prefeitura publica poucas vezes por semana) */
+export const VARGEM_MAX_AGE_HOURS = Number(process.env.VARGEM_MAX_AGE_HOURS) || 72;
