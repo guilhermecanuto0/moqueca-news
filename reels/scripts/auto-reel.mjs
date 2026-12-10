@@ -119,6 +119,26 @@ function quaseIgual(a, b) {
 let VIRAIS = [];
 
 /**
+ * A foto da notícia vai segurar o público? (moqueca, 10/12/2026: foto real do fato 10–18 s de tempo médio;
+ * foto ilustrativa do acervo, usada quando o site da fonte recusa o download, 5 s; foto escura 3 s e 11 views)
+ * Devolve null se a foto é boa, ou o motivo.
+ */
+const UA_FOTO = { "User-Agent": "MoquecaNewsBot/1.0 (reels de notícias do ES; Instagram @moqueca.es)" };
+async function problemaDaFoto(a) {
+  if (!a.image_url) return "sem foto";
+  try {
+    const res = await fetch(a.image_url, { headers: UA_FOTO, signal: AbortSignal.timeout(20000) });
+    if (!res.ok) return `foto recusada (${res.status}): sairia ilustrativa`;
+    const { default: sharp } = await import("sharp");
+    const { channels } = await sharp(Buffer.from(await res.arrayBuffer())).greyscale().stats();
+    if (channels[0].mean < 70) return `foto escura (brilho ${Math.round(channels[0].mean)})`;
+    return null;
+  } catch (e) {
+    return `foto não baixou (${String(e.message ?? e).slice(0, 40)})`;
+  }
+}
+
+/**
  * Ordem de prioridade, mais duas listas: serviço (vai só para o story) e urgentes (fora da grade).
  * Sem IA: nota e horário, e as palavras de viral.mjs.
  */
@@ -355,6 +375,19 @@ async function main() {
   const r = await rank(list, posted);
   // novidade de caso viral vai na frente, seja qual for a ordem da IA
   if (VIRAIS.length) r.ordem = [...r.ordem.filter(doCaso), ...r.ordem.filter((a) => !doCaso(a))];
+  // moqueca, entre as 6 primeiras: foto escura vai para o fim da fila (3 s, 11 views); foto que sairia ilustrativa
+  // só cede o lugar às de foto boa dessas 6 (5 s, mas views na média: o tema ainda pesa mais). Caso viral não mexe.
+  if (moqueca) {
+    const topo = r.ordem.slice(0, 6);
+    const resto = r.ordem.slice(6);
+    const boas = [], ilustrativas = [], escuras = [];
+    for (const a of topo) {
+      const motivo = doCaso(a) ? null : await problemaDaFoto(a);
+      if (motivo) console.log(`  (foto fraca: ${a.title.slice(0, 60)} — ${motivo})`);
+      (motivo?.startsWith("foto escura") ? escuras : motivo ? ilustrativas : boas).push(a);
+    }
+    r.ordem = [...boas, ...ilustrativas, ...resto, ...escuras];
+  }
   // Correio: polêmica local (dinheiro público, Câmara x prefeito) nunca vai só para o story
   if (correio) for (const a of list) if (ehPolemica(a)) r.servico.delete(a.id);
   if (URGENTE) return urgente(r);
