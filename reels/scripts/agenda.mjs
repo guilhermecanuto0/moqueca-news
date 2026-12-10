@@ -19,13 +19,16 @@ export const VAGAS_NOTICIA = {
 
 /**
  * Grade do moqueca.news (@moqueca.es), revista com as métricas de dez/2026: o dia com 9 reels teve mediana de 15 views,
- * e os horários fortes foram 9h–11h, 13h e 16h. Agora são 5 notícias, todas narradas, e 1 curiosidade.
+ * e os horários fortes foram 9h–11h, 13h e 16h. Agora são 6 notícias, todas narradas.
+ * Sem curiosidade desde 10/12/2026: as do moqueca tiveram 12, 13 e 118 views, contra mediana de 136 das notícias;
+ * a vaga virou notícia às 11h45 (entre 10h30 e 13h, para não encostar em nenhuma).
  */
 export const GRADE_MOQUECA = {
-  curiosidade: ["12:15"],
+  curiosidade: [],
   noticia: {
     "09:00": "narrado",
     "10:30": "narrado",
+    "11:45": "narrado",
     "13:00": "narrado",
     "16:30": "narrado",
     "20:00": "narrado",

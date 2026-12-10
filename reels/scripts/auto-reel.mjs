@@ -27,8 +27,8 @@ if (VAGA && !VAGAS_NOTICIA[VAGA]) throw new Error(`Vaga desconhecida: ${VAGA}`);
 const moqueca = marca.id === "moqueca";
 // marcas que geram o próprio reel narrado aqui (moqueca e Vargem Alta Agora); o Correio gera dentro de gerarEPostar
 const NARRADO_PROPRIO = { moqueca: "./narrado-moqueca.mjs", vargem: "./narrado-vargem.mjs" }[marca.id];
-// curiosidades, reel de teste e stories: as duas marcas (o moqueca pode desligar com MOQUECA_CURIOSIDADES=0)
-const COM_CURIOSIDADES = marca.id === "correio" || marca.id === "vargem" || (moqueca && process.env.MOQUECA_CURIOSIDADES !== "0");
+// curiosidades: Correio e Vargem; o moqueca só com MOQUECA_CURIOSIDADES=1 (desligado em 10/12/2026: 12–118 views)
+const COM_CURIOSIDADES = marca.id === "correio" || marca.id === "vargem" || (moqueca && process.env.MOQUECA_CURIOSIDADES === "1");
 const c = marca.colunas;
 const MIN_GAP_MIN = 50; // evita dois reels colados se o agendador disparar duas vezes
 
