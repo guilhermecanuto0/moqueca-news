@@ -8,7 +8,7 @@ import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
 import { GRADES, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
-import { ehPolemica } from "./regras.mjs";
+import { ehPolemica, ehCrime } from "./regras.mjs";
 import { ehServico, ehUrgente, cabe, contar, testeLigado, desligarTeste, anotarTeste, testesRecentes } from "./viral.mjs";
 
 const simulate = process.argv.includes("--simular");
@@ -376,15 +376,17 @@ async function main() {
   // novidade de caso viral vai na frente, seja qual for a ordem da IA
   if (VIRAIS.length) r.ordem = [...r.ordem.filter(doCaso), ...r.ordem.filter((a) => !doCaso(a))];
   // moqueca, entre as 6 primeiras: foto escura vai para o fim da fila (3 s, 11 views); foto que sairia ilustrativa
-  // só cede o lugar às de foto boa dessas 6 (5 s, mas views na média: o tema ainda pesa mais). Caso viral não mexe.
+  // só cede o lugar às de foto boa dessas 6 (5 s, mas views na média: o tema ainda pesa mais). Caso policial com
+  // foto recusada também vai para o fim: não sai com imagem ilustrativa (vale até para caso viral).
   if (moqueca) {
     const topo = r.ordem.slice(0, 6);
     const resto = r.ordem.slice(6);
     const boas = [], ilustrativas = [], escuras = [];
     for (const a of topo) {
-      const motivo = doCaso(a) ? null : await problemaDaFoto(a);
+      let motivo = await problemaDaFoto(a);
+      if (motivo && doCaso(a) && !ehCrime(a)) motivo = null;
       if (motivo) console.log(`  (foto fraca: ${a.title.slice(0, 60)} — ${motivo})`);
-      (motivo?.startsWith("foto escura") ? escuras : motivo ? ilustrativas : boas).push(a);
+      (motivo?.startsWith("foto escura") || (motivo && ehCrime(a)) ? escuras : motivo ? ilustrativas : boas).push(a);
     }
     r.ordem = [...boas, ...ilustrativas, ...resto, ...escuras];
   }

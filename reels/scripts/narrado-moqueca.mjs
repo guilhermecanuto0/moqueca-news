@@ -14,6 +14,7 @@ import sharp from "sharp";
 import { createClient } from "@supabase/supabase-js";
 import { getArticle, CATEGORIES } from "./make-reel.mjs";
 import { MARCAS, garantirHashtags } from "./marcas.mjs";
+import { ehCrime } from "./regras.mjs";
 import { narrar } from "./voz.mjs";
 import { roteiroNarrado, manchete } from "./roteiro-narrado.mjs";
 import { buildNarradaMoqueca } from "./composicao-narrada-moqueca.mjs";
@@ -218,6 +219,8 @@ async function renderizar(r, { render = true, seguir = false } = {}) {
       try {
         entrada = await baixarFoto(b.imagem.url);
       } catch (e) {
+        // caso policial nunca sai com foto ilustrativa (praia ensolarada num assassinato: o reel foi apagado em 10/12)
+        if (r.policial) throw new Error(`foto da notícia recusada (${e.message}) em caso policial: sem imagem ilustrativa`);
         // o site da fonte recusou a foto: usa uma foto do acervo como imagem ilustrativa (com o crédito certo)
         const f = await fotoIlustrativa(r.lugar);
         console.log(`  (foto da notícia indisponível: ${e.message}; usando ilustrativa ${f.id})`);
@@ -276,6 +279,7 @@ export async function narradoNoticia(idOrSlug, opts) {
   const feito = await renderizar(
     {
       chave: a.slug.slice(0, 60),
+      policial: ehCrime(a),
       titulo: roteiro.titulo,
       editoria: marca.editoria(a, CATEGORIES).name,
       lugar: lugarDe(a),
