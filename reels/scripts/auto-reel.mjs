@@ -70,6 +70,55 @@ function mesmoFato(a, b) {
 }
 
 /**
+ * Casos que viralizaram no moqueca nos últimos 4 dias (dez/2026: o caso do padre em Vila Velha foi de ~200 views
+ * para 8.083 na 3ª notícia, a da prisão). Novidade num desses casos fura a fila e não é barrada como "mesmo fato".
+ */
+const GENERICAS = /^(polic|preso|presa|prisa|homem|mulhe|morre|morte|cidad|bairr|grand|vitor|vila|velha|serra|caria|guara|linha|onibu|apos|esta|sera|anos)$/;
+async function casosVirais() {
+  if (!moqueca || !process.env.WOOPSOCIAL_API_KEY) return [];
+  try {
+    const woop = async (rota) => {
+      const res = await fetch(`https://api.woopsocial.com/v1${rota}`, {
+        headers: { Authorization: `Bearer ${process.env.WOOPSOCIAL_API_KEY?.trim()}` },
+        signal: AbortSignal.timeout(60000),
+      });
+      if (!res.ok) throw new Error(`WoopSocial ${res.status}`);
+      return res.json();
+    };
+    const projectId = process.env.WOOPSOCIAL_PROJECT_ID || (await woop("/projects"))[0]?.id;
+    const alvo = marca.perfil.replace(/^@/, "").toLowerCase();
+    const conta = (await woop(`/social-accounts?projectId=${projectId}`)).find(
+      (x) => x.platform === "INSTAGRAM" && String(x.username ?? "").toLowerCase() === alvo,
+    );
+    if (!conta) return [];
+    const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    const q = new URLSearchParams({ startDate: d(4), endDate: d(0), sortBy: "views", socialAccountId: conta.id, platform: "INSTAGRAM", limit: "80" });
+    const posts = ((await woop(`/social-account-posts/analytics?${q}`)).socialAccountPosts ?? []).filter((p) => p.text && p.metrics?.views != null);
+    const views = posts.map((p) => p.metrics.views).sort((a, b) => a - b);
+    const mediana = views[Math.floor(views.length / 2)] ?? 0;
+    const corte = Math.max(500, 4 * mediana);
+    return posts
+      .filter((p) => p.metrics.views >= corte)
+      // compara com o título e o começo da legenda (onde estão os nomes: "padre Paulo Régis Silvestre")
+      .map((p) => ({ titulo: p.text.split("\n")[0].replace(/^.*?\|\s*/, ""), texto: p.text.split(/\n\s*📲/)[0].slice(0, 400), views: p.metrics.views }));
+  } catch (e) {
+    console.warn(`  (casos virais: ${e.message.slice(0, 120)})`);
+    return [];
+  }
+}
+/** Mesmo caso (não necessariamente o mesmo fato): 2 palavras fortes em comum, fora as genéricas de polícia e lugar */
+function mesmoCaso(a, b) {
+  const [x, y] = [raizes(a), raizes(b)].map((r) => new Set([...r].filter((w) => !GENERICAS.test(w))));
+  return [...x].filter((w) => y.has(w)).length >= 2;
+}
+/** Quase o mesmo título: aí é repetição, mesmo num caso viral */
+function quaseIgual(a, b) {
+  const [x, y] = [raizes(a), raizes(b)];
+  return [...x].filter((w) => y.has(w)).length / Math.min(x.size, y.size) >= 0.8;
+}
+let VIRAIS = [];
+
+/**
  * Ordem de prioridade, mais duas listas: serviço (vai só para o story) e urgentes (fora da grade).
  * Sem IA: nota e horário, e as palavras de viral.mjs.
  */
@@ -81,6 +130,9 @@ async function rank(list, posted) {
   const contents = [
     `Vai ao ar: ${br(VAGA ? (quandoNoticia(VAGA) ?? new Date()) : new Date())}`,
     "",
+    ...(VIRAIS.length
+      ? ["Casos que VIRALIZARAM no perfil nos últimos dias (novidade nesses casos é prioridade máxima: prisão, achado, vídeo novo, desfecho):", ...VIRAIS.map((v) => `- ${v.titulo} (${v.views} views)`), ""]
+      : []),
     "Reels já postados nas últimas 48h:",
     ...(posted.length ? posted.map((p) => `- [${p.category}] ${p.title}`) : ["(nenhum)"]),
     "",
@@ -290,12 +342,19 @@ async function main() {
     console.log(`Último reel há menos de ${MIN_GAP_MIN} min. Nada a fazer.`);
     return;
   }
-  const list = (await candidates()).filter((a) => !posted.some((p) => mesmoFato(a.title, p.title)));
+  VIRAIS = await casosVirais();
+  if (VIRAIS.length) console.log(`Casos virais: ${VIRAIS.map((v) => `${v.titulo} (${v.views})`).join(" · ")}`);
+  const doCaso = (a) => VIRAIS.some((v) => mesmoCaso(a.title, v.texto));
+  const list = (await candidates()).filter((a) =>
+    doCaso(a) ? !posted.some((p) => quaseIgual(a.title, p.title)) : !posted.some((p) => mesmoFato(a.title, p.title)),
+  );
   if (!list.length) {
     console.log("Nenhuma notícia nova com foto para virar reel.");
     return;
   }
   const r = await rank(list, posted);
+  // novidade de caso viral vai na frente, seja qual for a ordem da IA
+  if (VIRAIS.length) r.ordem = [...r.ordem.filter(doCaso), ...r.ordem.filter((a) => !doCaso(a))];
   // Correio: polêmica local (dinheiro público, Câmara x prefeito) nunca vai só para o story
   if (correio) for (const a of list) if (ehPolemica(a)) r.servico.delete(a.id);
   if (URGENTE) return urgente(r);
