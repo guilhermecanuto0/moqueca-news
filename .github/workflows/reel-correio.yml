@@ -112,9 +112,11 @@ jobs:
         working-directory: reels
         run: node scripts/reel-status.mjs "${{ inputs.article_id }}" erro --marca correio
 
+      # só guarda o vídeo quando dá erro: cada reel postado guardado por 7 dias passou dos 500 MB do plano grátis (3,1 GB em 10/12)
       - name: Guardar o vídeo
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: reel-correio-${{ inputs.article_id || github.run_id }}
           path: reels/out/correio/*.mp4
+          retention-days: 2

@@ -61,8 +61,9 @@ jobs:
         run: node scripts/auto-reel.mjs --marca correio --formato narrado --urgente
 
       - name: Guardar o vídeo
-        if: always() && steps.tem.outputs.tem == '1'
+        if: failure() && steps.tem.outputs.tem == '1'
         uses: actions/upload-artifact@v4
         with:
           name: urgente-correio-${{ github.run_id }}
           path: reels/out/correio/*.mp4
+          retention-days: 2
