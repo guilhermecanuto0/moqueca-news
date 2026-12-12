@@ -45,7 +45,7 @@ const br = (d) =>
 async function recentReels() {
   const { data, error } = await sb
     .from("articles")
-    .select(`title,category,${c.atualizado}`)
+    .select(`title,category,${c.atualizado},${c.post}`)
     .eq(c.status, "postado")
     .gte(c.atualizado, since(48))
     .order(c.atualizado, { ascending: false });
@@ -401,6 +401,18 @@ async function main() {
   r.ordem.slice(0, 6).forEach((a, i) => console.log(`  ${i + 1}. [${a.category}] nota ${a.relevance} · ${a.title}${correio ? marcaDe(a) : ""}`));
   if (simulate) return;
   const quando = VAGA ? quandoNoticia(VAGA) : null;
+  // a vaga pode ser chamada duas vezes (relógio + agendador do GitHub de reserva): se já há reel agendado
+  // para o mesmo horário, não faz outro
+  if (quando) {
+    const { agendamentoPost } = await import("./post-reel.mjs");
+    for (const p of posted.filter((x) => x[c.post]).slice(0, 12)) {
+      const ag = await agendamentoPost(p[c.post]);
+      if (ag?.para && Math.abs(ag.para - quando) < 10 * 60e3 && ag.situacao !== "FAILED") {
+        console.log(`Vaga ${VAGA} já tem reel agendado (${p.title.slice(0, 60)}). Nada a fazer.`);
+        return;
+      }
+    }
+  }
 
   if (fracas.length && (await cabe("servico"))) {
     const a = fracas[0];

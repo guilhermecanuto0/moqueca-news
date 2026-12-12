@@ -60,6 +60,17 @@ async function caption(a, marca) {
   return fallback;
 }
 
+/** Post agendado: { para: Date|null, situacao } (null se não deu para consultar) */
+export async function agendamentoPost(postId) {
+  try {
+    const p = await woop(`/posts/${postId}`);
+    const para = p.schedule?.scheduledFor ? new Date(p.schedule.scheduledFor) : null;
+    return { para, situacao: p.socialAccountPosts?.[0]?.deliveryStatus ?? null };
+  } catch {
+    return null;
+  }
+}
+
 /** Situação da publicação no Instagram: "PUBLISHED", "FAILED"... (null se não deu para consultar) */
 export async function situacaoPost(postId) {
   try {

@@ -1,0 +1,31 @@
+name: Relógio do moqueca (dispara o reel na hora)
+
+# O agendador do GitHub atrasa de 50 min a 15 h, então quem chama este relógio no minuto certo é o
+# cron-job.org (POST no workflow_dispatch), 6 vezes por dia, horário de Brasília:
+#   08:07 09:37 10:37 12:07 15:37 19:07  (1 h antes das vagas 09:00 10:30 11:45 13:00 16:30 20:00)
+# Sem schedule aqui: o repositório é privado e cada chamada gasta 1 min do Actions.
+# Job rápido (~15 s): se faltam 40-75 min para uma vaga da grade e ela ainda não foi disparada, dispara o reel.yml.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relogio-moqueca
+  cancel-in-progress: false
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: É hora de reel?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node .github/relogio-moqueca.mjs

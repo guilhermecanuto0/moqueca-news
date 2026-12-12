@@ -1,9 +1,11 @@
 name: Reel no Instagram
+run-name: ${{ inputs.vaga && format('Reel da vaga {0}', inputs.vaga) || 'Reel no Instagram' }}
 
 # @moqueca.es — grade diária em reels/scripts/agenda.mjs (GRADE_MOQUECA, horário de Brasília):
 #   notícias      9h, 10h30, 11h45, 13h, 16h30 e 20h (todas narradas, 15–22 s; peso por tema: crime, chuva e interior sobem)
 #   curiosidade   desligada desde 10/12/2026 (MOQUECA_CURIOSIDADES=1 religa; pautas em reels/pautas/moqueca.json)
-# O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica AGENDADO no WoopSocial.
+# Quem dispara na hora é o Relógio (relogio-moqueca.yml, chamado pelo cron-job.org): ~1 h antes de cada vaga.
+# O schedule abaixo é só reserva (o GitHub atrasa de 50 min a 15 h); vaga já agendada no WoopSocial não ganha outro reel.
 # Alcance: até 2 notícias fortes vão também para o story; depois da vaga das 20h, o resumo do dia
 # (21h40) e os 2 reels mais vistos (22h) vão para o story.
 # Manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia; publica na hora.
@@ -20,6 +22,10 @@ on:
     inputs:
       article_id:
         description: "ID da notícia (vazio = escolher automaticamente)"
+        required: false
+        default: ""
+      vaga:
+        description: "Vaga da grade (09:00, 10:30...; vazio = publica agora). Usado pelo Relógio"
         required: false
         default: ""
       formato:
@@ -77,7 +83,7 @@ jobs:
             "37 13 * * *") v=13:00 f=narrado ;;
             "7 17 * * *") v=16:30 f=narrado ;;
             "37 20 * * *") v=20:00 f=narrado ;;
-            *) v= f="${{ inputs.formato }}" ;;
+            *) v="${{ inputs.vaga }}" f="${{ inputs.formato }}" ;;
           esac
           echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"
           echo "vaga=$v" >> "$GITHUB_OUTPUT"

@@ -69,6 +69,9 @@ export const horaDaVaga = (vaga, d = dia()) => new Date(`${d}T${vaga}:00-03:00`)
 
 const FOLGA = 5 * 60e3; // o agendamento precisa de alguma antecedência
 const RESPIRO = 30 * 60e3; // distância mínima entre uma notícia atrasada e uma curiosidade
+// nenhuma execução começa mais de ~2h30 antes da vaga: vaga a mais de 4 h é a de ontem chegando atrasada
+// (o GitHub chegou a atrasar 15 h em 11/12/2026 e o reel das 20h tomou a vaga das 20h do dia seguinte): sai na hora
+const ANTECEDENCIA_MAX = 4 * 3600e3;
 
 /**
  * Quando a notícia vai ao ar: na hora da vaga ou, se ela já passou, agora (null = publicar na hora).
@@ -76,6 +79,7 @@ const RESPIRO = 30 * 60e3; // distância mínima entre uma notícia atrasada e u
  */
 export function quandoNoticia(vaga, agora = new Date()) {
   const alvo = vaga ? horaDaVaga(vaga, dia(agora)) : agora;
+  if (alvo - agora > ANTECEDENCIA_MAX) return null;
   if (alvo - agora > FOLGA) return alvo;
   for (const v of VAGAS_CURIOSIDADE) {
     const c = horaDaVaga(v, dia(agora));
