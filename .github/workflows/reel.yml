@@ -5,19 +5,13 @@ run-name: ${{ inputs.vaga && format('Reel da vaga {0}', inputs.vaga) || 'Reel no
 #   notícias      9h, 10h30, 11h45, 13h, 16h30 e 20h (todas narradas, 15–22 s; peso por tema: crime, chuva e interior sobem)
 #   curiosidade   desligada desde 10/12/2026 (MOQUECA_CURIOSIDADES=1 religa; pautas em reels/pautas/moqueca.json)
 # Quem dispara na hora é o Relógio (relogio-moqueca.yml, chamado pelo cron-job.org): ~1 h antes de cada vaga.
-# O schedule abaixo é só reserva (o GitHub atrasa de 50 min a 15 h); vaga já agendada no WoopSocial não ganha outro reel.
+# Vaga já agendada no WoopSocial não ganha outro reel.
 # Alcance: até 2 notícias fortes vão também para o story; depois da vaga das 20h, o resumo do dia
 # (21h40) e os 2 reels mais vistos (22h) vão para o story.
 # Manual: botão "🎬 Gerar reel" do painel (ou aba Actions) com o ID da notícia; publica na hora.
 on:
-  schedule:
-    # cada linha é uma vaga; a vaga sai do horário, no passo "Formato"
-    - cron: "37 9 * * *" # vai ao ar às 09:00
-    - cron: "7 11 * * *" # vai ao ar às 10:30
-    - cron: "22 12 * * *" # vai ao ar às 11:45
-    - cron: "37 13 * * *" # vai ao ar às 13:00
-    - cron: "7 17 * * *" # vai ao ar às 16:30
-    - cron: "37 20 * * *" # vai ao ar às 20:00
+  # sem schedule desde 12/12/2026: quem dispara é o Relógio (relogio-moqueca.yml), chamado pelo cron-job.org
+  # 1 h antes de cada vaga (09:00 10:30 11:45 13:00 16:30 20:00). O agendador do GitHub atrasava até 15 h.
   workflow_dispatch:
     inputs:
       article_id:
