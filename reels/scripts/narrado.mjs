@@ -23,6 +23,8 @@ const marca = MARCAS.correio;
 const UA = { "User-Agent": "CorreioDoItabiraBot/1.0 (reels de Cachoeiro; Instagram @correiodoitabira)" };
 
 export const acervo = () => readFile(path.join(REELS, "acervo", "acervo.json"), "utf8").then(JSON.parse);
+// Fila de curiosidades (dez/2026): personagem, mistério e coisa estranha da região rendem mais que patrimônio e
+// história institucional (dançarina com cobras 1,7 mil e ema gigante 515 contra ~190). Novas pautas: gente primeiro.
 export const pautas = () => readFile(path.join(REELS, "pautas", "correio.json"), "utf8").then(JSON.parse);
 
 // ---- pautas já postadas: guardadas num arquivo privado do Supabase Storage ----

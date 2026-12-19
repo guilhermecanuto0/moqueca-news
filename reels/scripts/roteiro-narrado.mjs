@@ -2,6 +2,7 @@
 // Trava: todo número que aparece num quadro de dados precisa existir no texto original.
 import { novaIA } from "./ia.mjs";
 import { MODELOS } from "./modelos.mjs";
+import { ehPolemica } from "./regras.mjs";
 
 const BLOCOS_PADRAO = "3 a 5 blocos de narração, na ordem. Total de 65 a 95 palavras (25 a 35 segundos).";
 const esquema = (blocosDesc = BLOCOS_PADRAO) => ({
@@ -129,7 +130,12 @@ export async function roteiroNarrado(a, { system = SYSTEM, blocos: blocosDesc, m
   const ai = novaIA();
   const models = MODELOS;
   const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long" });
-  const contents = `O reel vai ao ar hoje, ${agora}. Use "hoje", "amanhã" ou o dia da semana só se estiver certo nessa data; na dúvida, diga a data.\n\nTítulo: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}`;
+  // Correio, polêmica: o reel termina pedindo comentário (é o tema mais compartilhado, e quase ninguém comenta)
+  const comenta =
+    system === SYSTEM && ehPolemica(a)
+      ? `\n\nEsta notícia é de dinheiro público ou conflito no município. O ÚLTIMO bloco (obrigatório, separado dos outros), em vez do pedido para mandar, é SÓ uma pergunta direta e neutra ao morador, que não insinue culpa, terminada em "Comenta aqui." (ex.: "E você, acha que esse dinheiro chegou a quem precisava? Comenta aqui."). A "pergunta" é essa mesma pergunta, sem o "Comenta aqui".`
+      : "";
+  const contents = `O reel vai ao ar hoje, ${agora}. Use "hoje", "amanhã" ou o dia da semana só se estiver certo nessa data; na dúvida, diga a data.\n\nTítulo: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 4000)}${comenta}`;
   // 2ª volta só se a 1ª esbarrou no limite por minuto da cota grátis (429)
   let limite = false;
   for (const [model, volta] of [...models.map((m) => [m, 1]), ...models.map((m) => [m, 2])]) {

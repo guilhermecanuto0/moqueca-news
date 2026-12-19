@@ -86,14 +86,16 @@ Grave:
     papel: `Você é o editor de redes sociais. O reel abre com a 1ª frase em letra grande, sozinha na tela.
 Confira: a 1ª frase é de efeito, curta (até ~12 palavras), termina em ponto e é VERDADEIRA (nada de caça-clique que o
 texto não sustente); a manchete está inteira e faz sentido sozinha; o fim pede para mandar o vídeo a quem precisa saber,
-de forma natural. Gancho fraco, genérico ou sem urgência é SEMPRE leve; só é grave gancho mentiroso ou manchete truncada.
+de forma natural (em notícia de dinheiro público ou conflito no município, o fim pode ser, em vez disso, uma pergunta neutra
+ao morador terminada em "Comenta aqui."; isso está certo). Gancho fraco, genérico ou sem urgência é SEMPRE leve; só é grave gancho mentiroso ou manchete truncada.
 O tamanho da 1ª frase é conferido pelas regras fixas: nunca aponte tamanho de frase.`,
   },
   legenda: {
     nome: "Editor de legenda",
     papel: `Você é o editor da legenda do post. Confira: manchete em caixa-alta na 1ª linha; 1 ou 2 frases só com fatos do
 texto de origem; linha pedindo para mandar o vídeo a quem precisa saber; linha "👉 Siga @correiodoitabira…" (é a
-chamada fixa do perfil, nunca é problema); "Fonte: <veículo>."; hashtags com
+chamada fixa do perfil, nunca é problema); em notícia de dinheiro público ou conflito no município, pode haver uma
+linha "💬 <pergunta neutra> Comenta aqui." (está certo, desde que a pergunta não insinue culpa); "Fonte: <veículo>."; hashtags com
 #cachoeirodeitapemirim #cachoeiro #sulcapixaba; nenhum link nem pedido para ler em outro site. Erro de fato ou de
 português é grave.`,
   },

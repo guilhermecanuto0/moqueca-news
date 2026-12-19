@@ -8,7 +8,7 @@ import { setReelStatus } from "./reel-status.mjs";
 import { marcaDosArgs } from "./marcas.mjs";
 import { GRADES, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
-import { ehPolemica, ehCrime } from "./regras.mjs";
+import { ehPolemica, ehCrime, ehTempoComum, ehTempoExtremo } from "./regras.mjs";
 import { ehServico, ehUrgente, cabe, contar, testeLigado, desligarTeste, anotarTeste, testesRecentes } from "./viral.mjs";
 
 const simulate = process.argv.includes("--simular");
@@ -260,7 +260,7 @@ async function curiosidadesDoDia() {
 }
 
 /**
- * Fora da grade: fato grave das últimas 3 horas sai na hora (no máximo 2 por dia), com story logo depois.
+ * Fora da grade: fato grave das últimas 3 horas sai na hora (no máximo 3 por dia), com story logo depois.
  * Se uma vaga da grade está a menos de 40 min, deixa para ela (a notícia já vai no topo da lista).
  */
 async function urgente({ ordem, urgentes }) {
@@ -391,7 +391,10 @@ async function main() {
     r.ordem = [...boas, ...ilustrativas, ...resto, ...escuras];
   }
   // Correio: polêmica local (dinheiro público, Câmara x prefeito) nunca vai só para o story
-  if (correio) for (const a of list) if (ehPolemica(a)) r.servico.delete(a.id);
+  // nem tempo extremo (alerta, cheia, ilhados, desabrigados): esse é notícia, não serviço
+  if (correio) for (const a of list) if (ehPolemica(a) || ehTempoExtremo(a)) r.servico.delete(a.id);
+  // Correio: tempo sem extremo (previsão, frio, nível do rio sem cheia) rende pouco: vai para o story (dez/2026)
+  if (correio) for (const a of list) if (ehTempoComum(a) && !r.urgentes.has(a.id)) r.servico.add(a.id);
   if (URGENTE) return urgente(r);
   // no Correio, notícia de serviço não vira reel: vai para o story
   const fortes = correio ? r.ordem.filter((a) => !r.servico.has(a.id)) : r.ordem;

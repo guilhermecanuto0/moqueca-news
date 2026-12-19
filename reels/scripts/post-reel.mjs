@@ -49,7 +49,7 @@ async function caption(a, marca) {
     try {
       const r = await ai.models.generateContent({
         model: model.trim(),
-        contents: `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 3000)}`,
+        contents: `Título: ${a.title}\nLinha fina: ${a.subtitle}\nCidade: ${a.city ?? "—"}\nVeículo de origem: ${a.source_name ?? "—"}\n\nTexto:\n${a.body.slice(0, 3000)}${marca.legendaExtra?.(a) ? `\n\n${marca.legendaExtra(a)}` : ""}`,
         config: { systemInstruction: marca.legendaSystem },
       });
       if (r.text?.trim().length > 40) return r.text.trim().slice(0, 2100);

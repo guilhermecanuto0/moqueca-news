@@ -1,13 +1,14 @@
 name: Urgente do Correio do Itabira
 
-# Fora da grade: de hora em hora (7h às 22h de Brasília) confere se chegou fato grave do Sul do ES
-# (morte, acidente grave, enchente, alerta de temporal, incêndio...). Se chegou, o reel sai na hora,
-# com story logo depois. No máximo 2 por dia; perto de uma vaga da grade, deixa para ela.
+# Fora da grade: confere se chegou fato grave do Sul do ES. A coleta (/api/ingest) roda a cada 2 h (6h às 22h de
+# Brasília) e, quando traz fato grave, já dispara este robô na hora. Os horários abaixo são a reserva: 12 e 40 min
+# depois de cada coleta (o GitHub pula muitos agendamentos; em dez/2026 rodava ~4 vezes por dia em vez de 16).
+# Fato grave: morte, crime grave, desaparecimento, enchente, desabrigados, alerta de temporal... O reel sai na hora,
+# com story logo depois. No máximo 3 por dia; perto de uma vaga da grade, deixa para ela.
 # A primeira checagem é leve (sem instalar nada): quando não há nada, a execução leva segundos.
 on:
   schedule:
-    - cron: "7 10-23 * * *"
-    - cron: "7 0,1 * * *"
+    - cron: "12,40 1,9-23/2 * * *"
   workflow_dispatch:
 
 concurrency:

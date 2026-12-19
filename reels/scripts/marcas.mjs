@@ -3,7 +3,7 @@
 // Escolha pela linha de comando: --marca correio (padrão: moqueca)
 import { buildComposition as moquecaComposition } from "./composicao.mjs";
 import { buildComposition as correioComposition } from "./composicao-correio.mjs";
-import { ehPolemica, ehCrime, ehServico, ehAcidenteSemMorte, ehForaDaRegiao, ehUrgente } from "./regras.mjs";
+import { ehPolemica, ehCrime, ehServico, ehAcidenteSemMorte, ehForaDaRegiao, ehUrgente, ehTragedia, citaPessoa, ehTempoComum } from "./regras.mjs";
 
 const norm = (s) =>
   String(s ?? "")
@@ -192,20 +192,26 @@ Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande cli
     },
     rankSystem: `Você é o editor do Correio do Itabira, perfil de notícias no Instagram de Cachoeiro de Itapemirim e do Sul do Espírito Santo.
 Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ser o perfil que todo cachoeirense segue e comenta.
-Ordem de prioridade (medida nos números do perfil):
-1. Dinheiro público e conflito no município: Câmara contra prefeito, contas rejeitadas, CPI, cassação, obra parada ou atrasada,
-   contrato, licitação suspeita, reajuste de IPTU ou tarifa, uso de verba da enchente, investigação do MP ou do TCE sobre a cidade.
-2. Crime e polícia na região: operação, apreensão, prisão, caso que o bairro comenta.
-3. Tempo extremo: alerta de temporal, enchente do Rio Itapemirim, deslizamento.
-4. Caso curioso de gente da região, orgulho cachoeirense, Estrela do Norte.
+Ordem de prioridade (medida nos números do perfil, dez/2026):
+1. Crime e polícia na região (típico de 600 views, o triplo do resto): emboscada, prisão, operação, apreensão, refém, caso que o bairro comenta.
+2. Tragédia com gente da região, de preferência com nome: morte de alguém conhecido, pedido de doação de sangue ou de ajuda,
+   desaparecimento, naufrágio, afogamento. São os reels que mais estouram (5 mil views).
+3. Dinheiro público e conflito no município (o que mais se compartilha): Câmara contra prefeito, contas rejeitadas, CPI, cassação,
+   obra parada, contrato, licitação suspeita, reajuste de IPTU ou tarifa, verba da enchente, investigação do MP ou do TCE.
+4. Tempo só quando é extremo: desabrigados, cheia do Rio Itapemirim, alerta laranja ou vermelho, deslizamento.
+5. Caso curioso de gente da região, orgulho cachoeirense, Estrela do Norte.
+- Marataízes, Mimoso, Castelo, Vargem Alta, Itapemirim e as vizinhas rendem tanto quanto Cachoeiro: não descarte o Sul.
 - Cachoeiro vem na frente; depois Marataízes, Itapemirim, Alegre, Castelo e as vizinhas.
 - Só entram se não houver nada melhor: acidente sem morte, evento, show, festa, feira, curso, vaga, homenagem, anúncio de prefeitura.
+- Previsão do tempo, frio, calor e nível do rio sem cheia rendem pouco: vão para o story (lista servico), não para o reel.
 - NUNCA: política estadual ou nacional (governador, deputados, Assembleia, Brasília), mesmo que cite Cachoeiro. O perfil é só do Sul do ES.
 - A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado (evento de ontem, vaga "desta quinta" na sexta, previsão vencida).
 - Evite: agenda institucional e o mesmo fato dos reels já postados, mesmo com outro título ou de outra fonte.
 Responda em JSON:
 - ids: os IDs, do melhor para o pior.
-- servico: os IDs de serviço e agenda (vagas de emprego, cursos, feiras, vacinação, eventos, shows, Carnaval, inscrições, homenagens). Esses vão só para o story.
+- servico: os IDs de serviço e agenda (vagas de emprego, cursos, feiras, vacinação, eventos, shows, Carnaval, inscrições, homenagens,
+  horário de atendimento, plano aprovado em conselho, previsão do tempo e nível do rio sem alerta). Esses vão só para o story.
+  Alerta da Defesa Civil, cheia, enchente, ilhados e desabrigados NUNCA são serviço.
   Polêmica com dinheiro público ou conflito na Câmara/prefeitura NUNCA é serviço.
 - urgentes: só fatos graves que acabaram de acontecer e mexem com a cidade agora (morte, enchente,
   alerta de temporal, incêndio, interdição, prisão de autoridade). Saem na hora, fora da grade. Na maioria das vezes a lista fica vazia.`,
@@ -221,13 +227,17 @@ Responda em JSON:
         .limit(120);
       if (error) throw error;
       // fontes locais (status "correio"): vale cidade do Sul ou sem cidade; do Moqueca: só cidade do Sul
-      // peso pelo que o perfil mostrou que rende: polêmica local e crime sobem; serviço e acidente sem morte descem
+      // peso pelo que o perfil mostrou que rende (dez/2026): crime (típico de 618 views) e tragédia com gente sobem mais;
+      // polêmica é a mais compartilhada; serviço (8 views) e tempo sem extremo (144) descem
       const peso = (a) =>
         (a.relevance ?? 0) +
         (isCachoeiro(a.city) || (a.status === "correio" && !a.city) ? 3 : 0) +
         (ehPolemica(a) ? 4 : 0) +
-        (ehCrime(a) ? 3 : 0) -
+        (ehCrime(a) ? 5 : 0) +
+        (ehTragedia(a) ? 3 : 0) +
+        ((ehCrime(a) || ehTragedia(a)) && citaPessoa(a) ? 2 : 0) -
         (ehServico(a) ? 5 : 0) -
+        (ehTempoComum(a) ? 4 : 0) -
         (ehAcidenteSemMorte(a) ? 2 : 0);
       return data
         .filter((a) => !a.correio_reel_status)
@@ -246,7 +256,13 @@ Formato obrigatório:
 - Na linha seguinte, exatamente: "👉 Siga @correiodoitabira e saiba o que acontece em Cachoeiro e no Sul do ES."
 - Linha em branco, depois só: "Fonte: <nome do veículo>." Nunca mande ler a matéria em outro site nem cite link.
 - Linha em branco, depois 4 a 6 hashtags sem acento, sempre com #cachoeirodeitapemirim #cachoeiro #sulcapixaba e a cidade da notícia.
-Além do 📲 e do 👉, no máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+- Notícia de dinheiro público ou conflito no município (Câmara, prefeitura, contas, verba, obra, MP, TCE): logo depois do
+  resumo, uma linha com uma pergunta direta e neutra ao morador, que não insinue culpa, terminada em "Comenta aqui."
+  (ex.: "💬 Você acha que esse dinheiro chegou a quem precisava? Comenta aqui."). Comentário é o que mais leva o reel adiante.
+Além do 📲, do 👉 e do 💬, no máximo um emoji em todo o texto, e só se informar algo (⚠️ alerta, 🚧 obra). Nunca use caça-clique. Até 600 caracteres.`,
+    // polêmica: a legenda pede comentário (dez/2026: 50 comentários em 57 mil views)
+    legendaExtra: (a) =>
+      ehPolemica(a) ? "Esta é uma notícia de dinheiro público ou conflito no município: inclua a linha 💬 com a pergunta, terminada em \"Comenta aqui.\"" : "",
     // compartilhar é o que mais faz um perfil pequeno crescer: toda legenda pede
     chamadaCompartilhar: (a) =>
       `📲 Manda pra quem ${a.city && !isCachoeiro(a.city) ? `mora em ${a.city}` : "é de Cachoeiro"} e precisa saber disso.\n${SIGA_CORREIO}`,

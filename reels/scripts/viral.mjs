@@ -8,7 +8,7 @@ import { ehServico, ehUrgente } from "./regras.mjs";
 export { ehServico, ehUrgente };
 
 /** Quantos stories de cada tipo por dia, no máximo (para quem segue não começar a pular) */
-export const LIMITE = { curiosidade: 2, destaque: 2, servico: 2, urgente: 2, resumo: 1, maisVistos: 2 };
+export const LIMITE = { curiosidade: 2, destaque: 2, servico: 2, urgente: 3, resumo: 1, maisVistos: 2 };
 
 const sb = () =>
   createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
