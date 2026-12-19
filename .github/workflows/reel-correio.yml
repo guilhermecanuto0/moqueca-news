@@ -1,26 +1,20 @@
 name: Reel do Correio do Itabira
+run-name: ${{ inputs.vaga && format('Reel do Correio da vaga {0}', inputs.vaga) || 'Reel do Correio do Itabira' }}
 
 # Reels de Cachoeiro de Itapemirim e do Sul do ES no @correiodoitabira (visual de jornal clássico).
 # 10 por dia, com a grade em reels/scripts/agenda.mjs (horário de Brasília):
 #   curiosidades  12h15 e 19h (os melhores horários)
 #   notícias      6h45, 8h, 9h30, 11h, 14h, 16h, 17h30 e 21h, alternando cartão e narrado
-# O GitHub atrasa de 50 min a 2h20: cada execução começa ~2h30 antes e o reel fica agendado no WoopSocial.
+# Quem dispara na hora é o Relógio (relogio-correio.yml, chamado pelo cron-job.org): ~1 h antes de cada vaga,
+# e o reel fica agendado no WoopSocial. Vaga já agendada não ganha outro reel.
 # Toda execução também confere as duas curiosidades do dia e agenda a que faltar.
 # Alcance (reels/scripts/viral.mjs): a curiosidade das 12h15 sai como reel de teste (primeiro para quem não segue);
 # as duas curiosidades e até 2 notícias de impacto também vão para o story; notícia de serviço (vagas, cursos,
 # feiras, vacinação) vai só para o story. Fato grave fora da grade: reel-correio-urgente.yml.
 # Manual: aba Actions → "Run workflow" (formato + ID da notícia opcional); publica na hora
 on:
-  schedule:
-    # cada linha é uma vaga; a vaga sai do horário, no passo "Formato"
-    - cron: "13 7 * * *" # vai ao ar às 06:45
-    - cron: "33 8 * * *" # vai ao ar às 08:00
-    - cron: "3 10 * * *" # vai ao ar às 09:30
-    - cron: "33 11 * * *" # vai ao ar às 11:00
-    - cron: "33 14 * * *" # vai ao ar às 14:00
-    - cron: "33 16 * * *" # vai ao ar às 16:00
-    - cron: "3 18 * * *" # vai ao ar às 17:30
-    - cron: "33 21 * * *" # vai ao ar às 21:00
+  # sem schedule desde 19/12/2026: o agendador do GitHub atrasava as vagas da manhã em até 6 h (o reel das 6h45
+  # saía depois das 10h). Quem dispara é o Relógio (relogio-correio.yml).
   workflow_dispatch:
     inputs:
       formato:
@@ -30,6 +24,10 @@ on:
         default: narrado
       article_id:
         description: "ID da notícia (vazio = escolher automaticamente; não vale para pauta)"
+        required: false
+        default: ""
+      vaga:
+        description: "Vaga da grade (06:45, 08:00...; vazio = publica agora). Usado pelo Relógio"
         required: false
         default: ""
 
@@ -81,7 +79,7 @@ jobs:
             "33 16 * * *") v=16:00 f=narrado ;;
             "3 18 * * *") v=17:30 f=narrado ;;
             "33 21 * * *") v=21:00 f=narrado ;;
-            *) v= f="${{ inputs.formato }}" ;;
+            *) v="${{ inputs.vaga }}" f="${{ inputs.formato }}" ;;
           esac
           echo "formato=${f:-narrado}" >> "$GITHUB_OUTPUT"
           echo "vaga=$v" >> "$GITHUB_OUTPUT"

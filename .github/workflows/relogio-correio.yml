@@ -1,0 +1,33 @@
+name: Relógio do Correio (dispara o reel na hora)
+
+# O agendador do GitHub atrasava as vagas da manhã do Correio em até 6 h, então quem chama este relógio no minuto
+# certo é o cron-job.org (POST no workflow_dispatch), no minuto 00 das 06h, 07h, 08h, 10h, 13h, 15h, 16h e 20h
+# (Brasília), 45 a 90 min antes das vagas 06:45 08:00 09:30 11:00 14:00 16:00 17:30 21:00.
+# Job rápido (~15 s): se é hora de uma vaga e ela ainda não foi disparada, dispara o reel-correio.yml.
+# O schedule abaixo é só reserva (3 por dia): pega vaga que passou há menos de 2 h sem reel.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 13,18,1 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relogio-correio
+  cancel-in-progress: false
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - name: É hora de reel?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node .github/relogio-correio.mjs
