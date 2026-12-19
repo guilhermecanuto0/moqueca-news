@@ -52,7 +52,7 @@ export const citaPessoa = (a) =>
  * Só vira reel quando é urgente (desabrigados, cheia, alerta laranja ou vermelho); fora isso, vai para o story.
  */
 const TEMPO = /\b(chuva|chuvoso|previsao|frente fria|frio|calor|temperatura|sensacao termica|nivel do rio|rio itapemirim|defesa civil|clima|ventania|ventos?|umidade|neblina|garoa)/;
-const TEMPO_EXTREMO = /\b(alerta|cheia|enchente|ilhad|desabrig|desaloj|transbord|alag|deslizamento|desmorona|soterr|recorde|interdit|evacu|risco|temporal|granizo|calamidade|emergencia)/;
+const TEMPO_EXTREMO = /\b(alerta|vitima|resgat|acidente|ferid|morre|morte|cheia|enchente|ilhad|desabrig|desaloj|transbord|alag|deslizamento|desmorona|soterr|recorde|interdit|evacu|risco|temporal|granizo|calamidade|emergencia)/;
 export const ehTempoExtremo = (a) => TEMPO.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`)) && TEMPO_EXTREMO.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`));
 export const ehTempoComum = (a) => {
   const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
