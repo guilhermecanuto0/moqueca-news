@@ -1,1 +1,4 @@
-reels/
+reels/*
+!reels/scripts
+reels/scripts/*
+!reels/scripts/regras.mjs
