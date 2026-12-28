@@ -323,14 +323,14 @@ async function storiesDaNoite() {
     });
     if (!res.ok) throw new Error(`WoopSocial ${res.status}`);
     const posts = ((await res.json()).socialAccountPosts ?? []).filter((p) => Date.now() - new Date(p.deliveryCompletedAt ?? 0) < 26 * 3600e3);
-    const horarios = ["22:00", "22:20"];
+    const horarios = ["22:20", "22:40"]; // depois do reel das 22:00
     for (const p of posts) {
       if (!(await cabe("maisVistos"))) break;
       const video = await baixarVideo(p.postId); // só existe para reels do moqueca (os do Correio ficam de fora)
       if (!video) continue;
       console.log(`Mais visto → story: post ${p.postId} (${p.metrics?.views ?? "?"} views)`);
       if (simulate) break;
-      await publicar({ marca, video, legenda: "", quando: depois(horarios.shift() ?? "22:40"), tipo: "STORY" });
+      await publicar({ marca, video, legenda: "", quando: depois(horarios.shift() ?? "23:00"), tipo: "STORY" });
       await contar("maisVistos");
     }
   } catch (e) {

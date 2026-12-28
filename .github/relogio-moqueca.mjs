@@ -1,10 +1,10 @@
 // Relógio do @moqueca.es: dispara o reel.yml ~1 h antes de cada vaga da grade, com a vaga marcada
 // (o reel fica agendado no WoopSocial para o horário certo). Chamado pelo cron-job.org às 08:07, 09:37, 10:37,
-// 12:07, 15:37 e 19:07 (Brasília); cada janela abaixo contém uma só dessas chamadas.
+// 12:07, 15:37, 19:07 e 21:07 (Brasília); cada janela abaixo contém uma só dessas chamadas.
 import { execFileSync } from "child_process";
 
 // vagas de notícia do moqueca (mesma grade de reels/scripts/agenda.mjs, horário de Brasília)
-export const VAGAS = ["09:00", "10:30", "11:45", "13:00", "16:30", "20:00"];
+export const VAGAS = ["09:00", "10:30", "11:45", "13:00", "16:30", "20:00", "22:00"];
 const DE = 75; // dispara entre 75 min
 const ATE = 40; // e 40 min antes da vaga
 

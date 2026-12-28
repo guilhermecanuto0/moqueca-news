@@ -32,6 +32,7 @@ export const GRADE_MOQUECA = {
     "13:00": "narrado",
     "16:30": "narrado",
     "20:00": "narrado",
+    "22:00": "narrado",
   },
 };
 
