@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { novaIA } from "./ia.mjs";
 import { gerarEPostar, publicar, publicarStory } from "./post-reel.mjs";
 import { setReelStatus } from "./reel-status.mjs";
-import { marcaDosArgs } from "./marcas.mjs";
+import { fracaMoqueca, marcaDosArgs } from "./marcas.mjs";
 import { GRADES, horaDaVaga, quandoCuriosidade, quandoNoticia } from "./agenda.mjs";
 import { MODELOS } from "./modelos.mjs";
 import { ehPolemica, ehCrime, ehTempoComum, ehTempoExtremo } from "./regras.mjs";
@@ -70,10 +70,11 @@ function mesmoFato(a, b) {
 }
 
 /**
- * Casos que viralizaram no moqueca nos últimos 4 dias (dez/2026: o caso do padre em Vila Velha foi de ~200 views
+ * Casos que viralizaram no moqueca nos últimos 21 dias (eram 4, mas em dez/2026 o WoopSocial passou a entregar as
+ * views com mais de uma semana de atraso e a lista ficava vazia). Exemplo (dez/2026: o caso do padre em Vila Velha foi de ~200 views
  * para 8.083 na 3ª notícia, a da prisão). Novidade num desses casos fura a fila e não é barrada como "mesmo fato".
  */
-const GENERICAS = /^(polic|preso|presa|prisa|homem|mulhe|morre|morte|cidad|bairr|grand|vitor|vila|velha|serra|caria|guara|linha|onibu|apos|esta|sera|anos)$/;
+const GENERICAS = /^(polic|preso|presa|prisa|homem|mulhe|morre|morte|cidad|bairr|grand|vitor|vila|velha|serra|caria|guara|linha|onibu|apos|esta|sera|anos|tiros|assas|baleo|balea|suspe|guard|munic|baixo|guand|minis|quart|manda|organ|crimi|trafi|agred|agres|compa|jovem|dupla|opera|inves|justi|denun|capix|estad|gover|local|acide|ferid|bra[sz]i.?)$/;
 async function casosVirais() {
   if (!moqueca || !process.env.WOOPSOCIAL_API_KEY) return [];
   try {
@@ -92,7 +93,7 @@ async function casosVirais() {
     );
     if (!conta) return [];
     const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-    const q = new URLSearchParams({ startDate: d(4), endDate: d(0), sortBy: "views", socialAccountId: conta.id, platform: "INSTAGRAM", limit: "80" });
+    const q = new URLSearchParams({ startDate: d(21), endDate: d(0), sortBy: "views", socialAccountId: conta.id, platform: "INSTAGRAM", limit: "100" });
     const posts = ((await woop(`/social-account-posts/analytics?${q}`)).socialAccountPosts ?? []).filter((p) => p.text && p.metrics?.views != null);
     const views = posts.map((p) => p.metrics.views).sort((a, b) => a - b);
     const mediana = views[Math.floor(views.length / 2)] ?? 0;
@@ -106,10 +107,15 @@ async function casosVirais() {
     return [];
   }
 }
-/** Mesmo caso (não necessariamente o mesmo fato): 2 palavras fortes em comum, fora as genéricas de polícia e lugar */
-function mesmoCaso(a, b) {
-  const [x, y] = [raizes(a), raizes(b)].map((r) => new Set([...r].filter((w) => !GENERICAS.test(w))));
-  return [...x].filter((w) => y.has(w)).length >= 2;
+/**
+ * Mesmo caso (não necessariamente o mesmo fato): fora as palavras genéricas de polícia e lugar, 2 em comum com o título
+ * do reel que viralizou ou 3 com o título e o começo da legenda (com 21 dias de casos, 2 na legenda casava coisa sem relação)
+ */
+function mesmoCaso(titulo, caso) {
+  const fortes = (t) => new Set([...raizes(t)].filter((w) => !GENERICAS.test(w)));
+  const x = [...fortes(titulo)];
+  const comuns = (t) => { const y = fortes(t); return x.filter((w) => y.has(w)).length; };
+  return comuns(caso.titulo) >= 2 || comuns(caso.texto) >= 3;
 }
 /** Quase o mesmo título: aí é repetição, mesmo num caso viral */
 function quaseIgual(a, b) {
@@ -123,7 +129,7 @@ let VIRAIS = [];
  * foto ilustrativa do acervo, usada quando o site da fonte recusa o download, 5 s; foto escura 3 s e 11 views)
  * Devolve null se a foto é boa, ou o motivo.
  */
-const UA_FOTO = { "User-Agent": "MoquecaNewsBot/1.0 (reels de notícias do ES; Instagram @moqueca.es)" };
+const UA_FOTO = { "User-Agent": "Mozilla/5.0 (compatible; MoquecaNewsBot/1.0)" };
 async function problemaDaFoto(a) {
   if (!a.image_url) return "sem foto";
   try {
@@ -364,7 +370,7 @@ async function main() {
   }
   VIRAIS = await casosVirais();
   if (VIRAIS.length) console.log(`Casos virais: ${VIRAIS.map((v) => `${v.titulo} (${v.views})`).join(" · ")}`);
-  const doCaso = (a) => VIRAIS.some((v) => mesmoCaso(a.title, v.texto));
+  const doCaso = (a) => !fracaMoqueca(a) && VIRAIS.some((v) => mesmoCaso(a.title, v));
   const list = (await candidates()).filter((a) =>
     doCaso(a) ? !posted.some((p) => quaseIgual(a.title, p.title)) : !posted.some((p) => mesmoFato(a.title, p.title)),
   );
@@ -373,6 +379,8 @@ async function main() {
     return;
   }
   const r = await rank(list, posted);
+  // moqueca: nacional, economia e serviço só saem quando não há notícia local mais forte (dez/2026: 0 de 21 passou de 500 views)
+  if (moqueca) r.ordem = [...r.ordem.filter((a) => !fracaMoqueca(a)), ...r.ordem.filter(fracaMoqueca)];
   // novidade de caso viral vai na frente, seja qual for a ordem da IA
   if (VIRAIS.length) r.ordem = [...r.ordem.filter(doCaso), ...r.ordem.filter((a) => !doCaso(a))];
   // moqueca, entre as 6 primeiras: foto escura vai para o fim da fila (3 s, 11 views); foto que sairia ilustrativa

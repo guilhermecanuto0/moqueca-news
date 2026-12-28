@@ -48,6 +48,35 @@ const MUNICIPIOS_ES = new Set([
 ].map(norm));
 export const ehCidadeES = (city) => MUNICIPIOS_ES.has(norm(city));
 export const ehInteriorES = (a) => !!a.city && ehCidadeES(a.city) && !GRANDE_VITORIA.has(norm(a.city));
+const POLITICO_ES = /\b(pazolini|casagrande|ricardo ferraco|magno malta|contarato|marcos do val|arnaldinho|euclerio|weverson|vidigal|jack rocha)/;
+/**
+ * Política com nome conhecido ou bastidor (secretariado, eleição, transição): em teste desde 28/12/2026, porque
+ * 3 dos 12 reels de política de dezembro passaram de 800 views. A institucional (sessão, projeto de lei) segue perdendo.
+ */
+const POLITICO =
+  /\b(pazolini|casagrande|ricardo ferraco|magno malta|contarato|marcos do val|arnaldinho|euclerio|weverson|vidigal|jack rocha|secretariado|articula|pre-candidat|candidat[oa]s? a|equipe de transicao)/;
+/** Conflito que divide a cidade (dez/2026: shows do Café de La Musique suspensos pela Justiça, 54 mil views e 1.095 envios) */
+const CONFLITO =
+  /\b(justica (suspende|ordena|determina|proibe|manda|barra|obriga|libera|autoriza)|lacra|barulho|som alto|caixas? de som|proibe|proibicao|polemica|protesto|revolta|moradores (reclam|denunci|protest|cobram)|fraude|indenizac|cobranca indevida|impasse|reintegracao|despejo|demolic|embarg)/;
+// "política" e "economia" sem cidade misturam o ES com o país (STF, Lula, salário mínimo): só contam como do ES se o texto disser
+const CITA_ES = /\b(espirito santo|es|capixabas?|grande vitoria|governo do estado|banestes|mpes|tce-es|findes|ales)\b/;
+const doES = (a) => {
+  if (a.category === "brasil") return false;
+  if (a.city) return ehCidadeES(a.city);
+  if (a.category !== "politica" && a.category !== "economia") return true;
+  const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
+  return CITA_ES.test(t) || POLITICO_ES.test(t);
+};
+export const ehPolemicaLocal = (a) =>
+  doES(a) && (CONFLITO.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`)) || ehPolemica({ title: a.title })); // só o título: "música de câmara" na linha fina não é polêmica
+const perguntaMoqueca = (a) => ehPolemicaLocal(a) && !ehTragedia(a) && !/\b(estupr|abuso|feminicid|homicid|assassin|agred|agress|violencia)/.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`));
+/** Nacional, economia e serviço: só viram reel quando não há notícia local mais forte */
+export function fracaMoqueca(a) {
+  if (!doES(a)) return true;
+  const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
+  if (ehCrime(a) || ehUrgente(a) || CHUVA.test(t) || ehPolemicaLocal(a) || POLITICO.test(t)) return false;
+  return ehServico(a) || a.category === "economia" || ECONOMIA.test(t);
+}
 export function pesoMoqueca(a) {
   const t = SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`);
   const nacional = a.category === "brasil";
@@ -57,8 +86,10 @@ export function pesoMoqueca(a) {
   if (crime || ehUrgente(a) || CHUVA.test(t)) p += 3;
   if (ehInteriorES(a)) p += 2;
   if (a.category === "esportes") p += 1;
-  // política só perde ponto quando é institucional; se toca segurança (crime), fica
-  if (ehServico(a) || a.category === "economia" || ECONOMIA.test(t) || (!crime && POLITICA.test(t))) p -= 3;
+  const polemica = ehPolemicaLocal(a);
+  if (polemica && !crime) p += 3;
+  // política só perde ponto quando é institucional; se toca segurança, é polêmica ou tem nome conhecido, fica
+  if (fracaMoqueca(a) || (!crime && !polemica && !POLITICO.test(t) && POLITICA.test(t))) p -= 3;
   return p;
 }
 
@@ -112,13 +143,15 @@ export const MARCAS = {
     rankSystem: `Você é o editor de redes sociais do moqueca.news (@moqueca.es), perfil de notícias do Espírito Santo no Instagram.
 Escolha quais notícias viram Reel, em ordem de prioridade. O objetivo é ganhar seguidores capixabas: o perfil tem que ser
 o lugar onde o ES fica sabendo primeiro do que acontece no estado.
-O que os números do perfil mostram (dez/2026): polícia e segurança, chuva e alerta e notícias do interior do ES rendem o dobro;
-serviço, economia, concursos e política institucional quase não são vistos.
-- Prioridade máxima: polícia e segurança de repercussão, chuva, alerta e clima, fatos das cidades do interior (Norte, Serrana, Sul:
+O que os números do perfil mostram (dez/2026): polícia e segurança e polêmica local são o que estoura (as 5 maiores do mês), sempre com
+a cidade no título; serviço, economia, concursos, política institucional e notícia nacional quase não são vistos.
+- Prioridade máxima: polícia e segurança de repercussão, polêmica local que divide a cidade (Justiça suspende show, fraude, praia,
+  barulho, dinheiro público, obra), novidade de caso que já viralizou, chuva, alerta e clima, fatos das cidades do interior (Norte, Serrana, Sul:
   Linhares, Colatina, São Mateus, Aracruz, Cachoeiro, Domingos Martins...), acidentes graves, BR-101 e BR-262, Terceira Ponte,
   greves e transporte, casos curiosos, orgulho capixaba, Desportiva, Rio Branco e capixabas no esporte.
-- Política só quando toca segurança ou o dia a dia das pessoas de forma concreta (ex.: novo secretário de Segurança, ônibus parados).
-- Notícia nacional: no máximo 1 por dia, só se for enorme (todo mundo vai comentar hoje) ou alerta de clima para o ES. Na dúvida, prefira a do ES.
+- Política: quando toca segurança ou o dia a dia de forma concreta, ou quando tem nome conhecido do ES ou bastidor (secretariado,
+  eleição, disputa). Sessão, projeto de lei e agenda, não.
+- Notícia nacional: sempre depois de todas as do ES.
 - A notícia vai ao ar no horário informado em "Vai ao ar". Deixe de fora o que já terá passado.
 - Evite (vão só para o story): concursos, empregos, vagas, preços, impostos, economia, reforma tributária, sessões da Câmara,
   agenda de prefeito e governador, notas burocráticas, assuntos de nicho e o mesmo fato dos reels já postados, mesmo com outro título.
@@ -152,12 +185,17 @@ Formato obrigatório:
 - 1ª linha: "📍 <Cidade> (ES) | " e o título curto da notícia com as palavras-chave (cidade, bairro, rodovia, assunto).
   Notícia nacional: "📍 Brasil | ". Sem cidade definida: "📍 Espírito Santo | ".
 - Linha em branco, depois 2 frases curtas com o essencial (o que, onde, quando), só com fatos do texto, repetindo naturalmente a cidade e o assunto.
+- Só quando for pedido: uma linha começando com "💬", com uma pergunta direta e neutra ao morador, que não insinue culpa, terminada em
+  "Comenta aqui." (ex.: "💬 Você é a favor ou contra os shows na praia? Comenta aqui."). Sem esse pedido, não ponha pergunta.
 - Linha em branco, depois uma frase começando com "📲 Manda pra quem", ligada ao assunto (ex.: "📲 Manda pra quem pega a Terceira Ponte todo dia.").
 - Na linha seguinte, exatamente: "👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES."
 - Linha em branco, depois: "Fonte: <nome do veículo>."
 - Linha em branco, depois 6 a 8 hashtags sem acento: a cidade (ex.: #vilavelha #vitoriaes #serraes #cariacica #guarapari #linhares),
   o assunto (ex.: #transito #chuva #policia #concurso) e sempre #espiritosanto #capixaba #moquecanews.
 Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande clicar em link. Até 700 caracteres.`,
+    // polêmica local puxa comentário e envio; com morte ou vítima, nunca pergunta
+    legendaExtra: (a) =>
+      perguntaMoqueca(a) ? "Esta é uma polêmica local: inclua a linha 💬 com a pergunta, terminada em \"Comenta aqui.\"" : "",
     chamadaCompartilhar: (a) =>
       `📲 Manda pra quem ${a.city ? `mora em ${a.city}` : "é do ES"} e precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.`,
     siga: "👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.",
@@ -166,7 +204,7 @@ Tom direto, informativo, sem sensacionalismo e sem caça-clique. Nunca mande cli
     legendaReserva: (a) => {
       const lugar = a.category === "brasil" ? "Brasil" : a.city ? `${a.city} (ES)` : "Espírito Santo";
       const tags = [a.city ? slugTag(a.city) : "", "espiritosanto", "capixaba", "noticiases", "moquecanews"];
-      return `📍 ${lugar} | ${a.title}\n\n${a.subtitle}\n\n📲 Manda pra quem precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
+      return `📍 ${lugar} | ${a.title}\n\n${a.subtitle}\n\n${perguntaMoqueca(a) ? "💬 O que você acha disso? Comenta aqui.\n\n" : ""}📲 Manda pra quem precisa saber disso.\n👉 Siga @moqueca.es e saiba antes de todo mundo o que acontece no ES.\n\nFonte: ${a.source_name ?? "veículo original"}.\n\n${[...new Set(tags.filter(Boolean))].map((t) => `#${t}`).join(" ")}`;
     },
   },
 

@@ -23,7 +23,8 @@ import { dia } from "./agenda.mjs";
 
 const REELS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const marca = MARCAS.moqueca;
-const UA = { "User-Agent": "MoquecaNewsBot/1.0 (reels de notícias do ES; Instagram @moqueca.es)" };
+// mesma identificação do cartão (make-reel.mjs): a Folha Vitória recusava (403) a anterior no GitHub Actions
+const UA = { "User-Agent": "Mozilla/5.0 (compatible; MoquecaNewsBot/1.0)" };
 // voz feminina: diferente da do Correio, para os dois perfis não soarem iguais
 const VOZ = process.env.MOQUECA_VOZ || "pt-BR-FranciscaNeural";
 // mais rápida que a do Correio: o reel de notícia tem de caber em 15–22 s (tempo médio medido: 3 s)
