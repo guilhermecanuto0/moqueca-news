@@ -69,7 +69,7 @@ const doES = (a) => {
 };
 export const ehPolemicaLocal = (a) =>
   doES(a) && (CONFLITO.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`)) || ehPolemica({ title: a.title })); // só o título: "música de câmara" na linha fina não é polêmica
-const perguntaMoqueca = (a) => ehPolemicaLocal(a) && !ehTragedia(a) && !/\b(estupr|abuso|feminicid|homicid|assassin|agred|agress|violencia)/.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`));
+const perguntaMoqueca = (a) => ehPolemicaLocal(a) && !ehTragedia(a) && !/\b(estupr|abuso|feminicid|homicid|assassin|agred|agrid|agress|violen|refe[mn]|balead|tiros|tiroteio|esfaque|facada|espanc|ferid|vitimas?|bebes?|criancas?|surto|carcere|ameac)/.test(SEM_ACENTO(`${a.title} ${a.subtitle ?? ""}`));
 /** Nacional, economia e serviço: só viram reel quando não há notícia local mais forte */
 export function fracaMoqueca(a) {
   if (!doES(a)) return true;

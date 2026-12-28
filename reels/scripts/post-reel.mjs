@@ -234,6 +234,8 @@ export async function gerarEPostar(idOrSlug, { video, status, marca = MARCAS.moq
     return { postId, video: made.out, article };
   }
   let legenda = garantirHashtags(await caption(article, marca), marca);
+  // moqueca: a IA às vezes põe a pergunta 💬 sem ser pedida (28/12/2026: caso de violência com crianças); sai sempre que não foi pedida
+  if (marca.id === "moqueca" && !marca.legendaExtra?.(article)) legenda = legenda.replace(/^💬.*\n?/gmu, "").replace(/\n{3,}/g, "\n\n");
   if (marca.chamadaCompartilhar) legenda = garantirChamada(legenda, marca.chamadaCompartilhar(article));
   if (marca.siga) legenda = garantirSiga(legenda, marca.siga);
   // Correio: a legenda também passa pela banca. Se a da IA for reprovada, tenta a legenda simples (título, linha fina,
